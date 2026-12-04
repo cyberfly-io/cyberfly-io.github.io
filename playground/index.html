@@ -24,150 +24,39 @@
   <meta property="og:title" content="Interactive API Playground — CyberFly" />
   <meta property="og:description" content="Connect your browser directly to a CyberFly gateway node or inspect request payloads in offline Preview Mode for Chat, Embeddings, OCR, and Speech." />
   <meta property="og:url" content="https://cyberfly.io/playground/" />
-  <meta property="og:image" content="https://cyberfly.io/assets/images/website.png" />
+  <meta property="og:image" content="https://cyberfly.io/assets/images/cloud-social.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Interactive API Playground — CyberFly" />
   <meta name="twitter:description" content="Connect your browser directly to a CyberFly gateway node or inspect request payloads in offline Preview Mode for Chat, Embeddings, OCR, and Speech." />
-  <meta name="twitter:image" content="https://cyberfly.io/assets/images/website.png" />
+  <meta name="twitter:image" content="https://cyberfly.io/assets/images/cloud-social.png" />
   <link rel="icon" type="image/png" href="/assets/images/newlogo.png" />
   <link rel="apple-touch-icon" href="/assets/images/icons/cyberfly-logo-updated.png" />
   <link rel="manifest" href="/manifest.json" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" />
-  <link rel="stylesheet" href="/css/cyberfly.css" />
+
+
+  <link rel="stylesheet" href="/css/fonts.css" /><link rel="stylesheet" href="/css/cyberfly.css" /><link rel="stylesheet" href="/css/cloud.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cyberfly.io/"},{"@type":"ListItem","position":2,"name":"Playground","item":"https://cyberfly.io/playground/"}]}</script>
 
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a class="brand-link" href="/">
-        <img src="/assets/images/newlogo.png" alt="CyberFly" width="30" height="30" />
-        <span>CyberFly</span>
-      </a>
-
-      <nav class="nav-primary" aria-label="Primary">
-        <ul class="nav-list">
-          <li>
-            <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="menu-platform" popovertarget="menu-platform">
-              Platform
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="menu-developers" popovertarget="menu-developers">
-              Developers
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="menu-network" popovertarget="menu-network">
-              Network
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="menu-ecosystem" popovertarget="menu-ecosystem">
-              Ecosystem
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </li>
-          <li><a class="nav-link" href="/pricing/">Pricing</a></li>
-        </ul>
-      </nav>
-
-      <div class="nav-actions">
-        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Color theme: Dark. Click to cycle theme.">
-          <span class="mono" data-theme-label>Dark</span>
-        </button>
-        <a class="btn btn-primary btn-sm nav-desktop-cta" href="/developers/">Start Building</a>
-        <button type="button" class="nav-mobile-trigger" popovertarget="mobile-nav" aria-label="Open navigation menu">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div id="menu-platform" popover="auto" class="nav-dropdown-panel">
-      <a class="nav-dropdown-item" href="/ai/"><strong>Distributed AI Inference</strong><span>LLMs, embeddings, OCR &amp; TTS via unified APIs</span></a>
-      <a class="nav-dropdown-item" href="/compute/"><strong>Isolated Compute</strong><span>Firecracker MicroVMs with Linux KVM isolation</span></a>
-      <a class="nav-dropdown-item" href="/storage/"><strong>P2P Storage</strong><span>Iroh Blobs, signed CRDT streams &amp; Sled KV</span></a>
-      <a class="nav-dropdown-item" href="/edge/"><strong>Mobile &amp; Edge Compute</strong><span>CyberFly Waft (Android/iOS) &amp; opt-in LiteRT-LM</span></a>
-      <a class="nav-dropdown-item" href="/models/"><strong>Model Catalog</strong><span>Gemma 4, EmbeddingGemma 2, PP-OCRv5/v6 &amp; TTS</span></a>
-    </div>
-
-    <div id="menu-developers" popover="auto" class="nav-dropdown-panel">
-      <a class="nav-dropdown-item" href="/developers/"><strong>Developer Quickstart</strong><span>REST, GraphQL, SSE streaming &amp; SDK examples</span></a>
-      <a class="nav-dropdown-item" href="/playground/"><strong>Interactive Playground</strong><span>Test endpoints live or preview request payloads</span></a>
-      <a class="nav-dropdown-item" href="/nodes/"><strong>Run a Node</strong><span>Deploy storage, AI inference or compute workers</span></a>
-      <a class="nav-dropdown-item" href="/hardware/"><strong>Hardware &amp; IoT Nodes</strong><span>Raspberry Pi, SBC, dedicated server &amp; Docker setups</span></a>
-    </div>
-
-    <div id="menu-network" popover="auto" class="nav-dropdown-panel">
-      <a class="nav-dropdown-item" href="/network/"><strong>Network Explorer</strong><span>Connect a gateway to inspect peers &amp; capacity</span></a>
-      <a class="nav-dropdown-item" href="/status/"><strong>Network Status</strong><span>Runtime verification &amp; component availability</span></a>
-      <a class="nav-dropdown-item" href="/roadmap/"><strong>Roadmap</strong><span>Delivered phases, active validation &amp; next milestones</span></a>
-    </div>
-
-    <div id="menu-ecosystem" popover="auto" class="nav-dropdown-panel">
-      <a class="nav-dropdown-item" href="/ecosystem/"><strong>Ecosystem Overview</strong><span>Open-source repositories, tools &amp; community</span></a>
-      <a class="nav-dropdown-item" href="/token/"><strong>CFLY Tokenomics</strong><span>Kadena free.cyberfly_token (100M fixed supply)</span></a>
-      <a class="nav-dropdown-item" href="/wallet/"><strong>CyberFly Wallet</strong><span>Web wallet access &amp; balance verification</span></a>
-      <a class="nav-dropdown-item" href="/balance.html"><strong>Token Balance Checker</strong><span>Inspect live Kadena CFLY balances &amp; liquidity</span></a>
-      <a class="nav-dropdown-item" href="/iot/"><strong>IoT &amp; Device Messaging</strong><span>Signed real-time telemetry over P2P pubsub</span></a>
-    </div>
-
-    <div id="mobile-nav" popover="auto" class="mobile-drawer" aria-label="Mobile Navigation">
-      <div class="mobile-drawer-group">
-        <div class="mobile-drawer-label">Platform</div>
-        <div class="mobile-drawer-links">
-          <a href="/ai/">Distributed AI Inference</a>
-          <a href="/compute/">Isolated Compute</a>
-          <a href="/storage/">P2P Storage</a>
-          <a href="/edge/">Mobile &amp; Edge Compute</a>
-          <a href="/models/">Model Catalog</a>
-        </div>
-      </div>
-      <div class="mobile-drawer-group">
-        <div class="mobile-drawer-label">Developers</div>
-        <div class="mobile-drawer-links">
-          <a href="/developers/">API Quickstart</a>
-          <a href="/playground/">Playground</a>
-          <a href="/nodes/">Run a Node</a>
-          <a href="/hardware/">Hardware Requirements</a>
-        </div>
-      </div>
-      <div class="mobile-drawer-group">
-        <div class="mobile-drawer-label">Network &amp; Ecosystem</div>
-        <div class="mobile-drawer-links">
-          <a href="/network/">Network Explorer</a>
-          <a href="/status/">Status</a>
-          <a href="/roadmap/">Roadmap</a>
-          <a href="/pricing/">Pricing</a>
-          <a href="/token/">CFLY Tokenomics</a>
-          <a href="/balance.html">Balance Checker</a>
-          <a href="/wallet/">Wallet</a>
-          <a href="/iot/">IoT &amp; Telemetry</a>
-        </div>
-      </div>
-      <div class="mt-2">
-        <a class="btn btn-primary" style="width:100%" href="/developers/">Start Building</a>
-      </div>
-    </div>
-  </header>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header"><div class="container nav-inner"><a class="brand-link" href="/"><img src="/assets/images/newlogo.png" alt="" width="30" height="30"><span>CyberFly</span></a>
+<nav class="nav-primary" aria-label="Primary"><ul class="nav-list"><li><button class="nav-dropdown-trigger" popovertarget="menu-Products" aria-controls="menu-Products" aria-expanded="false">Products <span aria-hidden="true">⌄</span></button></li><li><button class="nav-dropdown-trigger" popovertarget="menu-Developers" aria-controls="menu-Developers" aria-expanded="false">Developers <span aria-hidden="true">⌄</span></button></li><li><button class="nav-dropdown-trigger" popovertarget="menu-Network" aria-controls="menu-Network" aria-expanded="false">Network <span aria-hidden="true">⌄</span></button></li><li><button class="nav-dropdown-trigger" popovertarget="menu-Ecosystem" aria-controls="menu-Ecosystem" aria-expanded="false">Ecosystem <span aria-hidden="true">⌄</span></button></li><li><a class="nav-link" href="/pricing/">Pricing</a></li></ul></nav>
+<div class="nav-actions"><button class="theme-toggle" data-theme-toggle aria-label="Change color theme"><span data-theme-label>Dark</span></button><a class="btn btn-primary btn-sm nav-desktop-cta" href="/developers/">Get Started</a><button class="nav-mobile-trigger" popovertarget="mobile-nav" aria-label="Open navigation menu">Menu</button></div></div>
+<div id="menu-Products" popover="auto" class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/ai/">AI Inference</a><a class="nav-dropdown-item" href="/compute/">Compute</a><a class="nav-dropdown-item" href="/database/">Database</a><a class="nav-dropdown-item" href="/storage/">Storage</a></div><div id="menu-Developers" popover="auto" class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/developers/">Documentation</a><a class="nav-dropdown-item" href="/developers/#api-reference">API Reference</a><a class="nav-dropdown-item" href="/models/">Model Catalog</a><a class="nav-dropdown-item" href="/playground/">Playground</a><a class="nav-dropdown-item" href="/developers/#sdks">SDKs</a><a class="nav-dropdown-item" href="/console/">Console</a><a class="nav-dropdown-item" href="/security/">Security</a><a class="nav-dropdown-item" href="https://github.com/cyberfly-io/cyberfly-rust-node">GitHub</a></div><div id="menu-Network" popover="auto" class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/nodes/">Run a Node</a><a class="nav-dropdown-item" href="/network/">Network Explorer</a><a class="nav-dropdown-item" href="/hardware/">Hardware Requirements</a><a class="nav-dropdown-item" href="/edge/">Edge and Mobile</a><a class="nav-dropdown-item" href="/status/">Network Status</a></div><div id="menu-Ecosystem" popover="auto" class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/ecosystem/">Ecosystem</a><a class="nav-dropdown-item" href="/token/">CFLY Token</a><a class="nav-dropdown-item" href="/wallet/">Wallet</a><a class="nav-dropdown-item" href="/iot/">IoT</a><a class="nav-dropdown-item" href="https://t.me/cyberfly_io">Community</a><a class="nav-dropdown-item" href="/roadmap/">Roadmap</a></div>
+<nav id="mobile-nav" popover="auto" class="mobile-drawer" aria-label="Mobile navigation"><div class="mobile-drawer-group"><div class="mobile-drawer-label">Products</div><div class="mobile-drawer-links"><a class="" href="/ai/">AI Inference</a><a class="" href="/compute/">Compute</a><a class="" href="/database/">Database</a><a class="" href="/storage/">Storage</a></div></div><div class="mobile-drawer-group"><div class="mobile-drawer-label">Developers</div><div class="mobile-drawer-links"><a class="" href="/developers/">Documentation</a><a class="" href="/developers/#api-reference">API Reference</a><a class="" href="/models/">Model Catalog</a><a class="" href="/playground/">Playground</a><a class="" href="/developers/#sdks">SDKs</a><a class="" href="/console/">Console</a><a class="" href="/security/">Security</a><a class="" href="https://github.com/cyberfly-io/cyberfly-rust-node">GitHub</a></div></div><div class="mobile-drawer-group"><div class="mobile-drawer-label">Network</div><div class="mobile-drawer-links"><a class="" href="/nodes/">Run a Node</a><a class="" href="/network/">Network Explorer</a><a class="" href="/hardware/">Hardware Requirements</a><a class="" href="/edge/">Edge and Mobile</a><a class="" href="/status/">Network Status</a></div></div><div class="mobile-drawer-group"><div class="mobile-drawer-label">Ecosystem</div><div class="mobile-drawer-links"><a class="" href="/ecosystem/">Ecosystem</a><a class="" href="/token/">CFLY Token</a><a class="" href="/wallet/">Wallet</a><a class="" href="/iot/">IoT</a><a class="" href="https://t.me/cyberfly_io">Community</a><a class="" href="/roadmap/">Roadmap</a></div></div><a class="" href="/pricing/">Pricing</a><a class="" href="/developers/">Get Started</a></nav></header>
   <main id="main-content">
 
     <section class="page-header">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Playground</span></nav>
         <div class="cluster">
-          <span id="pg-conn-status" class="badge badge-preview">Preview Mode (Backend Disconnected)</span>
+          <span id="pg-conn-status" class="badge badge-preview">Developer Preview</span>
         </div>
         <h1 class="mt-2">Interactive API Playground</h1>
-        <p id="pg-conn-detail" class="section-lead" style="max-width:68ch">Enter a CyberFly gateway base URL (for example <code>http://127.0.0.1:8080</code>) to execute real API requests. When disconnected, submissions inspect prepared payloads locally without fabricating AI responses.</p>
+        <p role="status" id="pg-conn-detail" class="section-lead" style="max-width:68ch">Enter a CyberFly gateway base URL (for example <code>http://127.0.0.1:31003</code>) to execute real API requests. When disconnected, submissions inspect prepared payloads locally without fabricating AI responses.</p>
       </div>
     </section>
 
@@ -176,11 +65,11 @@
         <div class="card-elevated grid-3">
           <div>
             <label class="field-label" for="pg-endpoint">Gateway Base URL</label>
-            <input class="input" id="pg-endpoint" type="url" placeholder="http://127.0.0.1:8080" />
+            <input class="input" id="pg-endpoint" type="url" placeholder="http://127.0.0.1:31003" />
           </div>
           <div>
             <label class="field-label" for="pg-apikey">Tenant API Key (Optional)</label>
-            <input class="input" id="pg-apikey" type="password" placeholder="tenant-a:secret" autocomplete="off" />
+            <input class="input" id="pg-apikey" type="password" placeholder="Issued secret" autocomplete="off" />
           </div>
           <div style="display:flex;align-items:flex-end">
             <button type="button" id="pg-connect-btn" class="btn btn-primary" style="width:100%">Verify Gateway</button>
@@ -203,23 +92,24 @@
                 <div>
                   <label class="field-label" for="pg-chat-model">Model</label>
                   <select class="select" id="pg-chat-model">
-                    <option value="gemma-4-e4b-it">gemma-4-e4b-it</option>
-                    <option value="gemma-4-e2b-it-litert">gemma-4-e2b-it-litert</option>
+                    <option value="gemma-4-e4b-it-qat">gemma-4-e4b-it-qat</option>
+                    <option value="gemma-4-e2b-it-litert-lm">Gemma 4 E2B · edge profile</option>
                   </select>
                 </div>
                 <div>
                   <label class="field-label" for="pg-chat-max-tokens">Max Tokens (1–8192)</label>
-                  <input class="input" id="pg-chat-max-tokens" type="number" min="1" max="8192" value="256" />
+                  <input class="input" id="pg-chat-max-tokens" required type="number" min="1" max="8192" value="256" />
                 </div>
                 <div>
+                  <label class="field-label" for="pg-chat-temperature">Temperature</label><input class="input" id="pg-chat-temperature" type="number" min="0" max="2" step="0.1" value="0.7" required>
                   <label class="field-label" for="pg-chat-prompt">User Prompt</label>
-                  <textarea class="textarea" id="pg-chat-prompt">Explain how Iroh Blobs verify model weights across CyberFly peers.</textarea>
+                  <textarea required class="textarea" id="pg-chat-prompt">Explain how Iroh Blobs verify model weights across CyberFly peers.</textarea>
                 </div>
-                <button type="submit" class="btn btn-primary">Run Chat Request</button>
+                <button type="submit" class="btn btn-primary">Run Chat Request</button><div class="cluster"><button class="btn btn-secondary" type="button" id="pg-chat-stop" disabled>Stop generation</button><button class="btn btn-secondary" type="button" id="pg-chat-reset">Reset conversation</button></div><details><summary>Conversation history</summary><ol id="pg-chat-history"></ol></details>
               </div>
               <div>
                 <div class="field-label">Response / Prepared Payload</div>
-                <pre id="pg-chat-output" class="code-pre" style="min-height:260px;border-radius:8px;border:1px solid var(--border-subtle)">Submit to inspect the exact payload or execute against your gateway.</pre>
+                <pre tabindex="0" aria-label="Chat response" id="pg-chat-output" class="code-pre" style="min-height:260px;border-radius:8px;border:1px solid var(--border-subtle)">Submit to inspect the exact payload or execute against your gateway.</pre>
               </div>
             </form>
           </div>
@@ -246,14 +136,14 @@
                   </div>
                 </div>
                 <div>
-                  <label class="field-label" for="pg-emb-input">Input Text (English, Tamil, or Code-Mixed)</label>
-                  <textarea class="textarea" id="pg-emb-input">Distributed vector retrieval over peer-to-peer nodes</textarea>
+                  <label class="field-label" for="pg-emb-model">Model</label><select class="select" id="pg-emb-model"><option>embeddinggemma-2</option><option>embeddinggemma-2-text-270m-litert-lm</option></select><label class="field-label" for="pg-emb-compare">Comparison text (optional)</label><input class="input" id="pg-emb-compare"><label class="field-label" for="pg-emb-input">Source text</label>
+                  <textarea required class="textarea" id="pg-emb-input">Distributed vector retrieval over peer-to-peer nodes</textarea>
                 </div>
                 <button type="submit" class="btn btn-primary">Generate Embedding</button>
               </div>
               <div>
                 <div class="field-label">Response / Prepared Payload</div>
-                <pre id="pg-emb-output" class="code-pre" style="min-height:260px;border-radius:8px;border:1px solid var(--border-subtle)">Submit to inspect payload or execute POST /v1/embeddings.</pre>
+                <pre tabindex="0" role="status" id="pg-emb-output" class="code-pre" style="min-height:260px;border-radius:8px;border:1px solid var(--border-subtle)">Submit to inspect payload or execute POST /v1/embeddings.</pre>
               </div>
             </form>
           </div>
@@ -297,8 +187,8 @@
                 <button type="submit" class="btn btn-primary">Run Document OCR</button>
               </div>
               <div class="stack-md">
-                <canvas id="pg-ocr-canvas" style="border:1px solid var(--border-subtle);border-radius:8px;max-height:220px;background:var(--bg-code)"></canvas>
-                <pre id="pg-ocr-output" class="code-pre" style="min-height:180px;border-radius:8px;border:1px solid var(--border-subtle)">Select an image/PDF and run OCR to render bounding boxes and JSON regions.</pre>
+                <canvas hidden aria-label="Uploaded image with detected text outlines" id="pg-ocr-canvas" style="border:1px solid var(--border-subtle);border-radius:8px;max-width:100%;height:auto;background:var(--bg-code)"></canvas>
+                <pre tabindex="0" role="status" id="pg-ocr-output" class="code-pre" style="min-height:180px;border-radius:8px;border:1px solid var(--border-subtle)">Select an image/PDF and run OCR to render bounding boxes and JSON regions.</pre>
               </div>
             </form>
           </div>
@@ -338,13 +228,13 @@
                 </div>
                 <div>
                   <label class="field-label" for="pg-tts-input">Input Text</label>
-                  <textarea class="textarea" id="pg-tts-input">Welcome to CyberFly open decentralized cloud infrastructure.</textarea>
+                  <textarea required class="textarea" id="pg-tts-input">Welcome to CyberFly open decentralized cloud infrastructure.</textarea>
                 </div>
                 <button type="submit" class="btn btn-primary">Synthesize Speech</button>
               </div>
               <div class="stack-md">
                 <div class="field-label">Audio Output &amp; Status</div>
-                <pre id="pg-tts-output" class="code-pre" style="min-height:160px;border-radius:8px;border:1px solid var(--border-subtle)">Submit to inspect payload or stream WAV audio from POST /v1/audio/speech.</pre>
+                <pre tabindex="0" role="status" id="pg-tts-output" class="code-pre" style="min-height:160px;border-radius:8px;border:1px solid var(--border-subtle)">Submit to inspect payload or stream WAV audio from POST /v1/audio/speech.</pre>
                 <audio id="pg-tts-audio" controls hidden style="width:100%"></audio>
                 <a id="pg-tts-download" class="btn btn-secondary btn-sm" download="cyberfly-speech.wav" hidden>Download WAV</a>
               </div>
@@ -362,7 +252,7 @@
             <img src="/assets/images/newlogo.png" alt="CyberFly" width="28" height="28" />
             <span>CyberFly</span>
           </a>
-          <p style="font-size:0.9rem">Open-source decentralized cloud infrastructure for distributed AI inference, isolated compute, P2P storage and edge workloads.</p>
+          <p style="font-size:0.9rem">Open-source decentralized cloud infrastructure for distributed AI inference, isolated compute, distributed databases and content-addressed storage.</p>
           <p class="mono" style="font-size:0.78rem;color:var(--text-muted)">One network. Infinite possibilities.</p>
         </div>
 
@@ -371,7 +261,8 @@
           <ul class="footer-links">
             <li><a href="/ai/">AI Inference</a></li>
             <li><a href="/compute/">Isolated Compute</a></li>
-            <li><a href="/storage/">P2P Storage</a></li>
+            <li><a href="/database/">Database</a></li>
+            <li><a href="/storage/">Storage</a></li>
             <li><a href="/edge/">Mobile &amp; Edge</a></li>
             <li><a href="/models/">Model Catalog</a></li>
           </ul>
@@ -407,6 +298,7 @@
             <li><a href="/wallet/">Web Wallet</a></li>
             <li><a href="/balance.html">Balance Checker</a></li>
             <li><a href="/iot/">IoT &amp; Devices</a></li>
+            <li><a href="/security/">Security</a></li>
             <li><a href="/privacy_policy.html">Privacy Policy</a></li>
           </ul>
         </div>
@@ -425,6 +317,7 @@
   </footer>
   <script src="/js/nav.js" defer></script>
   <script src="/js/tabs.js" defer></script>
+  <script src="/js/gateway.js" defer></script>
   <script src="/js/playground.js" defer></script>
 </body>
 </html>

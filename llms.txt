@@ -1,41 +1,19 @@
-# CyberFly — Decentralized AI Inference, Compute & Storage
+# CyberFly
 
-> Open-source decentralized cloud infrastructure powered by independent servers and opt-in edge devices.
-> Primary site: https://cyberfly.io/
-> Rust Node repository: https://github.com/cyberfly-io/cyberfly-rust-node
+> Open-source decentralized cloud infrastructure for AI, compute, distributed databases and content-addressed storage.
 
-## Platform Capabilities
-- **Distributed AI Inference (/ai/)**: OpenAI-compatible HTTP + QUIC P2P routing for LLM chat (`gemma-4-e4b-it`), Matryoshka text/multimodal embeddings (`embeddinggemma-2`), multilingual OCR (`pp-ocrv5-6-ncnn`), and speech synthesis (`mithi-tiny`, `supertonic-3`).
-- **Isolated Compute (/compute/)**: Linux KVM Firecracker MicroVMs with Fail-closed Jailer isolation, approved SHA-256 kernel/rootfs catalogs, resource quotas, and P2P leases (`/v1/compute/instances`).
-- **Peer-to-Peer Storage (/storage/)**: Content-addressed Iroh Blobs (`/blobs/upload`, `/blobs/{hash}`), signed Ed25519 CRDT state replication, Sled persistence, `/graphql`, and WebSockets (`/ws`).
-- **Mobile & Edge Compute (/edge/)**: Opt-in CyberFly Waft mobile client (Android & iOS) LiteRT-LM execution (`gemma-4-e2b-it-litert`, `embeddinggemma-2-text-270m`) gated by charging, battery, thermal, RAM, and Wi-Fi policies.
+## Products
+- [AI](https://cyberfly.io/ai/): Inference control plane in developer preview. Live native model acceptance pending.
+- [Compute](https://cyberfly.io/compute/): Firecracker provisioning and leases in developer preview. KVM host acceptance pending.
+- [Database](https://cyberfly.io/database/): Self-hosted GraphQL data operations, Sled persistence and peer synchronization.
+- [Storage](https://cyberfly.io/storage/): Self-hosted Iroh Blobs content addressing and peer transfer.
 
-## Key API Endpoints
-- `GET /health`, `GET /ready`
-- `GET /v1/models`, `GET /v1/nodes`, `GET /v1/capacity`, `GET /v1/usage`
-- `POST /v1/chat/completions`, `POST /v1/embeddings`, `POST /v1/embeddings/multimodal`
-- `POST /v1/ocr`, `POST /v1/audio/speech`, `POST /v1/requests/{id}/cancel`
-- `GET|POST /v1/compute/instances`, `GET|DELETE /v1/compute/instances/{id}`
-- `POST /blobs/upload`, `GET /blobs/{hash}`, `POST /graphql`, `GET /ws`
-
-## Site Routes
-- `/` — Platform overview
-- `/ai/` — Distributed AI inference
-- `/compute/` — Firecracker MicroVM compute
-- `/storage/` — P2P blobs and CRDT storage
-- `/edge/` — Opt-in mobile & edge runtime
-- `/models/` — Model catalog and licenses
-- `/developers/` — API & SDK quickstart
-- `/playground/` — Interactive API client
-- `/nodes/` — Node operator setup
-- `/network/` — Live gateway network explorer
-- `/status/` — Component availability status
-- `/hardware/` — Node hardware sizing
-- `/pricing/` — Pricing policy
-- `/ecosystem/` — Open-source ecosystem
-- `/token/` — Kadena `free.cyberfly_token` (100M fixed supply)
-- `/wallet/` — Decentralized web wallet access
-- `/balance.html` — Live Kadena balance checker
-- `/iot/` — Signed IoT device messaging
-- `/roadmap/` — Engineering roadmap
-- `/privacy_policy.html` — Privacy policy
+## Developers and operators
+- [Model catalog](https://cyberfly.io/models/)
+- [Developer guide](https://cyberfly.io/developers/)
+- [Node operation](https://cyberfly.io/nodes/)
+- [Edge participation](https://cyberfly.io/edge/)
+- [Security and operator trust](https://cyberfly.io/security/)
+- [Pricing](https://cyberfly.io/pricing/): Rates pending benchmarking.
+- [Ecosystem](https://cyberfly.io/ecosystem/)
+- [Rust source](https://github.com/cyberfly-io/cyberfly-rust-node/tree/feat/decentralized-compute-ai-inference)

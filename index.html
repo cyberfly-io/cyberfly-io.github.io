@@ -15,580 +15,142 @@
   } catch {}
 })();
 </script>
-  <title>CyberFly — Decentralized AI Inference, Compute &amp; Storage</title>
-  <meta name="description" content="Intelligence without centralized infrastructure. Build with distributed AI inference, hardware-isolated compute, peer-to-peer storage, and opt-in edge nodes." />
+  <title>CyberFly — Decentralized AI, Compute, Database &amp; Storage</title>
+  <meta name="description" content="CyberFly is an open-source decentralized cloud infrastructure platform building a unified peer-to-peer network for AI inference, isolated compute, distributed databases and content-addressed storage." />
   <meta name="theme-color" content="#080D17" />
   <link rel="canonical" href="https://cyberfly.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CyberFly" />
-  <meta property="og:title" content="CyberFly — Decentralized AI Inference, Compute &amp; Storage" />
-  <meta property="og:description" content="Intelligence without centralized infrastructure. Build with distributed AI inference, hardware-isolated compute, peer-to-peer storage, and opt-in edge nodes." />
+  <meta property="og:title" content="CyberFly — Decentralized AI, Compute, Database &amp; Storage" />
+  <meta property="og:description" content="CyberFly is an open-source decentralized cloud infrastructure platform building a unified peer-to-peer network for AI inference, isolated compute, distributed databases and content-addressed storage." />
   <meta property="og:url" content="https://cyberfly.io/" />
-  <meta property="og:image" content="https://cyberfly.io/assets/images/website.png" />
+  <meta property="og:image" content="https://cyberfly.io/assets/images/cloud-social.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="CyberFly — Decentralized AI Inference, Compute &amp; Storage" />
-  <meta name="twitter:description" content="Intelligence without centralized infrastructure. Build with distributed AI inference, hardware-isolated compute, peer-to-peer storage, and opt-in edge nodes." />
-  <meta name="twitter:image" content="https://cyberfly.io/assets/images/website.png" />
+  <meta name="twitter:title" content="CyberFly — Decentralized AI, Compute, Database &amp; Storage" />
+  <meta name="twitter:description" content="CyberFly is an open-source decentralized cloud infrastructure platform building a unified peer-to-peer network for AI inference, isolated compute, distributed databases and content-addressed storage." />
+  <meta name="twitter:image" content="https://cyberfly.io/assets/images/cloud-social.png" />
   <link rel="icon" type="image/png" href="/assets/images/newlogo.png" />
   <link rel="apple-touch-icon" href="/assets/images/icons/cyberfly-logo-updated.png" />
   <link rel="manifest" href="/manifest.json" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" />
-  <link rel="stylesheet" href="/css/cyberfly.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"CyberFly","url":"https://cyberfly.io/","logo":"https://cyberfly.io/assets/images/icons/cyberfly-logo-updated.png","sameAs":["https://github.com/cyberfly-io","https://t.me/cyberfly_io","https://x.com/cyberfly_io"]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"CyberFly","url":"https://cyberfly.io/","description":"Open-source decentralized cloud infrastructure for distributed AI inference, isolated compute, peer-to-peer storage, and edge workloads."}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CyberFly Rust Node","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, Android","url":"https://github.com/cyberfly-io/cyberfly-rust-node","description":"Decentralized infrastructure node providing Iroh P2P storage, signed CRDT data streams, local & distributed AI inference, and KVM Firecracker microVM leases."}</script>
+
+
+  <link rel="stylesheet" href="/css/fonts.css" /><link rel="stylesheet" href="/css/cyberfly.css" /><link rel="stylesheet" href="/css/cloud.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"CyberFly","url":"https://cyberfly.io/","logo":"https://cyberfly.io/assets/images/newlogo.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CyberFly Rust Node","applicationCategory":"DeveloperApplication","operatingSystem":"Linux","url":"https://github.com/cyberfly-io/cyberfly-rust-node"}</script>
 
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a class="brand-link" href="/">
-        <img src="/assets/images/newlogo.png" alt="CyberFly" width="30" height="30" />
-        <span>CyberFly</span>
-      </a>
-
-      <nav class="nav-primary" aria-label="Primary">
-        <ul class="nav-list">
-          <li>
-            <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="menu-platform" popovertarget="menu-platform">
-              Platform
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="menu-developers" popovertarget="menu-developers">
-              Developers
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="menu-network" popovertarget="menu-network">
-              Network
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="menu-ecosystem" popovertarget="menu-ecosystem">
-              Ecosystem
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </li>
-          <li><a class="nav-link" href="/pricing/">Pricing</a></li>
-        </ul>
-      </nav>
-
-      <div class="nav-actions">
-        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Color theme: Dark. Click to cycle theme.">
-          <span class="mono" data-theme-label>Dark</span>
-        </button>
-        <a class="btn btn-primary btn-sm nav-desktop-cta" href="/developers/">Start Building</a>
-        <button type="button" class="nav-mobile-trigger" popovertarget="mobile-nav" aria-label="Open navigation menu">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div id="menu-platform" popover="auto" class="nav-dropdown-panel">
-      <a class="nav-dropdown-item" href="/ai/"><strong>Distributed AI Inference</strong><span>LLMs, embeddings, OCR &amp; TTS via unified APIs</span></a>
-      <a class="nav-dropdown-item" href="/compute/"><strong>Isolated Compute</strong><span>Firecracker MicroVMs with Linux KVM isolation</span></a>
-      <a class="nav-dropdown-item" href="/storage/"><strong>P2P Storage</strong><span>Iroh Blobs, signed CRDT streams &amp; Sled KV</span></a>
-      <a class="nav-dropdown-item" href="/edge/"><strong>Mobile &amp; Edge Compute</strong><span>CyberFly Waft (Android/iOS) &amp; opt-in LiteRT-LM</span></a>
-      <a class="nav-dropdown-item" href="/models/"><strong>Model Catalog</strong><span>Gemma 4, EmbeddingGemma 2, PP-OCRv5/v6 &amp; TTS</span></a>
-    </div>
-
-    <div id="menu-developers" popover="auto" class="nav-dropdown-panel">
-      <a class="nav-dropdown-item" href="/developers/"><strong>Developer Quickstart</strong><span>REST, GraphQL, SSE streaming &amp; SDK examples</span></a>
-      <a class="nav-dropdown-item" href="/playground/"><strong>Interactive Playground</strong><span>Test endpoints live or preview request payloads</span></a>
-      <a class="nav-dropdown-item" href="/nodes/"><strong>Run a Node</strong><span>Deploy storage, AI inference or compute workers</span></a>
-      <a class="nav-dropdown-item" href="/hardware/"><strong>Hardware &amp; IoT Nodes</strong><span>Raspberry Pi, SBC, dedicated server &amp; Docker setups</span></a>
-    </div>
-
-    <div id="menu-network" popover="auto" class="nav-dropdown-panel">
-      <a class="nav-dropdown-item" href="/network/"><strong>Network Explorer</strong><span>Connect a gateway to inspect peers &amp; capacity</span></a>
-      <a class="nav-dropdown-item" href="/status/"><strong>Network Status</strong><span>Runtime verification &amp; component availability</span></a>
-      <a class="nav-dropdown-item" href="/roadmap/"><strong>Roadmap</strong><span>Delivered phases, active validation &amp; next milestones</span></a>
-    </div>
-
-    <div id="menu-ecosystem" popover="auto" class="nav-dropdown-panel">
-      <a class="nav-dropdown-item" href="/ecosystem/"><strong>Ecosystem Overview</strong><span>Open-source repositories, tools &amp; community</span></a>
-      <a class="nav-dropdown-item" href="/token/"><strong>CFLY Tokenomics</strong><span>Kadena free.cyberfly_token (100M fixed supply)</span></a>
-      <a class="nav-dropdown-item" href="/wallet/"><strong>CyberFly Wallet</strong><span>Web wallet access &amp; balance verification</span></a>
-      <a class="nav-dropdown-item" href="/balance.html"><strong>Token Balance Checker</strong><span>Inspect live Kadena CFLY balances &amp; liquidity</span></a>
-      <a class="nav-dropdown-item" href="/iot/"><strong>IoT &amp; Device Messaging</strong><span>Signed real-time telemetry over P2P pubsub</span></a>
-    </div>
-
-    <div id="mobile-nav" popover="auto" class="mobile-drawer" aria-label="Mobile Navigation">
-      <div class="mobile-drawer-group">
-        <div class="mobile-drawer-label">Platform</div>
-        <div class="mobile-drawer-links">
-          <a href="/ai/">Distributed AI Inference</a>
-          <a href="/compute/">Isolated Compute</a>
-          <a href="/storage/">P2P Storage</a>
-          <a href="/edge/">Mobile &amp; Edge Compute</a>
-          <a href="/models/">Model Catalog</a>
-        </div>
-      </div>
-      <div class="mobile-drawer-group">
-        <div class="mobile-drawer-label">Developers</div>
-        <div class="mobile-drawer-links">
-          <a href="/developers/">API Quickstart</a>
-          <a href="/playground/">Playground</a>
-          <a href="/nodes/">Run a Node</a>
-          <a href="/hardware/">Hardware Requirements</a>
-        </div>
-      </div>
-      <div class="mobile-drawer-group">
-        <div class="mobile-drawer-label">Network &amp; Ecosystem</div>
-        <div class="mobile-drawer-links">
-          <a href="/network/">Network Explorer</a>
-          <a href="/status/">Status</a>
-          <a href="/roadmap/">Roadmap</a>
-          <a href="/pricing/">Pricing</a>
-          <a href="/token/">CFLY Tokenomics</a>
-          <a href="/balance.html">Balance Checker</a>
-          <a href="/wallet/">Wallet</a>
-          <a href="/iot/">IoT &amp; Telemetry</a>
-        </div>
-      </div>
-      <div class="mt-2">
-        <a class="btn btn-primary" style="width:100%" href="/developers/">Start Building</a>
-      </div>
-    </div>
-  </header>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header"><div class="container nav-inner"><a class="brand-link" href="/"><img src="/assets/images/newlogo.png" alt="" width="30" height="30"><span>CyberFly</span></a>
+<nav class="nav-primary" aria-label="Primary"><ul class="nav-list"><li><button class="nav-dropdown-trigger" popovertarget="menu-Products" aria-controls="menu-Products" aria-expanded="false">Products <span aria-hidden="true">⌄</span></button></li><li><button class="nav-dropdown-trigger" popovertarget="menu-Developers" aria-controls="menu-Developers" aria-expanded="false">Developers <span aria-hidden="true">⌄</span></button></li><li><button class="nav-dropdown-trigger" popovertarget="menu-Network" aria-controls="menu-Network" aria-expanded="false">Network <span aria-hidden="true">⌄</span></button></li><li><button class="nav-dropdown-trigger" popovertarget="menu-Ecosystem" aria-controls="menu-Ecosystem" aria-expanded="false">Ecosystem <span aria-hidden="true">⌄</span></button></li><li><a class="nav-link" href="/pricing/">Pricing</a></li></ul></nav>
+<div class="nav-actions"><button class="theme-toggle" data-theme-toggle aria-label="Change color theme"><span data-theme-label>Dark</span></button><a class="btn btn-primary btn-sm nav-desktop-cta" href="/developers/">Get Started</a><button class="nav-mobile-trigger" popovertarget="mobile-nav" aria-label="Open navigation menu">Menu</button></div></div>
+<div id="menu-Products" popover="auto" class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/ai/">AI Inference</a><a class="nav-dropdown-item" href="/compute/">Compute</a><a class="nav-dropdown-item" href="/database/">Database</a><a class="nav-dropdown-item" href="/storage/">Storage</a></div><div id="menu-Developers" popover="auto" class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/developers/">Documentation</a><a class="nav-dropdown-item" href="/developers/#api-reference">API Reference</a><a class="nav-dropdown-item" href="/models/">Model Catalog</a><a class="nav-dropdown-item" href="/playground/">Playground</a><a class="nav-dropdown-item" href="/developers/#sdks">SDKs</a><a class="nav-dropdown-item" href="/console/">Console</a><a class="nav-dropdown-item" href="/security/">Security</a><a class="nav-dropdown-item" href="https://github.com/cyberfly-io/cyberfly-rust-node">GitHub</a></div><div id="menu-Network" popover="auto" class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/nodes/">Run a Node</a><a class="nav-dropdown-item" href="/network/">Network Explorer</a><a class="nav-dropdown-item" href="/hardware/">Hardware Requirements</a><a class="nav-dropdown-item" href="/edge/">Edge and Mobile</a><a class="nav-dropdown-item" href="/status/">Network Status</a></div><div id="menu-Ecosystem" popover="auto" class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/ecosystem/">Ecosystem</a><a class="nav-dropdown-item" href="/token/">CFLY Token</a><a class="nav-dropdown-item" href="/wallet/">Wallet</a><a class="nav-dropdown-item" href="/iot/">IoT</a><a class="nav-dropdown-item" href="https://t.me/cyberfly_io">Community</a><a class="nav-dropdown-item" href="/roadmap/">Roadmap</a></div>
+<nav id="mobile-nav" popover="auto" class="mobile-drawer" aria-label="Mobile navigation"><div class="mobile-drawer-group"><div class="mobile-drawer-label">Products</div><div class="mobile-drawer-links"><a class="" href="/ai/">AI Inference</a><a class="" href="/compute/">Compute</a><a class="" href="/database/">Database</a><a class="" href="/storage/">Storage</a></div></div><div class="mobile-drawer-group"><div class="mobile-drawer-label">Developers</div><div class="mobile-drawer-links"><a class="" href="/developers/">Documentation</a><a class="" href="/developers/#api-reference">API Reference</a><a class="" href="/models/">Model Catalog</a><a class="" href="/playground/">Playground</a><a class="" href="/developers/#sdks">SDKs</a><a class="" href="/console/">Console</a><a class="" href="/security/">Security</a><a class="" href="https://github.com/cyberfly-io/cyberfly-rust-node">GitHub</a></div></div><div class="mobile-drawer-group"><div class="mobile-drawer-label">Network</div><div class="mobile-drawer-links"><a class="" href="/nodes/">Run a Node</a><a class="" href="/network/">Network Explorer</a><a class="" href="/hardware/">Hardware Requirements</a><a class="" href="/edge/">Edge and Mobile</a><a class="" href="/status/">Network Status</a></div></div><div class="mobile-drawer-group"><div class="mobile-drawer-label">Ecosystem</div><div class="mobile-drawer-links"><a class="" href="/ecosystem/">Ecosystem</a><a class="" href="/token/">CFLY Token</a><a class="" href="/wallet/">Wallet</a><a class="" href="/iot/">IoT</a><a class="" href="https://t.me/cyberfly_io">Community</a><a class="" href="/roadmap/">Roadmap</a></div></div><a class="" href="/pricing/">Pricing</a><a class="" href="/developers/">Get Started</a></nav></header>
   <main id="main-content">
+<section id="home" class="cloud-hero"><div class="container hero-grid"><div><p class="section-eyebrow">THE DECENTRALIZED CLOUD</p><h1>The cloud<br><em>without</em><br>boundaries.</h1><p class="hero-lead">Run AI, deploy compute, query distributed databases and store data across a peer-to-peer network of independent infrastructure.</p><div class="hero-actions"><a class="btn btn-primary" href="/developers/">Start Building</a><a class="btn btn-secondary" href="/nodes/">Run a Node</a></div><div class="hero-links"><a href="/developers/">Explore Documentation</a><a href="https://github.com/cyberfly-io/cyberfly-rust-node">View GitHub</a></div></div><figure class="mesh"><svg viewBox="0 0 470 325" role="img" aria-label="A gateway connected to CPU, GPU, desktop, storage, mobile and ARM peers"><defs><pattern id="lattice" width="40" height="20" patternUnits="userSpaceOnUse"><path d="M0 0L40 20M40 0L0 20" fill="none" stroke="#264259" stroke-width=".55"/></pattern></defs><rect width="470" height="325" fill="url(#lattice)"/><path class="route-line" d="M237 170 L165 204.56 L93 112" fill="none" stroke="#68dfc6" stroke-dasharray="4 4"/><g transform="translate(71 112)" stroke="#68dfc6" stroke-width="1.15" stroke-linejoin="round">
+    <path fill="#132d3c" d="M0 0l22 10.559999999999999v-31l-22 -10.559999999999999z"/>
+    <path fill="#0e2132" d="M22 10.559999999999999l22 -10.559999999999999v-31l-22 10.559999999999999z"/>
+    <path fill="#203a4b" d="M0 -31l22 -10.559999999999999 22 10.559999999999999 -22 10.559999999999999z"/>
+    <path opacity=".6" d="M4 -5l14 6.72"/><path opacity=".6" d="M4 -13l14 6.72"/><path opacity=".6" d="M4 -21l14 6.72"/></g><text x="93" y="137" text-anchor="middle">CPU</text><path class="route-line" d="M237 170 L238 169.52 L239 68" fill="none" stroke="#a8a2f8" stroke-dasharray="4 4"/><g transform="translate(215 68)" stroke="#a8a2f8" stroke-width="1.15" stroke-linejoin="round">
+    <path fill="#132d3c" d="M0 0l24 11.52v-38l-24 -11.52z"/>
+    <path fill="#0e2132" d="M24 11.52l24 -11.52v-38l-24 11.52z"/>
+    <path fill="#203a4b" d="M0 -38l24 -11.52 24 11.52 -24 11.52z"/>
+    <path opacity=".6" d="M4 -5l16 7.68"/><path opacity=".6" d="M4 -13l16 7.68"/><path opacity=".6" d="M4 -21l16 7.68"/><path opacity=".6" d="M4 -29l16 7.68"/></g><text x="239" y="93" text-anchor="middle">GPU</text><path class="route-line" d="M237 170 L320.5 129.92000000000002 L404 127" fill="none" stroke="#7cc1ec" stroke-dasharray="4 4"/><g transform="translate(382 127)" stroke="#7cc1ec" stroke-width="1.15" stroke-linejoin="round">
+    <path fill="#132d3c" d="M0 0l22 10.559999999999999v-27l-22 -10.559999999999999z"/>
+    <path fill="#0e2132" d="M22 10.559999999999999l22 -10.559999999999999v-27l-22 10.559999999999999z"/>
+    <path fill="#203a4b" d="M0 -27l22 -10.559999999999999 22 10.559999999999999 -22 10.559999999999999z"/>
+    <path opacity=".6" d="M4 -5l14 6.72"/><path opacity=".6" d="M4 -13l14 6.72"/><path opacity=".6" d="M4 -21l14 6.72"/></g><text x="404" y="152" text-anchor="middle">DESKTOP</text><path class="route-line" d="M237 170 L317.5 131.36 L398 238" fill="none" stroke="#e7ae79" stroke-dasharray="4 4"/><g transform="translate(377 238)" stroke="#e7ae79" stroke-width="1.15" stroke-linejoin="round">
+    <path fill="#132d3c" d="M0 0l21 10.08v-39l-21 -10.08z"/>
+    <path fill="#0e2132" d="M21 10.08l21 -10.08v-39l-21 10.08z"/>
+    <path fill="#203a4b" d="M0 -39l21 -10.08 21 10.08 -21 10.08z"/>
+    <path opacity=".6" d="M4 -5l13 6.24"/><path opacity=".6" d="M4 -13l13 6.24"/><path opacity=".6" d="M4 -21l13 6.24"/><path opacity=".6" d="M4 -29l13 6.24"/></g><text x="398" y="263" text-anchor="middle">BLOB</text><path class="route-line" d="M237 170 L241.5 167.84 L246 285" fill="none" stroke="#7cc1ec" stroke-dasharray="4 4"/><g transform="translate(231 285)" stroke="#7cc1ec" stroke-width="1.15" stroke-linejoin="round">
+    <path fill="#132d3c" d="M0 0l15 7.199999999999999v-10l-15 -7.199999999999999z"/>
+    <path fill="#0e2132" d="M15 7.199999999999999l15 -7.199999999999999v-10l-15 7.199999999999999z"/>
+    <path fill="#203a4b" d="M0 -10l15 -7.199999999999999 15 7.199999999999999 -15 7.199999999999999z"/>
+    <path opacity=".6" d="M4 -5l7 3.36"/></g><text x="246" y="310" text-anchor="middle">MOBILE</text><path class="route-line" d="M237 170 L159.5 207.2 L82 232" fill="none" stroke="#a8a2f8" stroke-dasharray="4 4"/><g transform="translate(65 232)" stroke="#a8a2f8" stroke-width="1.15" stroke-linejoin="round">
+    <path fill="#132d3c" d="M0 0l17 8.16v-13l-17 -8.16z"/>
+    <path fill="#0e2132" d="M17 8.16l17 -8.16v-13l-17 8.16z"/>
+    <path fill="#203a4b" d="M0 -13l17 -8.16 17 8.16 -17 8.16z"/>
+    <path opacity=".6" d="M4 -5l9 4.32"/></g><text x="82" y="257" text-anchor="middle">ARM</text><g transform="translate(202 170)" stroke="#68dfc6" stroke-width="1.15" stroke-linejoin="round">
+    <path fill="#132d3c" d="M0 0l35 16.8v-16l-35 -16.8z"/>
+    <path fill="#0e2132" d="M35 16.8l35 -16.8v-16l-35 16.8z"/>
+    <path fill="#203a4b" d="M0 -16l35 -16.8 35 16.8 -35 16.8z"/>
+    <path opacity=".6" d="M4 -5l27 12.959999999999999"/><path opacity=".6" d="M4 -13l27 12.959999999999999"/></g><g transform="translate(206 151)" stroke="#68dfc6" stroke-width="1.15" stroke-linejoin="round">
+    <path fill="#132d3c" d="M0 0l31 14.879999999999999v-14l-31 -14.879999999999999z"/>
+    <path fill="#0e2132" d="M31 14.879999999999999l31 -14.879999999999999v-14l-31 14.879999999999999z"/>
+    <path fill="#203a4b" d="M0 -14l31 -14.879999999999999 31 14.879999999999999 -31 14.879999999999999z"/>
+    <path opacity=".6" d="M4 -5l23 11.04"/></g><g transform="translate(211 133)" stroke="#68dfc6" stroke-width="1.15" stroke-linejoin="round">
+    <path fill="#132d3c" d="M0 0l26 12.48v-11l-26 -12.48z"/>
+    <path fill="#0e2132" d="M26 12.48l26 -12.48v-11l-26 12.48z"/>
+    <path fill="#203a4b" d="M0 -11l26 -12.48 26 12.48 -26 12.48z"/>
+    <path opacity=".6" d="M4 -5l18 8.64"/></g></svg><figcaption>Network topology <span>Conceptual diagram</span></figcaption></figure></div></section><section class="cloud-section" id="features"><div class="container"><p class="section-eyebrow">Products</p><h2>Everything you need to build. One distributed network.</h2><div class="product-grid" id="capabilities"><a class="product-tile" href="/ai/"><svg class="product-art" viewBox="0 0 200 118" role="img" aria-label="Layered inference processor"><path d="M15 93l82-40 88 42M48 105l83-40M27 79l91 44" stroke="#68dfc6" opacity=".35" fill="none"/><g transform="translate(70 85)" stroke="#68dfc6" stroke-width="1.15" stroke-linejoin="round">
+    <path fill="#132d3c" d="M0 0l23 11.04v-9l-23 -11.04z"/>
+    <path fill="#0e2132" d="M23 11.04l23 -11.04v-9l-23 11.04z"/>
+    <path fill="#203a4b" d="M0 -9l23 -11.04 23 11.04 -23 11.04z"/>
+    <path opacity=".6" d="M4 -5l15 7.199999999999999"/></g><g transform="translate(76 72)" stroke="#68dfc6" stroke-width="1.15" stroke-linejoin="round">
+    <path fill="#132d3c" d="M0 0l17 8.16v-8l-17 -8.16z"/>
+    <path fill="#0e2132" d="M17 8.16l17 -8.16v-8l-17 8.16z"/>
+    <path fill="#203a4b" d="M0 -8l17 -8.16 17 8.16 -17 8.16z"/>
+    <path opacity=".6" d="M4 -5l9 4.32"/></g><g transform="translate(81 61)" stroke="#68dfc6" stroke-width="1.15" stroke-linejoin="round">
+    <path fill="#132d3c" d="M0 0l12 5.76v-6l-12 -5.76z"/>
+    <path fill="#0e2132" d="M12 5.76l12 -5.76v-6l-12 5.76z"/>
+    <path fill="#203a4b" d="M0 -6l12 -5.76 12 5.76 -12 5.76z"/>
+    </g></svg><h3>CyberFly AI</h3><p>Unified inference infrastructure for language models, embeddings, document intelligence and multilingual speech.</p><small>Developer Preview</small></a><a class="product-tile" href="/compute/"><svg class="product-art" viewBox="0 0 200 118" role="img" aria-label="Four separate MicroVMs on two physical hosts"><g transform="translate(20 72)" stroke="#a8a2f8" stroke-width="1.15" stroke-linejoin="round">
+    <path fill="#132d3c" d="M0 0l31 14.879999999999999v-13l-31 -14.879999999999999z"/>
+    <path fill="#0e2132" d="M31 14.879999999999999l31 -14.879999999999999v-13l-31 14.879999999999999z"/>
+    <path fill="#203a4b" d="M0 -13l31 -14.879999999999999 31 14.879999999999999 -31 14.879999999999999z"/>
+    <path opacity=".6" d="M4 -5l23 11.04"/></g><g transform="translate(105 72)" stroke="#a8a2f8" stroke-width="1.15" stroke-linejoin="round">
+    <path fill="#132d3c" d="M0 0l31 14.879999999999999v-13l-31 -14.879999999999999z"/>
+    <path fill="#0e2132" d="M31 14.879999999999999l31 -14.879999999999999v-13l-31 14.879999999999999z"/>
+    <path fill="#203a4b" d="M0 -13l31 -14.879999999999999 31 14.879999999999999 -31 14.879999999999999z"/>
+    <path opacity=".6" d="M4 -5l23 11.04"/></g><g transform="translate(28 56)" stroke="#a8a2f8" stroke-width="1.15" stroke-linejoin="round">
+    <path fill="#132d3c" d="M0 0l10 4.8v-10l-10 -4.8z"/>
+    <path fill="#0e2132" d="M10 4.8l10 -4.8v-10l-10 4.8z"/>
+    <path fill="#203a4b" d="M0 -10l10 -4.8 10 4.8 -10 4.8z"/>
+    <path opacity=".6" d="M4 -5l2 0.96"/></g><g transform="translate(51 66)" stroke="#a8a2f8" stroke-width="1.15" stroke-linejoin="round">
+    <path fill="#132d3c" d="M0 0l10 4.8v-10l-10 -4.8z"/>
+    <path fill="#0e2132" d="M10 4.8l10 -4.8v-10l-10 4.8z"/>
+    <path fill="#203a4b" d="M0 -10l10 -4.8 10 4.8 -10 4.8z"/>
+    <path opacity=".6" d="M4 -5l2 0.96"/></g><g transform="translate(113 56)" stroke="#a8a2f8" stroke-width="1.15" stroke-linejoin="round">
+    <path fill="#132d3c" d="M0 0l10 4.8v-10l-10 -4.8z"/>
+    <path fill="#0e2132" d="M10 4.8l10 -4.8v-10l-10 4.8z"/>
+    <path fill="#203a4b" d="M0 -10l10 -4.8 10 4.8 -10 4.8z"/>
+    <path opacity=".6" d="M4 -5l2 0.96"/></g><g transform="translate(136 66)" stroke="#a8a2f8" stroke-width="1.15" stroke-linejoin="round">
+    <path fill="#132d3c" d="M0 0l10 4.8v-10l-10 -4.8z"/>
+    <path fill="#0e2132" d="M10 4.8l10 -4.8v-10l-10 4.8z"/>
+    <path fill="#203a4b" d="M0 -10l10 -4.8 10 4.8 -10 4.8z"/>
+    <path opacity=".6" d="M4 -5l2 0.96"/></g><g fill="#d6d4ea" font-size="8" font-family="monospace"><text x="36" y="100">HOST A</text><text x="122" y="100">HOST B</text></g></svg><h3>CyberFly Compute</h3><p>Isolated computing environments powered by independent infrastructure.</p><small>Developer Preview</small></a><a class="product-tile" href="/database/"><svg class="product-art" viewBox="0 0 200 118" role="img" aria-label="Stacked database records"><path d="M15 93l82-40 88 42M48 105l83-40M27 79l91 44" stroke="#7cc1ec" opacity=".35" fill="none"/><g transform="translate(74 88)" stroke="#7cc1ec" stroke-width="1.15" stroke-linejoin="round">
+    <path fill="#132d3c" d="M0 0l23 11.04v-8l-23 -11.04z"/>
+    <path fill="#0e2132" d="M23 11.04l23 -11.04v-8l-23 11.04z"/>
+    <path fill="#203a4b" d="M0 -8l23 -11.04 23 11.04 -23 11.04z"/>
+    <path opacity=".6" d="M4 -5l15 7.199999999999999"/></g><g transform="translate(74 76)" stroke="#7cc1ec" stroke-width="1.15" stroke-linejoin="round">
+    <path fill="#132d3c" d="M0 0l23 11.04v-8l-23 -11.04z"/>
+    <path fill="#0e2132" d="M23 11.04l23 -11.04v-8l-23 11.04z"/>
+    <path fill="#203a4b" d="M0 -8l23 -11.04 23 11.04 -23 11.04z"/>
+    <path opacity=".6" d="M4 -5l15 7.199999999999999"/></g><g transform="translate(74 64)" stroke="#7cc1ec" stroke-width="1.15" stroke-linejoin="round">
+    <path fill="#132d3c" d="M0 0l23 11.04v-8l-23 -11.04z"/>
+    <path fill="#0e2132" d="M23 11.04l23 -11.04v-8l-23 11.04z"/>
+    <path fill="#203a4b" d="M0 -8l23 -11.04 23 11.04 -23 11.04z"/>
+    <path opacity=".6" d="M4 -5l15 7.199999999999999"/></g></svg><h3>CyberFly Database</h3><p>Distributed application data with flexible data structures, filtering and synchronization.</p><small>Available</small></a><a class="product-tile" href="/storage/"><svg class="product-art" viewBox="0 0 200 118" role="img" aria-label="Two peers transfer and verify the same content-addressed blob"><path class="route-line" d="M42 70L92 46L154 76" fill="none" stroke="#e7ae79" stroke-dasharray="4 4"/><g transform="translate(25 75)" stroke="#e7ae79" stroke-width="1.15" stroke-linejoin="round">
+    <path fill="#132d3c" d="M0 0l17 8.16v-17l-17 -8.16z"/>
+    <path fill="#0e2132" d="M17 8.16l17 -8.16v-17l-17 8.16z"/>
+    <path fill="#203a4b" d="M0 -17l17 -8.16 17 8.16 -17 8.16z"/>
+    <path opacity=".6" d="M4 -5l9 4.32"/><path opacity=".6" d="M4 -13l9 4.32"/></g><g transform="translate(138 75)" stroke="#e7ae79" stroke-width="1.15" stroke-linejoin="round">
+    <path fill="#132d3c" d="M0 0l17 8.16v-17l-17 -8.16z"/>
+    <path fill="#0e2132" d="M17 8.16l17 -8.16v-17l-17 8.16z"/>
+    <path fill="#203a4b" d="M0 -17l17 -8.16 17 8.16 -17 8.16z"/>
+    <path opacity=".6" d="M4 -5l9 4.32"/><path opacity=".6" d="M4 -13l9 4.32"/></g><g fill="#e6d6c7" font-family="monospace" text-anchor="middle" font-size="8"><text x="96" y="37">BLAKE3</text><text x="42" y="101">PEER A</text><text x="155" y="101">PEER B</text></g></svg><h3>CyberFly Storage</h3><p>Content-addressed peer-to-peer file and blob storage.</p><small>Available</small></a></div></div></section><section class="cloud-section" ><div class="container"><p class="section-eyebrow">Model catalog</p><h2>Choose a model for your workload.</h2><dl class="spec-list"><div><dt>Language</dt><dd>Gemma 4 E4B IT QAT</dd></div><div><dt>Embeddings</dt><dd>EmbeddingGemma 2</dd></div><div><dt>OCR</dt><dd>PP-OCRv5/v6</dd></div><div><dt>Speech</dt><dd>Mithi Tiny and Supertonic 3</dd></div></dl><p>Developer Preview. Live model execution awaits acceptance.</p><a href="/models/">Explore model profiles</a></div></section><section class="cloud-section" ><div class="container"><p class="section-eyebrow">Developer experience</p><h2>Discover what your gateway can run.</h2><p>Set GATEWAY to your authorized gateway origin and API_KEY to its tenant credential. This development-preview request lists its model catalog.</p><div class="code-window" data-tabs><div class="tab-bar"><div role="tablist" aria-label="Example language"><button id="t-cURL" role="tab" aria-controls="p-cURL" aria-selected="true" tabindex="0">cURL</button><button id="t-Python" role="tab" aria-controls="p-Python" aria-selected="false" tabindex="-1">Python</button><button id="t-JavaScript" role="tab" aria-controls="p-JavaScript" aria-selected="false" tabindex="-1">JavaScript</button></div><button data-copy-code class="copy-btn">Copy</button></div><div id="p-cURL" role="tabpanel" aria-labelledby="t-cURL" ><pre tabindex="0" class="code-pre"><code>curl --fail-with-body &quot;$GATEWAY/v1/models&quot; -H &quot;Authorization: Bearer $API_KEY&quot;</code></pre></div><div id="p-Python" role="tabpanel" aria-labelledby="t-Python" hidden><pre tabindex="0" class="code-pre"><code>import os, requests
 
-    <!-- 1. Hero Section -->
-    <section id="home" class="hero">
-      <div class="container grid-sidebar">
-        <div>
-          <div class="section-eyebrow">
-            <span class="badge badge-available">Open-Source Infrastructure</span>
-            <span>Rust + Iroh QUIC + Firecracker</span>
-          </div>
-          <h1 class="hero-title">Intelligence without centralized infrastructure.</h1>
-          <p class="hero-lead">
-            Build with AI, compute and storage powered by a distributed network of independent devices and servers.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="/developers/">Start Building</a>
-            <a class="btn btn-secondary" href="/nodes/">Run a Node</a>
-            <a class="btn btn-ghost" href="/models/">Explore Models</a>
-          </div>
-          <div class="hero-meta">
-            <span class="hero-meta-item"><strong>HTTP + QUIC</strong> OpenAI-style &amp; P2P RPC</span>
-            <span class="hero-meta-item"><strong>Iroh Blobs</strong> Content-addressed weights</span>
-            <span class="hero-meta-item"><strong>KVM MicroVMs</strong> Tenant-isolated workloads</span>
-          </div>
-        </div>
-
-        <div class="topology-frame">
-          <div class="topology-bar">
-            <span>cyberfly-control-plane // /cyberfly/inference/1</span>
-            <span class="badge badge-preview">Logical Mesh</span>
-          </div>
-          <div class="topology-canvas-wrap">
-            <canvas data-topology-canvas aria-label="Architectural topology schematic connecting gateway scheduler, LLM worker, OCR/TTS worker, Firecracker microVM, Iroh blob storage, and mobile edge"></canvas>
-          </div>
-          <div class="topology-caption">
-            <span>Architectural topology schematic — not live geographic telemetry</span>
-            <a href="/network/">Inspect live nodes &rarr;</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. Capabilities Section -->
-    <section id="features" class="section section-alt">
-      <div id="capabilities" class="container">
-        <div class="section-header">
-          <div class="section-eyebrow">Core Capabilities</div>
-          <h2>Four coordinated infrastructure layers on one peer-to-peer fabric.</h2>
-          <p class="section-lead">Deploy an individual role or compose storage, native AI runtimes, and isolated execution on dedicated Linux servers or edge hardware.</p>
-        </div>
-
-        <div class="grid-4">
-          <article class="card">
-            <div class="cluster" style="justify-content:space-between">
-              <div class="card-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3"/></svg>
-              </div>
-              <span class="badge badge-preview">Developer Preview</span>
-            </div>
-            <h3>AI Inference</h3>
-            <p>Distributed chat, embeddings, multilingual OCR, and speech synthesis powered by native <code>llama.cpp</code>, NCNN, and ONNX Runtime backends.</p>
-            <div class="card-footer">
-              <span class="mono" style="font-size:0.78rem;color:var(--text-muted)">/v1/chat, /ocr, /speech</span>
-              <a href="/ai/">Explore &rarr;</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="cluster" style="justify-content:space-between">
-              <div class="card-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m17-6h3m-3 6h3"/></svg>
-              </div>
-              <span class="badge badge-preview">Developer Preview</span>
-            </div>
-            <h3>Isolated Compute</h3>
-            <p>Hardware-virtualized Firecracker MicroVMs over P2P leases with approved SHA-256 kernel and rootfs images, memory/CPU caps, and fail-closed Jailer isolation.</p>
-            <div class="card-footer">
-              <span class="mono" style="font-size:0.78rem;color:var(--text-muted)">/v1/compute/instances</span>
-              <a href="/compute/">Explore &rarr;</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="cluster" style="justify-content:space-between">
-              <div class="card-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 11v8c0 1.66 3.58 3 8 3s8-1.34 8-3v-8"/></svg>
-              </div>
-              <span class="badge badge-available">Available</span>
-            </div>
-            <h3>P2P Storage</h3>
-            <p>Content-addressed Iroh Blobs for verifiable model weights and assets, paired with signed Ed25519 CRDT streams, GraphQL queries, and local Sled persistence.</p>
-            <div class="card-footer">
-              <span class="mono" style="font-size:0.78rem;color:var(--text-muted)">/blobs, /graphql</span>
-              <a href="/storage/">Explore &rarr;</a>
-            </div>
-          </article>
-
-          <article class="card">
-            <div class="cluster" style="justify-content:space-between">
-              <div class="card-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
-              </div>
-              <span class="badge badge-dev">In Development</span>
-            </div>
-            <h3>Mobile &amp; Edge</h3>
-            <p>Policy-gated CyberFly Waft mobile nodes (Android &amp; iOS) with opt-in LiteRT-LM on-device models, battery and thermal safeguards, and signed IoT device telemetry.</p>
-            <div class="card-footer">
-              <span class="mono" style="font-size:0.78rem;color:var(--text-muted)">LiteRT-LM + Discovery v2</span>
-              <a href="/edge/">Explore &rarr;</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Architecture Pipeline Section -->
-    <section class="section section-grid">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-eyebrow">Architecture Pipeline</div>
-          <h2>From REST or GraphQL request to verified node execution.</h2>
-          <p class="section-lead">CyberFly separates developer-facing HTTP interfaces from QUIC peer scheduling, native execution isolation, and cryptographic metering.</p>
-        </div>
-
-        <div class="arch-flow">
-          <div class="arch-layer">
-            <div class="arch-layer-num">01 / APPLICATION APIS</div>
-            <h3>Unified HTTP &amp; Streams</h3>
-            <p style="font-size:0.9rem">OpenAI-compatible JSON + SSE routes under <code>/v1/*</code>, tenant-scoped Bearer keys, idempotent request IDs, and <code>/graphql</code> + WebSocket subscriptions.</p>
-          </div>
-          <div class="arch-layer">
-            <div class="arch-layer-num">02 / CONTROL PLANE</div>
-            <h3>Iroh QUIC Mesh</h3>
-            <p style="font-size:0.9rem">Signed capability advertisements, resource leases, pre-response failover routing, anti-replay sequence counters, and cooperative cancellation.</p>
-          </div>
-          <div class="arch-layer">
-            <div class="arch-layer-num">03 / NATIVE RUNTIMES</div>
-            <h3>Verified Execution</h3>
-            <p style="font-size:0.9rem">Pinned <code>llama.cpp</code> + <code>mtmd</code>, NCNN OCR pipeline, ONNX Runtime TTS, Firecracker KVM MicroVMs, and BLAKE3 Iroh Blobs.</p>
-          </div>
-          <div class="arch-layer">
-            <div class="arch-layer-num">04 / OPERATOR FLEET</div>
-            <h3>Independent Hardware</h3>
-            <p style="font-size:0.9rem">Role-configured Linux servers, ARM single-board computers, and opt-in mobile edge devices returning signed usage receipts.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Supported AI Models Section -->
-    <section id="models" class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-eyebrow">Model Matrix</div>
-          <h2>Curated open-weight models across text, vision, documents, and speech.</h2>
-          <p class="section-lead">Each model is pinned to an upstream repository and served through reproducible quantization profiles.</p>
-        </div>
-
-        <div class="table-wrap">
-          <table class="spec-table">
-            <thead>
-              <tr>
-                <th>Model ID</th>
-                <th>Capability</th>
-                <th>Upstream Source</th>
-                <th>Runtime</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>gemma-4-e4b-it</code></td>
-                <td>Instruction chat, reasoning &amp; vision</td>
-                <td><code>unsloth/gemma-4-E4B-it-qat-GGUF</code></td>
-                <td><code>llama.cpp</code> + <code>mtmd</code></td>
-                <td><span class="badge badge-preview">Native Validation</span></td>
-              </tr>
-              <tr>
-                <td><code>embeddinggemma-2</code></td>
-                <td>Dense &amp; Matryoshka retrieval embeddings (128–768d)</td>
-                <td><code>unsloth/embeddinggemma-2-GGUF</code></td>
-                <td><code>llama.cpp</code> + <code>mtmd</code></td>
-                <td><span class="badge badge-preview">Native Validation</span></td>
-              </tr>
-              <tr>
-                <td><code>pp-ocrv5-6-ncnn</code></td>
-                <td>Multilingual OCR (Tamil, Telugu, Hindi, Arabic, English + PDF)</td>
-                <td><code>qefro/pp-OCRv5-6-ncnn</code></td>
-                <td>NCNN C++ / Rust FFI</td>
-                <td><span class="badge badge-preview">Native Validation</span></td>
-              </tr>
-              <tr>
-                <td><code>mithi-tiny</code></td>
-                <td>Tamil + English code-mixed speech synthesis</td>
-                <td><code>Oomni/mithi-tiny</code></td>
-                <td>ONNX Runtime</td>
-                <td><span class="badge badge-preview">Native Validation</span></td>
-              </tr>
-              <tr>
-                <td><code>supertonic-3</code></td>
-                <td>Multilingual fast speech synthesis (<code>M1</code>–<code>F5</code>, auto lang)</td>
-                <td><code>Supertone/supertonic-3</code></td>
-                <td>ONNX Runtime</td>
-                <td><span class="badge badge-preview">Native Validation</span></td>
-              </tr>
-              <tr>
-                <td><code>gemma-4-e2b-it-litert</code></td>
-                <td>Opt-in mobile edge chat &amp; mobile embeddings</td>
-                <td><code>LiteRT-LM</code> (Edge profile)</td>
-                <td>CyberFly Waft (Rust Edge)</td>
-                <td><span class="badge badge-dev">In Development</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="mt-3 cluster">
-          <a class="btn btn-secondary" href="/models/">View Full Model Catalog</a>
-          <a class="btn btn-ghost" href="/playground/">Open Interactive Playground</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. Developer Quickstart Section -->
-    <section id="developers" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-eyebrow">Developer Experience</div>
-          <h2>Build with a unified API.</h2>
-          <p class="section-lead">Interact with local gateways or remote peers using familiar HTTP endpoints with tenant-scoped Bearer authentication.</p>
-        </div>
-
-        <div class="code-window" data-tabs>
-          <div class="tab-bar">
-            <div role="tablist" aria-label="API Quickstart Examples">
-              <button role="tab" type="button" id="tab-qs-chat" aria-selected="true" aria-controls="panel-qs-chat" tabindex="0">Chat</button>
-              <button role="tab" type="button" id="tab-qs-emb" aria-selected="false" aria-controls="panel-qs-emb" tabindex="-1">Embeddings</button>
-              <button role="tab" type="button" id="tab-qs-ocr" aria-selected="false" aria-controls="panel-qs-ocr" tabindex="-1">OCR</button>
-              <button role="tab" type="button" id="tab-qs-tts" aria-selected="false" aria-controls="panel-qs-tts" tabindex="-1">TTS</button>
-              <button role="tab" type="button" id="tab-qs-vm" aria-selected="false" aria-controls="panel-qs-vm" tabindex="-1">Compute VM</button>
-              <button role="tab" type="button" id="tab-qs-blob" aria-selected="false" aria-controls="panel-qs-blob" tabindex="-1">Blobs</button>
-            </div>
-            <button type="button" class="copy-btn" data-copy-code>Copy</button>
-          </div>
-
-          <div role="tabpanel" id="panel-qs-chat" aria-labelledby="tab-qs-chat">
-            <pre class="code-pre"><code>curl -X POST https://your-gateway/v1/chat/completions   -H "Authorization: Bearer tenant-a:YOUR_API_SECRET"   -H "Content-Type: application/json"   -d '{
-    "model": "gemma-4-e4b-it",
-    "messages": [{"role": "user", "content": "Explain QUIC peer discovery concisely."}],
-    "max_tokens": 256,
-    "stream": true
-  }'</code></pre>
-          </div>
-          <div role="tabpanel" id="panel-qs-emb" aria-labelledby="tab-qs-emb" hidden="until-found">
-            <pre class="code-pre"><code>curl -X POST https://your-gateway/v1/embeddings   -H "Authorization: Bearer tenant-a:YOUR_API_SECRET"   -H "Content-Type: application/json"   -d '{
-    "model": "embeddinggemma-2",
-    "mode": "document",
-    "dimensions": 512,
-    "input": ["Decentralized inference over Iroh QUIC", "Isolated Firecracker microVMs"]
-  }'</code></pre>
-          </div>
-          <div role="tabpanel" id="panel-qs-ocr" aria-labelledby="tab-qs-ocr" hidden="until-found">
-            <pre class="code-pre"><code>curl -X POST https://your-gateway/v1/ocr   -H "Authorization: Bearer tenant-a:YOUR_API_SECRET"   -H "Content-Type: application/json"   -d '{
-    "model": "pp-ocrv5-6-ncnn",
-    "profile": "v6_small",
-    "language": "ta",
-    "mime_type": "image/png",
-    "data_base64": "&lt;BASE64_IMAGE_OR_PDF&gt;"
-  }'</code></pre>
-          </div>
-          <div role="tabpanel" id="panel-qs-tts" aria-labelledby="tab-qs-tts" hidden="until-found">
-            <pre class="code-pre"><code>curl -X POST https://your-gateway/v1/audio/speech   -H "Authorization: Bearer tenant-a:YOUR_API_SECRET"   -H "Content-Type: application/json"   -d '{
-    "model": "supertonic-3",
-    "voice": "M1",
-    "language": "auto",
-    "response_format": "wav",
-    "input": "Welcome to open distributed infrastructure."
-  }' --output speech.wav</code></pre>
-          </div>
-          <div role="tabpanel" id="panel-qs-vm" aria-labelledby="tab-qs-vm" hidden="until-found">
-            <pre class="code-pre"><code>curl -X POST https://your-gateway/v1/compute/instances   -H "Authorization: Bearer tenant-a:YOUR_API_SECRET"   -H "Content-Type: application/json"   -d '{
-    "vcpu_count": 2,
-    "mem_size_mib": 1024,
-    "disk_quota_mib": 2048,
-    "lease_duration_secs": 900,
-    "kernel_id": "linux-6.1-x86_64",
-    "rootfs_id": "alpine-worker-v1",
-    "allow_outbound_network": false
-  }'</code></pre>
-          </div>
-          <div role="tabpanel" id="panel-qs-blob" aria-labelledby="tab-qs-blob" hidden="until-found">
-            <pre class="code-pre"><code># Upload content-addressed blob and retrieve by BLAKE3 hash
-curl -X POST https://your-gateway/blobs/upload --data-binary @dataset.bin
-curl https://your-gateway/blobs/&lt;BLAKE3_HASH&gt; --output dataset.bin</code></pre>
-          </div>
-        </div>
-
-        <div class="mt-3 cluster">
-          <a class="btn btn-primary" href="/developers/">Read Developer Guide</a>
-          <a class="btn btn-secondary" href="/playground/">Try Interactive Playground</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6 & 7. Compute & Storage Deep-Dive Highlights -->
-    <section class="section section-alt">
-      <div class="container grid-2">
-        <article class="card">
-          <div class="section-eyebrow">6 / Hardware Virtualization</div>
-          <h3>Hardware-Isolated MicroVMs without container escape risk.</h3>
-          <p>Compute hosts run approved Firecracker + Jailer workloads on Linux KVM. Operators declare an explicit image catalog hashed by SHA-256 and enforce vCPU, memory, disk quota, lease timeout, and outbound network policies.</p>
-          <ul style="color:var(--text-secondary);padding-left:1.15rem">
-            <li>Fail-closed Jailer enforcement on compute workers</li>
-            <li>Remote provisioning over <code>/cyberfly/compute/1</code> QUIC RPC</li>
-            <li>No raw host filesystem paths accepted from tenant requests</li>
-          </ul>
-          <div class="card-footer">
-            <span class="badge badge-preview">Linux KVM Host Required</span>
-            <a href="/compute/">Compute Architecture &rarr;</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="section-eyebrow">7 / Verifiable Storage</div>
-          <h3>Content-addressed Iroh Blobs &amp; signed CRDT streams.</h3>
-          <p>Share model checkpoints, datasets, and application artifacts across peers with cryptographic verification. Sled provides fast embedded persistence while signed CRDT streams synchronize lightweight state.</p>
-          <ul style="color:var(--text-secondary);padding-left:1.15rem">
-            <li>Incremental P2P distribution via BLAKE3-verified chunks</li>
-            <li>GraphQL store, StoreMany, Query &amp; WebSocket real-time filters</li>
-            <li>Storage-only node profile with zero AI dependency footprint</li>
-          </ul>
-          <div class="card-footer">
-            <span class="badge badge-available">Production Baseline</span>
-            <a href="/storage/">Storage Layer Details &rarr;</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 8 & 9. Node Operator Overview + Network Transparency -->
-    <section id="nodes" class="section">
-      <div id="network" class="container grid-2">
-        <div class="stack-md">
-          <div class="section-eyebrow">8 / Infrastructure Providers</div>
-          <h2>Operate the role your hardware supports.</h2>
-          <p>Run lightweight storage-only nodes on single-board computers or enable <code>llama.cpp</code>, NCNN, ONNX Runtime, and Firecracker KVM roles on dedicated Linux servers.</p>
-          <div class="cluster">
-            <a class="btn btn-primary" href="/nodes/">Node Operator Guide</a>
-            <a class="btn btn-secondary" href="/hardware/">Hardware Profiles</a>
-          </div>
-        </div>
-
-        <div class="card-elevated stack-md">
-          <div class="section-eyebrow">9 / Network Transparency</div>
-          <h3>Real gateway telemetry — zero synthetic metrics.</h3>
-          <p>CyberFly does not publish fabricated peer counts, artificial TPS claims, or synthetic uptime banners on this website. Inspect health, active slots, and model availability directly from your own gateway or test cluster.</p>
-          <div class="cluster">
-            <a class="btn btn-secondary btn-sm" href="/network/">Open Network Explorer</a>
-            <a class="btn btn-ghost btn-sm" href="/status/">Component Matrix</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 10 & 11. Roadmap + Preserved Ecosystem & CFLY Token -->
-    <section id="roadmap" class="section section-alt">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-eyebrow">10 / Delivery Trajectory</div>
-          <h2>Engineering Roadmap</h2>
-        </div>
-
-        <div class="grid-3">
-          <div class="card">
-            <span class="badge badge-available">Completed</span>
-            <h3>Control Plane &amp; Hardening</h3>
-            <p>Iroh QUIC mesh, P2P blob distribution, GraphQL &amp; CRDT storage, OpenAI-compatible HTTP routes, SSRF/image-bomb/PDF sandboxing, and idempotent metering.</p>
-          </div>
-          <div class="card">
-            <span class="badge badge-dev">In Progress</span>
-            <h3>Native Linux Acceptance</h3>
-            <p>Native <code>llama.cpp</code>, NCNN OCR, ONNX TTS, KVM Firecracker multi-VM benchmarks on Linux hardware, plus opt-in LiteRT-LM mobile workers.</p>
-          </div>
-          <div class="card">
-            <span class="badge badge-planned">Planned</span>
-            <h3>Public Settlement &amp; Billing</h3>
-            <p>Usage pricing publication after benchmark calibration, automated provider settlement with CFLY token incentives, and expanded region discovery.</p>
-          </div>
-        </div>
-        <div class="mt-3">
-          <a class="btn btn-ghost" href="/roadmap/">View Full Roadmap &rarr;</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="token" class="section">
-      <div id="tokenomics" class="container grid-sidebar">
-        <div class="stack-md">
-          <div class="section-eyebrow">11 / Network Economy</div>
-          <h2>CFLY Ecosystem &amp; Kadena Integration</h2>
-          <p>While CyberFly prioritizes open infrastructure utility, the existing <code>free.cyberfly_token</code> asset on Kadena <code>mainnet01</code> (100,000,000 fixed supply) underpins node incentives and web wallet tooling.</p>
-          <div class="cluster">
-            <a class="btn btn-secondary" href="/token/">Tokenomics Breakdown</a>
-            <a class="btn btn-ghost" href="/balance.html">Check Balance</a>
-            <a class="btn btn-ghost" href="/wallet/">Web Wallet</a>
-          </div>
-        </div>
-
-        <div class="card-elevated stack-sm">
-          <div class="mono" style="font-size:0.8rem;color:var(--accent)">free.cyberfly_token (Kadena mainnet01)</div>
-          <p style="font-size:0.9rem">Fixed supply: <strong>100,000,000 CFLY</strong> — Node Reward 40% &middot; Liquidity 20% &middot; Team 14% &middot; Platform Dev 10% &middot; Initial Burn 10% &middot; Marketing 5% &middot; Airdrop 1%.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 12 & 13. Documentation, Community & Final CTA -->
-    <section class="section section-alt">
-      <div class="container">
-        <div class="section-header center">
-          <div class="section-eyebrow">One network. Infinite possibilities.</div>
-          <h2>Build on open distributed infrastructure.</h2>
-          <p class="section-lead">Explore the API specification, test workloads in the browser playground, or inspect the Rust node source code on GitHub.</p>
-          <div class="cluster mt-3" style="justify-content:center">
-            <a class="btn btn-primary" href="/developers/">Read API Docs</a>
-            <a class="btn btn-secondary" href="/playground/">Open Playground</a>
-            <a class="btn btn-ghost" href="https://github.com/cyberfly-io/cyberfly-rust-node" rel="noopener">GitHub Source</a>
-          </div>
-        </div>
-      </div>
-    </section>
+response = requests.get(os.environ[&quot;GATEWAY&quot;] + &quot;/v1/models&quot;,
+    headers={&quot;Authorization&quot;: &quot;Bearer &quot; + os.environ[&quot;API_KEY&quot;]}, timeout=15)
+response.raise_for_status()
+print(response.json())</code></pre></div><div id="p-JavaScript" role="tabpanel" aria-labelledby="t-JavaScript" hidden><pre tabindex="0" class="code-pre"><code>const response = await fetch(process.env.GATEWAY + &quot;/v1/models&quot;, {
+  headers: { Authorization: &quot;Bearer &quot; + process.env.API_KEY }
+});
+if (!response.ok) throw new Error(String(response.status));
+console.log(await response.json());</code></pre></div></div><a href="/developers/">Read the API reference</a></div></section><section class="cloud-section" ><div class="container"><p class="section-eyebrow">Distributed architecture</p><h2>From application to independent peer.</h2><dl class="spec-list"><div><dt>Gateway</dt><dd>Accepts API requests and authenticates tenant credentials.</dd></div><div><dt>Scheduler</dt><dd>Matches resource requirements with signed worker advertisements.</dd></div><div><dt>Worker</dt><dd>Receives the request over QUIC and returns results through the gateway. Multi-host acceptance is pending.</dd></div></dl></div></section><section class="cloud-section" ><div class="container"><p class="section-eyebrow">Node participation</p><h2>Your hardware. Part of the cloud.</h2><p>Contribute disk space, serve application data or prepare a Linux host for inference and compute.</p><a class="btn btn-secondary" href="/nodes/">Explore node roles</a></div></section><section class="cloud-section" ><div class="container"><p class="section-eyebrow">Open source</p><h2>Inside the Rust node.</h2><dl class="spec-list"><div><dt>Transport &amp; data</dt><dd>Iroh, Iroh Blobs, Sled and Automerge</dd></div><div><dt>Inference</dt><dd>llama.cpp, NCNN and ONNX Runtime</dd></div><div><dt>Virtualization</dt><dd>Firecracker and Linux KVM</dd></div></dl><a href="https://github.com/cyberfly-io/cyberfly-rust-node">Explore the source</a></div></section><section class="cloud-section" ><div class="container"><p class="section-eyebrow">Edge infrastructure</p><h2>Extend the network to smaller devices.</h2><p>Android and ARM devices can participate as policies and runtime support allow. Mobile inference awaits physical-device validation.</p><a href="/edge/">Explore edge infrastructure</a></div></section><section class="cloud-section" ><div class="container"><p class="section-eyebrow">Network status</p><h2>Telemetry unavailable.</h2><p>Connect your authorized gateway in the network explorer to inspect its local view.</p><a href="/network/">Open network explorer</a></div></section><section class="cloud-section" ><div class="container"><p class="section-eyebrow">Get started</p><h2>Build on open infrastructure.</h2><div class="hero-actions"><a class="btn btn-primary" href="/developers/">Start Building</a><a class="btn btn-secondary" href="/nodes/">Join the Network</a></div></div></section>
   </main>
   <footer class="site-footer">
     <div class="container">
@@ -598,7 +160,7 @@ curl https://your-gateway/blobs/&lt;BLAKE3_HASH&gt; --output dataset.bin</code><
             <img src="/assets/images/newlogo.png" alt="CyberFly" width="28" height="28" />
             <span>CyberFly</span>
           </a>
-          <p style="font-size:0.9rem">Open-source decentralized cloud infrastructure for distributed AI inference, isolated compute, P2P storage and edge workloads.</p>
+          <p style="font-size:0.9rem">Open-source decentralized cloud infrastructure for distributed AI inference, isolated compute, distributed databases and content-addressed storage.</p>
           <p class="mono" style="font-size:0.78rem;color:var(--text-muted)">One network. Infinite possibilities.</p>
         </div>
 
@@ -607,7 +169,8 @@ curl https://your-gateway/blobs/&lt;BLAKE3_HASH&gt; --output dataset.bin</code><
           <ul class="footer-links">
             <li><a href="/ai/">AI Inference</a></li>
             <li><a href="/compute/">Isolated Compute</a></li>
-            <li><a href="/storage/">P2P Storage</a></li>
+            <li><a href="/database/">Database</a></li>
+            <li><a href="/storage/">Storage</a></li>
             <li><a href="/edge/">Mobile &amp; Edge</a></li>
             <li><a href="/models/">Model Catalog</a></li>
           </ul>
@@ -643,6 +206,7 @@ curl https://your-gateway/blobs/&lt;BLAKE3_HASH&gt; --output dataset.bin</code><
             <li><a href="/wallet/">Web Wallet</a></li>
             <li><a href="/balance.html">Balance Checker</a></li>
             <li><a href="/iot/">IoT &amp; Devices</a></li>
+            <li><a href="/security/">Security</a></li>
             <li><a href="/privacy_policy.html">Privacy Policy</a></li>
           </ul>
         </div>
@@ -661,7 +225,5 @@ curl https://your-gateway/blobs/&lt;BLAKE3_HASH&gt; --output dataset.bin</code><
   </footer>
   <script src="/js/nav.js" defer></script>
   <script src="/js/tabs.js" defer></script>
-  <script src="/js/topology.js" defer></script>
-  <script src="https://cdn.qefro.com/widget.js" data-token="wgt_3705c53b-7df9-4fe8-8029-2a3be7148e68" data-workspace="e871dc83-edbf-498f-b604-4f106e8b3977" data-color="#65E4CB" defer></script>
 </body>
 </html>

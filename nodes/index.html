@@ -15,197 +15,43 @@
   } catch {}
 })();
 </script>
-  <title>Run a CyberFly Node — Operator Guide</title>
-  <meta name="description" content="Deploy storage-only, LLM/embedding inference, NCNN OCR &amp; ONNX TTS, or Linux KVM Firecracker compute nodes on CyberFly." />
+  <title>Node operation — CyberFly</title>
+  <meta name="description" content="Choose a role that fits your hardware and the acceptance level of its runtime." />
   <meta name="theme-color" content="#080D17" />
   <link rel="canonical" href="https://cyberfly.io/nodes/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CyberFly" />
-  <meta property="og:title" content="Run a CyberFly Node — Operator Guide" />
-  <meta property="og:description" content="Deploy storage-only, LLM/embedding inference, NCNN OCR &amp; ONNX TTS, or Linux KVM Firecracker compute nodes on CyberFly." />
+  <meta property="og:title" content="Node operation — CyberFly" />
+  <meta property="og:description" content="Choose a role that fits your hardware and the acceptance level of its runtime." />
   <meta property="og:url" content="https://cyberfly.io/nodes/" />
-  <meta property="og:image" content="https://cyberfly.io/assets/images/website.png" />
+  <meta property="og:image" content="https://cyberfly.io/assets/images/cloud-social.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Run a CyberFly Node — Operator Guide" />
-  <meta name="twitter:description" content="Deploy storage-only, LLM/embedding inference, NCNN OCR &amp; ONNX TTS, or Linux KVM Firecracker compute nodes on CyberFly." />
-  <meta name="twitter:image" content="https://cyberfly.io/assets/images/website.png" />
+  <meta name="twitter:title" content="Node operation — CyberFly" />
+  <meta name="twitter:description" content="Choose a role that fits your hardware and the acceptance level of its runtime." />
+  <meta name="twitter:image" content="https://cyberfly.io/assets/images/cloud-social.png" />
   <link rel="icon" type="image/png" href="/assets/images/newlogo.png" />
   <link rel="apple-touch-icon" href="/assets/images/icons/cyberfly-logo-updated.png" />
   <link rel="manifest" href="/manifest.json" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" />
-  <link rel="stylesheet" href="/css/cyberfly.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cyberfly.io/"},{"@type":"ListItem","position":2,"name":"Run a Node","item":"https://cyberfly.io/nodes/"}]}</script>
+
+
+  <link rel="stylesheet" href="/css/fonts.css" /><link rel="stylesheet" href="/css/cyberfly.css" /><link rel="stylesheet" href="/css/cloud.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cyberfly.io/"},{"@type":"ListItem","position":2,"name":"Node operation","item":"https://cyberfly.io/nodes/"}]}</script>
 
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a class="brand-link" href="/">
-        <img src="/assets/images/newlogo.png" alt="CyberFly" width="30" height="30" />
-        <span>CyberFly</span>
-      </a>
-
-      <nav class="nav-primary" aria-label="Primary">
-        <ul class="nav-list">
-          <li>
-            <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="menu-platform" popovertarget="menu-platform">
-              Platform
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="menu-developers" popovertarget="menu-developers">
-              Developers
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="menu-network" popovertarget="menu-network">
-              Network
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="menu-ecosystem" popovertarget="menu-ecosystem">
-              Ecosystem
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </li>
-          <li><a class="nav-link" href="/pricing/">Pricing</a></li>
-        </ul>
-      </nav>
-
-      <div class="nav-actions">
-        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Color theme: Dark. Click to cycle theme.">
-          <span class="mono" data-theme-label>Dark</span>
-        </button>
-        <a class="btn btn-primary btn-sm nav-desktop-cta" href="/developers/">Start Building</a>
-        <button type="button" class="nav-mobile-trigger" popovertarget="mobile-nav" aria-label="Open navigation menu">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div id="menu-platform" popover="auto" class="nav-dropdown-panel">
-      <a class="nav-dropdown-item" href="/ai/"><strong>Distributed AI Inference</strong><span>LLMs, embeddings, OCR &amp; TTS via unified APIs</span></a>
-      <a class="nav-dropdown-item" href="/compute/"><strong>Isolated Compute</strong><span>Firecracker MicroVMs with Linux KVM isolation</span></a>
-      <a class="nav-dropdown-item" href="/storage/"><strong>P2P Storage</strong><span>Iroh Blobs, signed CRDT streams &amp; Sled KV</span></a>
-      <a class="nav-dropdown-item" href="/edge/"><strong>Mobile &amp; Edge Compute</strong><span>CyberFly Waft (Android/iOS) &amp; opt-in LiteRT-LM</span></a>
-      <a class="nav-dropdown-item" href="/models/"><strong>Model Catalog</strong><span>Gemma 4, EmbeddingGemma 2, PP-OCRv5/v6 &amp; TTS</span></a>
-    </div>
-
-    <div id="menu-developers" popover="auto" class="nav-dropdown-panel">
-      <a class="nav-dropdown-item" href="/developers/"><strong>Developer Quickstart</strong><span>REST, GraphQL, SSE streaming &amp; SDK examples</span></a>
-      <a class="nav-dropdown-item" href="/playground/"><strong>Interactive Playground</strong><span>Test endpoints live or preview request payloads</span></a>
-      <a class="nav-dropdown-item" href="/nodes/"><strong>Run a Node</strong><span>Deploy storage, AI inference or compute workers</span></a>
-      <a class="nav-dropdown-item" href="/hardware/"><strong>Hardware &amp; IoT Nodes</strong><span>Raspberry Pi, SBC, dedicated server &amp; Docker setups</span></a>
-    </div>
-
-    <div id="menu-network" popover="auto" class="nav-dropdown-panel">
-      <a class="nav-dropdown-item" href="/network/"><strong>Network Explorer</strong><span>Connect a gateway to inspect peers &amp; capacity</span></a>
-      <a class="nav-dropdown-item" href="/status/"><strong>Network Status</strong><span>Runtime verification &amp; component availability</span></a>
-      <a class="nav-dropdown-item" href="/roadmap/"><strong>Roadmap</strong><span>Delivered phases, active validation &amp; next milestones</span></a>
-    </div>
-
-    <div id="menu-ecosystem" popover="auto" class="nav-dropdown-panel">
-      <a class="nav-dropdown-item" href="/ecosystem/"><strong>Ecosystem Overview</strong><span>Open-source repositories, tools &amp; community</span></a>
-      <a class="nav-dropdown-item" href="/token/"><strong>CFLY Tokenomics</strong><span>Kadena free.cyberfly_token (100M fixed supply)</span></a>
-      <a class="nav-dropdown-item" href="/wallet/"><strong>CyberFly Wallet</strong><span>Web wallet access &amp; balance verification</span></a>
-      <a class="nav-dropdown-item" href="/balance.html"><strong>Token Balance Checker</strong><span>Inspect live Kadena CFLY balances &amp; liquidity</span></a>
-      <a class="nav-dropdown-item" href="/iot/"><strong>IoT &amp; Device Messaging</strong><span>Signed real-time telemetry over P2P pubsub</span></a>
-    </div>
-
-    <div id="mobile-nav" popover="auto" class="mobile-drawer" aria-label="Mobile Navigation">
-      <div class="mobile-drawer-group">
-        <div class="mobile-drawer-label">Platform</div>
-        <div class="mobile-drawer-links">
-          <a href="/ai/">Distributed AI Inference</a>
-          <a href="/compute/">Isolated Compute</a>
-          <a href="/storage/">P2P Storage</a>
-          <a href="/edge/">Mobile &amp; Edge Compute</a>
-          <a href="/models/">Model Catalog</a>
-        </div>
-      </div>
-      <div class="mobile-drawer-group">
-        <div class="mobile-drawer-label">Developers</div>
-        <div class="mobile-drawer-links">
-          <a href="/developers/">API Quickstart</a>
-          <a href="/playground/">Playground</a>
-          <a href="/nodes/">Run a Node</a>
-          <a href="/hardware/">Hardware Requirements</a>
-        </div>
-      </div>
-      <div class="mobile-drawer-group">
-        <div class="mobile-drawer-label">Network &amp; Ecosystem</div>
-        <div class="mobile-drawer-links">
-          <a href="/network/">Network Explorer</a>
-          <a href="/status/">Status</a>
-          <a href="/roadmap/">Roadmap</a>
-          <a href="/pricing/">Pricing</a>
-          <a href="/token/">CFLY Tokenomics</a>
-          <a href="/balance.html">Balance Checker</a>
-          <a href="/wallet/">Wallet</a>
-          <a href="/iot/">IoT &amp; Telemetry</a>
-        </div>
-      </div>
-      <div class="mt-2">
-        <a class="btn btn-primary" style="width:100%" href="/developers/">Start Building</a>
-      </div>
-    </div>
-  </header>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header"><div class="container nav-inner"><a class="brand-link" href="/"><img src="/assets/images/newlogo.png" alt="" width="30" height="30"><span>CyberFly</span></a>
+<nav class="nav-primary" aria-label="Primary"><ul class="nav-list"><li><button class="nav-dropdown-trigger" popovertarget="menu-Products" aria-controls="menu-Products" aria-expanded="false">Products <span aria-hidden="true">⌄</span></button></li><li><button class="nav-dropdown-trigger" popovertarget="menu-Developers" aria-controls="menu-Developers" aria-expanded="false">Developers <span aria-hidden="true">⌄</span></button></li><li><button class="nav-dropdown-trigger" popovertarget="menu-Network" aria-controls="menu-Network" aria-expanded="false">Network <span aria-hidden="true">⌄</span></button></li><li><button class="nav-dropdown-trigger" popovertarget="menu-Ecosystem" aria-controls="menu-Ecosystem" aria-expanded="false">Ecosystem <span aria-hidden="true">⌄</span></button></li><li><a class="nav-link" href="/pricing/">Pricing</a></li></ul></nav>
+<div class="nav-actions"><button class="theme-toggle" data-theme-toggle aria-label="Change color theme"><span data-theme-label>Dark</span></button><a class="btn btn-primary btn-sm nav-desktop-cta" href="/developers/">Get Started</a><button class="nav-mobile-trigger" popovertarget="mobile-nav" aria-label="Open navigation menu">Menu</button></div></div>
+<div id="menu-Products" popover="auto" class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/ai/">AI Inference</a><a class="nav-dropdown-item" href="/compute/">Compute</a><a class="nav-dropdown-item" href="/database/">Database</a><a class="nav-dropdown-item" href="/storage/">Storage</a></div><div id="menu-Developers" popover="auto" class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/developers/">Documentation</a><a class="nav-dropdown-item" href="/developers/#api-reference">API Reference</a><a class="nav-dropdown-item" href="/models/">Model Catalog</a><a class="nav-dropdown-item" href="/playground/">Playground</a><a class="nav-dropdown-item" href="/developers/#sdks">SDKs</a><a class="nav-dropdown-item" href="/console/">Console</a><a class="nav-dropdown-item" href="/security/">Security</a><a class="nav-dropdown-item" href="https://github.com/cyberfly-io/cyberfly-rust-node">GitHub</a></div><div id="menu-Network" popover="auto" class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/nodes/">Run a Node</a><a class="nav-dropdown-item" href="/network/">Network Explorer</a><a class="nav-dropdown-item" href="/hardware/">Hardware Requirements</a><a class="nav-dropdown-item" href="/edge/">Edge and Mobile</a><a class="nav-dropdown-item" href="/status/">Network Status</a></div><div id="menu-Ecosystem" popover="auto" class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/ecosystem/">Ecosystem</a><a class="nav-dropdown-item" href="/token/">CFLY Token</a><a class="nav-dropdown-item" href="/wallet/">Wallet</a><a class="nav-dropdown-item" href="/iot/">IoT</a><a class="nav-dropdown-item" href="https://t.me/cyberfly_io">Community</a><a class="nav-dropdown-item" href="/roadmap/">Roadmap</a></div>
+<nav id="mobile-nav" popover="auto" class="mobile-drawer" aria-label="Mobile navigation"><div class="mobile-drawer-group"><div class="mobile-drawer-label">Products</div><div class="mobile-drawer-links"><a class="" href="/ai/">AI Inference</a><a class="" href="/compute/">Compute</a><a class="" href="/database/">Database</a><a class="" href="/storage/">Storage</a></div></div><div class="mobile-drawer-group"><div class="mobile-drawer-label">Developers</div><div class="mobile-drawer-links"><a class="" href="/developers/">Documentation</a><a class="" href="/developers/#api-reference">API Reference</a><a class="" href="/models/">Model Catalog</a><a class="" href="/playground/">Playground</a><a class="" href="/developers/#sdks">SDKs</a><a class="" href="/console/">Console</a><a class="" href="/security/">Security</a><a class="" href="https://github.com/cyberfly-io/cyberfly-rust-node">GitHub</a></div></div><div class="mobile-drawer-group"><div class="mobile-drawer-label">Network</div><div class="mobile-drawer-links"><a class="" href="/nodes/">Run a Node</a><a class="" href="/network/">Network Explorer</a><a class="" href="/hardware/">Hardware Requirements</a><a class="" href="/edge/">Edge and Mobile</a><a class="" href="/status/">Network Status</a></div></div><div class="mobile-drawer-group"><div class="mobile-drawer-label">Ecosystem</div><div class="mobile-drawer-links"><a class="" href="/ecosystem/">Ecosystem</a><a class="" href="/token/">CFLY Token</a><a class="" href="/wallet/">Wallet</a><a class="" href="/iot/">IoT</a><a class="" href="https://t.me/cyberfly_io">Community</a><a class="" href="/roadmap/">Roadmap</a></div></div><a class="" href="/pricing/">Pricing</a><a class="" href="/developers/">Get Started</a></nav></header>
   <main id="main-content">
-
-    <section class="page-header">
-      <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Run a Node</span></nav>
-        <h1>Run a CyberFly Node</h1>
-        <p class="section-lead" style="max-width:66ch">Operators choose the exact role their machine supports using modular TOML deployment profiles and build feature flags.</p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container stack-lg">
-        <div class="table-wrap">
-          <table class="spec-table">
-            <thead><tr><th>Role Profile</th><th>Capabilities Enabled</th><th>Typical Hardware</th></tr></thead>
-            <tbody>
-              <tr><td><code>storage-only</code></td><td>Iroh P2P Blobs, CRDT streams, GraphQL/WS</td><td>Raspberry Pi / VPS (2+ GB RAM)</td></tr>
-              <tr><td><code>gateway-scheduler</code></td><td>HTTP <code>/v1/*</code> API, peer scheduling, metering</td><td>Multi-core Linux gateway</td></tr>
-              <tr><td><code>llm-worker</code></td><td>Gemma 4 E4B + EmbeddingGemma 2 (<code>llama.cpp</code>)</td><td>16–64 GB RAM x86_64 server</td></tr>
-              <tr><td><code>ocr-tts-worker</code></td><td>PP-OCRv5/v6 (NCNN) + Mithi Tiny / Supertonic 3</td><td>CPU server (8+ GB RAM)</td></tr>
-              <tr><td><code>firecracker-worker</code></td><td>Linux KVM MicroVMs + Jailer</td><td>Bare-metal Linux w/ <code>/dev/kvm</code></td></tr>
-              <tr><td><code>hybrid-node</code></td><td>Combined gateway + worker roles</td><td>Dedicated multi-purpose host</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="code-window" data-tabs>
-          <div class="tab-bar">
-            <div role="tablist" aria-label="Node Setup Commands">
-              <button role="tab" type="button" id="tab-node-storage" aria-selected="true" aria-controls="panel-node-storage" tabindex="0">Storage Node</button>
-              <button role="tab" type="button" id="tab-node-native" aria-selected="false" aria-controls="panel-node-native" tabindex="-1">Native AI + Compute</button>
-            </div>
-            <button type="button" class="copy-btn" data-copy-code>Copy</button>
-          </div>
-          <div role="tabpanel" id="panel-node-storage" aria-labelledby="tab-node-storage">
-            <pre class="code-pre"><code>git clone https://github.com/cyberfly-io/cyberfly-rust-node.git
+<section class="page-header"><div class="container"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / Node operation</nav><div class="product-heading"><div><p class="section-eyebrow">Node operation</p><h1>Turn your hardware into cloud infrastructure.</h1><p class="section-lead">Choose a role that fits your hardware and the acceptance level of its runtime.</p></div></div></div></section><section class="cloud-section" ><div class="container"><p class="section-eyebrow">Roles</p><h2>Choose what to contribute.</h2><dl class="spec-list"><div><dt>Storage and database</dt><dd>Provide disk space for Iroh Blobs and Sled-backed GraphQL records.</dd></div><div><dt>CPU and GPU inference</dt><dd>Reserve memory for weights and KV cache. Accelerator support depends on the runtime build and compatible device.</dd></div><div><dt>Firecracker compute</dt><dd>Provide a Linux host with /dev/kvm, jailer, and approved kernel and root filesystem images.</dd></div><div><dt>Edge and hybrid</dt><dd>Mobile workers obey opt-in device policies. Hybrid profiles combine gateway and worker roles.</dd></div></dl></div></section><section class="cloud-section" ><div class="container"><p class="section-eyebrow">Native Linux</p><h2>Start with a storage node.</h2><pre tabindex="0" class="code-pre"><code>git clone --branch feat/decentralized-compute-ai-inference https://github.com/cyberfly-io/cyberfly-rust-node.git
 cd cyberfly-rust-node
-cargo build --release
-./target/release/cyberfly-rust-node --role storage</code></pre>
-          </div>
-          <div role="tabpanel" id="panel-node-native" aria-labelledby="tab-node-native" hidden="until-found">
-            <pre class="code-pre"><code># Build native C++ backends (llama.cpp, NCNN, ONNX Runtime, Firecracker)
-./scripts/build-linux-native.sh --release
-./target/release/cyberfly-rust-node --config deploy/profiles/full-ai-worker.toml</code></pre>
-          </div>
-        </div>
-      </div>
-    </section>
+cargo build --release --no-default-features
+CYBERFLY_CONFIG=deploy/profiles/storage-only.toml ./target/release/cyberfly-rust-node</code></pre><p>Review the profile and storage directory before starting. Preserve the node identity and keep the HTTP API behind TLS and access controls.</p></div></section><section class="cloud-section" ><div class="container"><p class="section-eyebrow">Operations</p><h2>Manage the host lifecycle.</h2><dl class="spec-list"><div><dt>Resources and models</dt><dd>Set reserved system memory in the role profile. Review scripts/build-linux-native.sh and scripts/download-models.sh before provisioning a native worker.</dd></div><div><dt>Container deployment</dt><dd>The Dockerfile copies a prebuilt cyberfly-rust-node binary for TARGETARCH into the image. Supply that binary in the build context, mount the configured data directory persistently, and restrict published API ports. Native AI and KVM require host-specific configuration.</dd></div><div><dt>Monitoring</dt><dd>Peer reputation, reliability tracking, circuit breakers and bandwidth throttling inform the node’s network health metrics.</dd></div><div><dt>Upgrade and rollback</dt><dd>Stop writes, stop the service and back up the data directory, configuration and identity. Stage the new release against a copy. On failure restore the previous binary and its matching snapshot before restart.</dd></div></dl><a href="https://github.com/cyberfly-io/cyberfly-rust-node/blob/feat/decentralized-compute-ai-inference/docs/DEPLOYMENT_AND_OPERATIONS.md">Open the operator guide</a></div></section>
   </main>
   <footer class="site-footer">
     <div class="container">
@@ -215,7 +61,7 @@ cargo build --release
             <img src="/assets/images/newlogo.png" alt="CyberFly" width="28" height="28" />
             <span>CyberFly</span>
           </a>
-          <p style="font-size:0.9rem">Open-source decentralized cloud infrastructure for distributed AI inference, isolated compute, P2P storage and edge workloads.</p>
+          <p style="font-size:0.9rem">Open-source decentralized cloud infrastructure for distributed AI inference, isolated compute, distributed databases and content-addressed storage.</p>
           <p class="mono" style="font-size:0.78rem;color:var(--text-muted)">One network. Infinite possibilities.</p>
         </div>
 
@@ -224,7 +70,8 @@ cargo build --release
           <ul class="footer-links">
             <li><a href="/ai/">AI Inference</a></li>
             <li><a href="/compute/">Isolated Compute</a></li>
-            <li><a href="/storage/">P2P Storage</a></li>
+            <li><a href="/database/">Database</a></li>
+            <li><a href="/storage/">Storage</a></li>
             <li><a href="/edge/">Mobile &amp; Edge</a></li>
             <li><a href="/models/">Model Catalog</a></li>
           </ul>
@@ -260,6 +107,7 @@ cargo build --release
             <li><a href="/wallet/">Web Wallet</a></li>
             <li><a href="/balance.html">Balance Checker</a></li>
             <li><a href="/iot/">IoT &amp; Devices</a></li>
+            <li><a href="/security/">Security</a></li>
             <li><a href="/privacy_policy.html">Privacy Policy</a></li>
           </ul>
         </div>
