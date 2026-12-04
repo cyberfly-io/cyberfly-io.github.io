@@ -1,0 +1,116 @@
+[
+  {
+    "page": "baseline-lighthouse",
+    "lighthouseVersion": "12.8.2",
+    "fetchTime": "2026-12-04T10:57:36.575Z",
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "categories": {
+      "performance": 99,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": 1736.6138,
+      "largest-contentful-paint": 1772.9796000000001,
+      "total-blocking-time": 67,
+      "cumulative-layout-shift": 0,
+      "total-byte-weight": 377225
+    }
+  },
+  {
+    "page": "final-lh-home",
+    "lighthouseVersion": "12.8.2",
+    "fetchTime": "2026-12-04T11:01:01.679Z",
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "categories": {
+      "performance": 97,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": 1827.67365,
+      "largest-contentful-paint": 2268.4491,
+      "total-blocking-time": 0,
+      "cumulative-layout-shift": 0.007394692724776434,
+      "total-byte-weight": 211112
+    }
+  },
+  {
+    "page": "final-lh-ai",
+    "lighthouseVersion": "12.8.2",
+    "fetchTime": "2026-12-04T11:01:21.377Z",
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "categories": {
+      "performance": 99,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": 1667.9673,
+      "largest-contentful-paint": 1817.9673,
+      "total-blocking-time": 0,
+      "cumulative-layout-shift": 0.008822264097016311,
+      "total-byte-weight": 193807
+    }
+  },
+  {
+    "page": "final-lh-compute",
+    "lighthouseVersion": "12.8.2",
+    "fetchTime": "2026-12-04T11:01:36.624Z",
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "categories": {
+      "performance": 98,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": 1822.242,
+      "largest-contentful-paint": 1972.2420000000002,
+      "total-blocking-time": 0,
+      "cumulative-layout-shift": 0.009727935491567556,
+      "total-byte-weight": 194771
+    }
+  },
+  {
+    "page": "final-lh-database",
+    "lighthouseVersion": "12.8.2",
+    "fetchTime": "2026-12-04T11:01:52.104Z",
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "categories": {
+      "performance": 98,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": 1819.7816999999998,
+      "largest-contentful-paint": 1969.7817,
+      "total-blocking-time": 0,
+      "cumulative-layout-shift": 0.0044474087480425506,
+      "total-byte-weight": 200863
+    }
+  },
+  {
+    "page": "final-lh-storage",
+    "lighthouseVersion": "12.8.2",
+    "fetchTime": "2026-12-04T11:02:11.835Z",
+    "formFactor": "mobile",
+    "throttlingMethod": "simulate",
+    "categories": {
+      "performance": 99,
+      "accessibility": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": 1675.1210999999998,
+      "largest-contentful-paint": 1900.1210999999998,
+      "total-blocking-time": 0,
+      "cumulative-layout-shift": 0.0007448571514205993,
+      "total-byte-weight": 193870
+    }
+  }
+]
