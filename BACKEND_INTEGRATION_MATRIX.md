@@ -35,3 +35,5 @@ In this revision, src/graphql.rs attaches the CORS policy to its GraphQL/blob ro
 ## Public node verification
 
 On 4 December 2026, a browser on the local review origin successfully read the public node’s getNetworkResilienceSummary query. The homepage, network explorer and status page expose this credential-free, visitor-triggered reading. The same host returned HTML for GET /v1/models, /v1/nodes and /v1/capacity. Those responses do not verify a deployed preview gateway.
+
+GraphQL and blob handlers do not call the v1 tenant authentication helper. A valid data signature authenticates a database write. It does not authorize reading a namespace or retrieving a blob. Operators serving private records or artifacts need an explicit access policy at the gateway boundary.

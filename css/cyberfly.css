@@ -72,7 +72,7 @@
 
     --text-primary: light-dark(#0f172a, #f4f7fa);
     --text-secondary: light-dark(#475569, #94a3b8);
-    --text-muted: light-dark(#64748b, #7a8da6);
+    --text-muted: light-dark(#56677e, #7a8da6);
     --text-code: #e2e8f0;
 
     /* Brand accents: #65E4CB in dark mode; high-contrast #0D7C6B in light mode */
@@ -911,6 +911,7 @@
   }
 
   .code-pre {
+    background: var(--bg-code);
     margin: 0;
     padding: 1.25rem;
     overflow-x: auto;

@@ -11,6 +11,15 @@ buildDevPages();
 buildEcoPages();
 buildOperatorPages();
 platformPages();
-const urls=[...new Set([...routes,"/balance.html","/privacy_policy.html"])].sort();
-fs.writeFileSync(path.join(ROOT,"sitemap.xml"),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(url=>"  <url><loc>https://cyberfly.io"+url+"</loc></url>").join("\n")+"\n</urlset>\n");
-console.log("Built "+urls.length+" public routes.");
+const urls = [
+  ...new Set([...routes, "/balance.html", "/privacy_policy.html"]),
+].sort();
+fs.writeFileSync(
+  path.join(ROOT, "sitemap.xml"),
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    urls
+      .map((url) => "  <url><loc>https://cyberfly.io" + url + "</loc></url>")
+      .join("\n") +
+    "\n</urlset>\n",
+);
+console.log("Built " + urls.length + " public routes.");

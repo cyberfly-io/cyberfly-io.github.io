@@ -1,59 +1,392 @@
 import { publicStatus, publicStatusScript } from "./public-status.mjs";
-import {renderPage, escapeHtml} from "./render-site.mjs";
-import {availability} from "./availability.mjs";
-import {mesh, illustration} from "./diagrams.mjs";
+import { renderPage, escapeHtml } from "./render-site.mjs";
+import { availability } from "./availability.mjs";
+import { mesh, illustration } from "./diagrams.mjs";
 
-const repo="https://github.com/cyberfly-io/cyberfly-rust-node";
-const docs=repo+"/blob/feat/decentralized-compute-ai-inference/docs/";
-const products={
-  ai:["AI","Unified inference infrastructure for language models, embeddings, document intelligence and multilingual speech.","One API. Multiple models. Distributed infrastructure."],
-  compute:["Compute","Isolated computing environments powered by independent infrastructure.","Isolated compute. Independent infrastructure."],
-  database:["Database","Distributed application data with flexible data structures, filtering and synchronization.","Application data, distributed by design."],
-  storage:["Storage","Content-addressed peer-to-peer file and blob storage.","Store once. Share across the network."]
+const repo = "https://github.com/cyberfly-io/cyberfly-rust-node";
+const docs = repo + "/blob/feat/decentralized-compute-ai-inference/docs/";
+const products = {
+  ai: [
+    "AI",
+    "Unified inference infrastructure for language models, embeddings, document intelligence and multilingual speech.",
+    "One API. Multiple models. Distributed infrastructure.",
+  ],
+  compute: [
+    "Compute",
+    "Isolated computing environments powered by independent infrastructure.",
+    "Isolated compute. Independent infrastructure.",
+  ],
+  database: [
+    "Database",
+    "Distributed application data with flexible data structures, filtering and synchronization.",
+    "Application data, distributed by design.",
+  ],
+  storage: [
+    "Storage",
+    "Content-addressed peer-to-peer file and blob storage.",
+    "Store once. Share across the network.",
+  ],
 };
-const section=(label,heading,body,anchor="")=>`<section class="cloud-section" ${anchor?'id="'+anchor+'"':''}><div class="container"><p class="section-eyebrow">${label}</p><h2>${heading}</h2>${body}</div></section>`;
-const link=(url,label)=>`<a href="${url}">${label}</a>`;
-const button=(url,label,primary=false)=>`<a class="btn btn-${primary?"primary":"secondary"}" href="${url}">${label}</a>`;
-const rows=items=>`<dl class="spec-list">${items.map(([name,value])=>`<div><dt>${name}</dt><dd>${value}</dd></div>`).join("")}</dl>`;
-const examples={
- cURL:'curl --fail-with-body "$GATEWAY/v1/models" -H "Authorization: Bearer $API_KEY"',
- Python:'import os, requests\n\nresponse = requests.get(os.environ["GATEWAY"] + "/v1/models",\n    headers={"Authorization": "Bearer " + os.environ["API_KEY"]}, timeout=15)\nresponse.raise_for_status()\nprint(response.json())',
- JavaScript:'const response = await fetch(process.env.GATEWAY + "/v1/models", {\n  headers: { Authorization: "Bearer " + process.env.API_KEY }\n});\nif (!response.ok) throw new Error(String(response.status));\nconsole.log(await response.json());'
+const section = (label, heading, body, anchor = "") =>
+  `<section class="cloud-section" ${anchor ? 'id="' + anchor + '"' : ""}><div class="container"><p class="section-eyebrow">${label}</p><h2>${heading}</h2>${body}</div></section>`;
+const link = (url, label) => `<a href="${url}">${label}</a>`;
+const button = (url, label, primary = false) =>
+  `<a class="btn btn-${primary ? "primary" : "secondary"}" href="${url}">${label}</a>`;
+const rows = (items) =>
+  `<dl class="spec-list">${items.map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join("")}</dl>`;
+const examples = {
+  cURL: 'curl --fail-with-body "$GATEWAY/v1/models" -H "Authorization: Bearer $API_KEY"',
+  Python:
+    'import os, requests\n\nresponse = requests.get(os.environ["GATEWAY"] + "/v1/models",\n    headers={"Authorization": "Bearer " + os.environ["API_KEY"]}, timeout=15)\nresponse.raise_for_status()\nprint(response.json())',
+  JavaScript:
+    'const response = await fetch(process.env.GATEWAY + "/v1/models", {\n  headers: { Authorization: "Bearer " + process.env.API_KEY }\n});\nif (!response.ok) throw new Error(String(response.status));\nconsole.log(await response.json());',
 };
-function exampleTabs(){
- const tabs=Object.keys(examples);
- return `<div class="code-window" data-tabs><div class="tab-bar"><div role="tablist" aria-label="Example language">${tabs.map((t,i)=>`<button id="t-${t}" role="tab" aria-controls="p-${t}" aria-selected="${!i}" tabindex="${i?-1:0}">${t}</button>`).join("")}</div><button data-copy-code class="copy-btn">Copy</button></div>${tabs.map((t,i)=>`<div id="p-${t}" role="tabpanel" aria-labelledby="t-${t}" ${i?"hidden":""}><pre class="code-pre"><code>${escapeHtml(examples[t])}</code></pre></div>`).join("")}</div>`;
+function exampleTabs() {
+  const tabs = Object.keys(examples);
+  return `<div class="code-window" data-tabs><div class="tab-bar"><div role="tablist" aria-label="Example language">${tabs.map((t, i) => `<button id="t-${t}" role="tab" aria-controls="p-${t}" aria-selected="${!i}" tabindex="${i ? -1 : 0}">${t}</button>`).join("")}</div><button data-copy-code class="copy-btn">Copy</button></div>${tabs.map((t, i) => `<div id="p-${t}" role="tabpanel" aria-labelledby="t-${t}" ${i ? "hidden" : ""}><pre class="code-pre"><code>${escapeHtml(examples[t])}</code></pre></div>`).join("")}</div>`;
 }
-function page(key,name,headline,description,body){
- const a=availability[key];
- renderPage({filePath:key+"/index.html",canonicalPath:"/"+key+"/",title:name+" — CyberFly",description,
- jsonLd:[{"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:"https://cyberfly.io/"},{"@type":"ListItem",position:2,name,item:"https://cyberfly.io/"+key+"/"}]}],
- mainHtml:`<section class="page-header"><div class="container"><nav class="breadcrumb" aria-label="Breadcrumb">${link("/","Home")} / ${name}</nav><div class="product-heading"><div><p class="section-eyebrow">${name}</p><h1>${headline}</h1><p class="section-lead">${description}</p></div>${products[key]?illustration(key):""}</div>${a?`<p class="acceptance"><strong>${a.status}</strong> · ${a.detail}</p>`:""}</div></section>${body}`});
+function page(key, name, headline, description, body) {
+  const a = availability[key];
+  renderPage({
+    filePath: key + "/index.html",
+    canonicalPath: "/" + key + "/",
+    title: name + " — CyberFly",
+    description,
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://cyberfly.io/",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name,
+            item: "https://cyberfly.io/" + key + "/",
+          },
+        ],
+      },
+    ],
+    mainHtml: `<section class="page-header"><div class="container"><nav class="breadcrumb" aria-label="Breadcrumb">${link("/", "Home")} / ${name}</nav><div class="product-heading"><div><p class="section-eyebrow">${name}</p><h1>${headline}</h1><p class="section-lead">${description}</p></div>${products[key] ? illustration(key) : ""}</div>${a ? `<p class="acceptance"><strong>${a.status}</strong> · ${a.detail}</p>` : ""}</div></section>${body}`,
+  });
 }
-export function buildCorePages(){
- const description="CyberFly is an open-source decentralized cloud infrastructure platform building a unified peer-to-peer network for AI inference, isolated compute, distributed databases and content-addressed storage.";
- renderPage({filePath:"index.html",canonicalPath:"/",title:"CyberFly — Decentralized AI, Compute, Database & Storage",description,extraScripts:[publicStatusScript],jsonLd:[
- {"@context":"https://schema.org","@type":"Organization",name:"CyberFly",url:"https://cyberfly.io/",logo:"https://cyberfly.io/assets/images/newlogo.png"},
- {"@context":"https://schema.org","@type":"SoftwareApplication",name:"CyberFly Rust Node",applicationCategory:"DeveloperApplication",operatingSystem:"Linux",url:repo}],
- mainHtml:`<section id="home" class="cloud-hero"><div class="container hero-grid"><div><p class="section-eyebrow">THE DECENTRALIZED CLOUD</p><h1>The cloud<br><em>without</em><br>boundaries.</h1><p class="hero-lead">Run AI, deploy compute, query distributed databases and store data across a peer-to-peer network of independent infrastructure.</p><div class="hero-actions">${button("/developers/","Start Building",true)}${button("/nodes/","Run a Node")}</div><div class="hero-links">${link("/developers/","Explore Documentation")}${link(repo,"View GitHub")}</div></div>${mesh()}</div></section>`+
- section("Products","Everything you need to build. One distributed network.",`<div class="product-grid" id="capabilities">${Object.entries(products).map(([key,[name,desc]])=>`<a class="product-tile" href="/${key}/">${illustration(key)}<h3>CyberFly ${name}</h3><p>${desc}</p><small>${availability[key].status}</small></a>`).join("")}</div>`,"features")+
- section("Model catalog","Choose a model for your workload.",rows([["Language","Gemma 4 E4B IT QAT"],["Embeddings","EmbeddingGemma 2"],["OCR","PP-OCRv5/v6"],["Speech","Mithi Tiny and Supertonic 3"]])+`<p>Developer Preview. Live model execution awaits acceptance.</p>${link("/models/","Explore model profiles")}`)+
- section("Developer experience","Discover what your gateway can run.",`<p>Set GATEWAY to your authorized gateway origin and API_KEY to its tenant credential. This development-preview request lists its model catalog.</p>${exampleTabs()}${link("/developers/","Read the API reference")}`)+
- section("Distributed architecture","From application to independent peer.",rows([["Gateway","Accepts API requests and authenticates tenant credentials."],["Scheduler","Matches resource requirements with signed worker advertisements."],["Worker","Receives the request over QUIC and returns results through the gateway. Multi-host acceptance is pending."]]))+
- section("Node participation","Your hardware. Part of the cloud.",`<p>Contribute disk space, serve application data or prepare a Linux host for inference and compute.</p>${button("/nodes/","Explore node roles")}`)+
- section("Open source","Inside the Rust node.",rows([["Transport &amp; data","Iroh, Iroh Blobs, Sled and Automerge"],["Inference","llama.cpp, NCNN and ONNX Runtime"],["Virtualization","Firecracker and Linux KVM"]])+link(repo,"Explore the source"))+
- section("Edge infrastructure","Extend the network to smaller devices.",`<p>Android and ARM devices can participate as policies and runtime support allow. Mobile inference awaits physical-device validation.</p>${link("/edge/","Explore edge infrastructure")}`)+
- section("Network status","Read the public node.",`${publicStatus}${link("/network/","Open network explorer")}`)+
- section("Get started","Build on open infrastructure.",`<div class="hero-actions">${button("/developers/","Start Building",true)}${button("/nodes/","Join the Network")}</div>`)});
- page("ai","CyberFly AI",products.ai[2],products.ai[1],section("Inference pipeline","Route work to a compatible runtime.",rows([["Language and retrieval","Stream chat completions and generate multilingual embeddings for semantic retrieval. llama.cpp runs through Rust FFI. Image input requires compatible projection weights and a validated worker."],["Document intelligence","NCNN through ncnn-rust supplies an OCR path for extracting text and geometry."],["Speech synthesis","ONNX Runtime bindings target Mithi Tiny for Indian-language and code-mixed speech, and Supertonic 3 for multilingual speech."],["Hardware and delivery","Resource-aware scheduling matches installed models to CPU and compatible accelerator resources. Iroh Blobs transfers model artifacts. Supervised native workers isolate crashes in subprocesses and QUIC carries remote requests."]])+link("/models/","Review model requirements")));
- page("compute","CyberFly Compute",products.compute[2],products.compute[1],section("Compute architecture","From lease to MicroVM.",rows([["Provision","A tenant requests vCPUs, memory, an approved kernel and a root filesystem. The control plane schedules local or remote provisioning."],["Boot","Linux KVM hosts use Firecracker with a jailer. Catalog checksums identify approved images. Content-addressed blobs can deliver artifacts between hosts."],["Operate","Leases bound instance lifetime. Configuration covers workspaces and usage metering. Validate workspace retention and workload execution on the target host before use."]])+link(docs+"PHASE2_ACCEPTANCE_REPORT.md","Read compute acceptance evidence")));
- page("storage","CyberFly Storage",products.storage[2],products.storage[1],section("Blob lifecycle","Address files by their contents.",rows([["Import","POST a multipart file using the blob field to /blobs/upload. Keep the returned content identifier."],["Retrieve","GET /blobs/{hash} on a node that holds the blob. Iroh Blobs uses BLAKE3 content addressing to verify transferred bytes."],["Distribute","Peers can transfer application files, model weights and approved compute images. A reachable holder and sufficient disk space are required."],["Retain","Operators control local persistence. Keep independent copies for a specific retention policy."]])+link("/developers/","Read storage documentation"))+section("Storage FAQ","What keeps a file available?",'<details open><summary>Who retains my data?</summary><p>A node holding a local copy must remain reachable. A content hash identifies bytes even when every holder is offline.</p></details><details><summary>How can another peer check the bytes?</summary><p>Iroh Blobs verifies transfers against their content hash. Keep the expected hash from a source you trust.</p></details>'));
- page("edge","Edge and Mobile","The cloud extends beyond the data center.","The Rust-based Waft client selects hardware-appropriate model profiles for phones and desktops.",section("Participation policy","Work within the device budget.",rows([["Opt in","Owners enable sharing and choose charging-only or Wi-Fi-only participation."],["Readiness","Battery, thermal state and available memory constrain work and model loading."],["Hardware","Android and iOS profiles target LiteRT-LM. Desktops target larger language and embedding models. Low-power servers and ARM systems can run compatible storage profiles."],["Client lineage","Waft succeeds the Flutter mobile-node client. On-device runtime bindings and thermal acceptance remain in development."]])+link("https://github.com/cyberfly-io/cyberfly-waft","Inspect the Waft client")));
+export function buildCorePages() {
+  const description =
+    "CyberFly is an open-source decentralized cloud infrastructure platform building a unified peer-to-peer network for AI inference, isolated compute, distributed databases and content-addressed storage.";
+  renderPage({
+    filePath: "index.html",
+    canonicalPath: "/",
+    title: "CyberFly — Decentralized AI, Compute, Database & Storage",
+    description,
+    extraScripts: [publicStatusScript],
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        name: "CyberFly",
+        url: "https://cyberfly.io/",
+        logo: "https://cyberfly.io/assets/images/newlogo.png",
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        name: "CyberFly Rust Node",
+        applicationCategory: "DeveloperApplication",
+        operatingSystem: "Linux",
+        url: repo,
+      },
+    ],
+    mainHtml:
+      `<section id="home" class="cloud-hero"><div class="container hero-grid"><div><p class="section-eyebrow">THE DECENTRALIZED CLOUD</p><h1>The cloud<br><em>without</em><br>boundaries.</h1><p class="hero-lead">Run AI, deploy compute, query distributed databases and store data across a peer-to-peer network of independent infrastructure.</p><div class="hero-actions">${button("/developers/", "Start Building", true)}${button("/nodes/", "Run a Node")}</div><div class="hero-links">${link("/developers/", "Explore Documentation")}${link(repo, "View GitHub")}</div></div>${mesh()}</div></section>` +
+      section(
+        "Products",
+        "Everything you need to build. One distributed network.",
+        `<div class="product-grid" id="capabilities">${Object.entries(products)
+          .map(
+            ([key, [name, desc]]) =>
+              `<a class="product-tile" href="/${key}/">${illustration(key)}<h3>CyberFly ${name}</h3><p>${desc}</p><small>${availability[key].status}</small></a>`,
+          )
+          .join("")}</div>`,
+        "features",
+      ) +
+      section(
+        "Model catalog",
+        "Choose a model for your workload.",
+        rows([
+          ["Language", "Gemma 4 E4B IT QAT"],
+          ["Embeddings", "EmbeddingGemma 2"],
+          ["OCR", "PP-OCRv5/v6"],
+          ["Speech", "Mithi Tiny and Supertonic 3"],
+        ]) +
+          `<p>Developer Preview. Live model execution awaits acceptance.</p>${link("/models/", "Explore model profiles")}`,
+      ) +
+      section(
+        "Developer experience",
+        "Discover what your gateway can run.",
+        `<p>Set GATEWAY to your authorized gateway origin and API_KEY to its tenant credential. This development-preview request lists its model catalog.</p>${exampleTabs()}${link("/developers/", "Read the API reference")}`,
+      ) +
+      section(
+        "Distributed architecture",
+        "From application to independent peer.",
+        rows([
+          [
+            "Gateway",
+            "Accepts API requests and authenticates tenant credentials.",
+          ],
+          [
+            "Scheduler",
+            "Matches resource requirements with signed worker advertisements.",
+          ],
+          [
+            "Worker",
+            "Receives the request over QUIC and returns results through the gateway. Multi-host acceptance is pending.",
+          ],
+        ]),
+      ) +
+      section(
+        "Node participation",
+        "Your hardware. Part of the cloud.",
+        `<p>Contribute disk space, serve application data or prepare a Linux host for inference and compute.</p>${button("/nodes/", "Explore node roles")}`,
+      ) +
+      section(
+        "Open source",
+        "Inside the Rust node.",
+        rows([
+          ["Transport &amp; data", "Iroh, Iroh Blobs, Sled and Automerge"],
+          ["Inference", "llama.cpp, NCNN and ONNX Runtime"],
+          ["Virtualization", "Firecracker and Linux KVM"],
+        ]) + link(repo, "Explore the source"),
+      ) +
+      section(
+        "Edge infrastructure",
+        "Extend the network to smaller devices.",
+        `<p>Android and ARM devices can participate as policies and runtime support allow. Mobile inference awaits physical-device validation.</p>${link("/edge/", "Explore edge infrastructure")}`,
+      ) +
+      section(
+        "Network status",
+        "Read the public node.",
+        `${publicStatus}${link("/network/", "Open network explorer")}`,
+      ) +
+      section(
+        "Get started",
+        "Build on open infrastructure.",
+        `<div class="hero-actions">${button("/developers/", "Start Building", true)}${button("/nodes/", "Join the Network")}</div>`,
+      ),
+  });
+  page(
+    "ai",
+    "CyberFly AI",
+    products.ai[2],
+    products.ai[1],
+    section(
+      "Inference pipeline",
+      "Route work to a compatible runtime.",
+      rows([
+        [
+          "Language and retrieval",
+          "Stream chat completions and generate multilingual embeddings for semantic retrieval. llama.cpp runs through Rust FFI. Image input requires compatible projection weights and a validated worker.",
+        ],
+        [
+          "Document intelligence",
+          "NCNN through ncnn-rust supplies an OCR path for extracting text and geometry.",
+        ],
+        [
+          "Speech synthesis",
+          "ONNX Runtime bindings target Mithi Tiny for Indian-language and code-mixed speech, and Supertonic 3 for multilingual speech.",
+        ],
+        [
+          "Hardware and delivery",
+          "Resource-aware scheduling matches installed models to CPU and compatible accelerator resources. Iroh Blobs transfers model artifacts. Supervised native workers isolate crashes in subprocesses and QUIC carries remote requests.",
+        ],
+      ]) + link("/models/", "Review model requirements"),
+    ),
+  );
+  page(
+    "compute",
+    "CyberFly Compute",
+    products.compute[2],
+    products.compute[1],
+    section(
+      "Compute architecture",
+      "From lease to MicroVM.",
+      rows([
+        [
+          "Provision",
+          "A tenant requests vCPUs, memory, an approved kernel and a root filesystem. The control plane schedules local or remote provisioning.",
+        ],
+        [
+          "Boot",
+          "Linux KVM hosts use Firecracker with a jailer. Catalog checksums identify approved images. Content-addressed blobs can deliver artifacts between hosts.",
+        ],
+        [
+          "Operate",
+          "Leases bound instance lifetime. Configuration covers workspaces and usage metering. Validate workspace retention and workload execution on the target host before use.",
+        ],
+      ]) +
+        link(
+          docs + "PHASE2_ACCEPTANCE_REPORT.md",
+          "Read compute acceptance evidence",
+        ),
+    ),
+  );
+  page(
+    "storage",
+    "CyberFly Storage",
+    products.storage[2],
+    products.storage[1],
+    section(
+      "Blob lifecycle",
+      "Address files by their contents.",
+      rows([
+        [
+          "Import",
+          "POST a multipart file using the blob field to /blobs/upload. Keep the returned content identifier.",
+        ],
+        [
+          "Retrieve",
+          "GET /blobs/{hash} on a node that holds the blob. Iroh Blobs uses BLAKE3 content addressing to verify transferred bytes.",
+        ],
+        [
+          "Distribute",
+          "Peers can transfer application files, model weights and approved compute images. A reachable holder and sufficient disk space are required.",
+        ],
+        [
+          "Retain",
+          "Operators control local persistence. Keep independent copies for a specific retention policy.",
+        ],
+      ]) + link("/developers/", "Read storage documentation"),
+    ) +
+      section(
+        "Storage FAQ",
+        "What keeps a file available?",
+        "<details open><summary>Who retains my data?</summary><p>A node holding a local copy must remain reachable. A content hash identifies bytes even when every holder is offline.</p></details><details><summary>How can another peer check the bytes?</summary><p>Iroh Blobs verifies transfers against their content hash. Keep the expected hash from a source you trust.</p></details>",
+      ),
+  );
+  page(
+    "edge",
+    "Edge and Mobile",
+    "The cloud extends beyond the data center.",
+    "The Rust-based Waft client selects hardware-appropriate model profiles for phones and desktops.",
+    section(
+      "Participation policy",
+      "Work within the device budget.",
+      rows([
+        [
+          "Opt in",
+          "Owners enable sharing and choose charging-only or Wi-Fi-only participation.",
+        ],
+        [
+          "Readiness",
+          "Battery, thermal state and available memory constrain work and model loading.",
+        ],
+        [
+          "Hardware",
+          "Android and iOS profiles target LiteRT-LM. Desktops target larger language and embedding models. Low-power servers and ARM systems can run compatible storage profiles.",
+        ],
+        [
+          "Client lineage",
+          "Waft succeeds the Flutter mobile-node client. On-device runtime bindings and thermal acceptance remain in development.",
+        ],
+      ]) +
+        link(
+          "https://github.com/cyberfly-io/cyberfly-waft",
+          "Inspect the Waft client",
+        ),
+    ),
+  );
 }
-export function buildOperatorPages(){
- page("nodes","Node operation","Turn your hardware into cloud infrastructure.","Choose a role that fits your hardware and the acceptance level of its runtime.",section("Roles","Choose what to contribute.",rows([["Storage and database","Provide disk space for Iroh Blobs and Sled-backed GraphQL records."],["CPU and GPU inference","Reserve memory for weights and KV cache. Accelerator support depends on the runtime build and compatible device."],["Firecracker compute","Provide a Linux host with /dev/kvm, jailer, and approved kernel and root filesystem images."],["Edge and hybrid","Mobile workers obey opt-in device policies. Hybrid profiles combine gateway and worker roles."]]))+section("Native Linux","Start with a storage node.",`<pre class="code-pre"><code>git clone --branch feat/decentralized-compute-ai-inference https://github.com/cyberfly-io/cyberfly-rust-node.git
+export function buildOperatorPages() {
+  page(
+    "nodes",
+    "Node operation",
+    "Turn your hardware into cloud infrastructure.",
+    "Choose a role that fits your hardware and the acceptance level of its runtime.",
+    section(
+      "Roles",
+      "Choose what to contribute.",
+      rows([
+        [
+          "Storage and database",
+          "Provide disk space for Iroh Blobs and Sled-backed GraphQL records.",
+        ],
+        [
+          "CPU and GPU inference",
+          "Reserve memory for weights and KV cache. Accelerator support depends on the runtime build and compatible device.",
+        ],
+        [
+          "Firecracker compute",
+          "Provide a Linux host with /dev/kvm, jailer, and approved kernel and root filesystem images.",
+        ],
+        [
+          "Edge and hybrid",
+          "Mobile workers obey opt-in device policies. Hybrid profiles combine gateway and worker roles.",
+        ],
+      ]),
+    ) +
+      section(
+        "Native Linux",
+        "Start with a storage node.",
+        `<pre class="code-pre"><code>git clone --branch feat/decentralized-compute-ai-inference https://github.com/cyberfly-io/cyberfly-rust-node.git
 cd cyberfly-rust-node
 cargo build --release --no-default-features
-CYBERFLY_CONFIG=deploy/profiles/storage-only.toml ./target/release/cyberfly-rust-node</code></pre><p>Review the profile and storage directory before starting. Preserve the node identity and keep the HTTP API behind TLS and access controls.</p>`)+section("Operations","Manage the host lifecycle.",rows([["Resources and models","Set reserved system memory in the role profile. Review scripts/build-linux-native.sh and scripts/download-models.sh before provisioning a native worker."],["Container deployment","The Dockerfile copies a prebuilt cyberfly-rust-node binary for TARGETARCH into the image. Supply that binary in the build context, mount the configured data directory persistently, and restrict published API ports. Native AI and KVM require host-specific configuration."],["Monitoring","Peer reputation, reliability tracking, circuit breakers and bandwidth throttling inform the node’s network health metrics."],["Upgrade and rollback","Stop writes, stop the service and back up the data directory, configuration and identity. Stage the new release against a copy. On failure restore the previous binary and its matching snapshot before restart."]])+link(docs+"DEPLOYMENT_AND_OPERATIONS.md","Open the operator guide")));
- page("pricing","Pricing","Infrastructure pricing","Pricing will be announced following network benchmarking.",section("Metering dimensions","How usage is measured.",rows([["AI inference","Input and output tokens, embeddings, OCR pages, TTS characters or audio duration."],["Compute","vCPU-hours, memory GB-hours and persistent workspace storage."],["Database","Stored data, read and write operations, and data transfer."],["Storage","GB-month, bandwidth and replication where supported."]])+"<p>These are proposed pricing dimensions. Approved rates are pending.</p>"));
+CYBERFLY_CONFIG=deploy/profiles/storage-only.toml ./target/release/cyberfly-rust-node</code></pre><p>Review the profile and storage directory before starting. Preserve the node identity and keep the HTTP API behind TLS and access controls.</p>`,
+      ) +
+      section(
+        "Operations",
+        "Manage the host lifecycle.",
+        rows([
+          [
+            "Resources and models",
+            "Set reserved system memory in the role profile. Review scripts/build-linux-native.sh and scripts/download-models.sh before provisioning a native worker.",
+          ],
+          [
+            "Container deployment",
+            "The Dockerfile copies a prebuilt cyberfly-rust-node binary for TARGETARCH into the image. Supply that binary in the build context, mount the configured data directory persistently, and restrict published API ports. Native AI and KVM require host-specific configuration.",
+          ],
+          [
+            "Monitoring",
+            "Peer reputation, reliability tracking, circuit breakers and bandwidth throttling inform the node’s network health metrics.",
+          ],
+          [
+            "Upgrade and rollback",
+            "Stop writes, stop the service and back up the data directory, configuration and identity. Stage the new release against a copy. On failure restore the previous binary and its matching snapshot before restart.",
+          ],
+        ]) +
+          link(
+            docs + "DEPLOYMENT_AND_OPERATIONS.md",
+            "Open the operator guide",
+          ),
+      ),
+  );
+  page(
+    "pricing",
+    "Pricing",
+    "Infrastructure pricing",
+    "Pricing will be announced following network benchmarking.",
+    section(
+      "Metering dimensions",
+      "How usage is measured.",
+      rows([
+        [
+          "AI inference",
+          "Input and output tokens, embeddings, OCR pages, TTS characters or audio duration.",
+        ],
+        [
+          "Compute",
+          "vCPU-hours, memory GB-hours and persistent workspace storage.",
+        ],
+        [
+          "Database",
+          "Stored data, read and write operations, and data transfer.",
+        ],
+        ["Storage", "GB-month, bandwidth and replication where supported."],
+      ]) +
+        "<p>These are proposed pricing dimensions. Approved rates are pending.</p>",
+    ),
+  );
 }
