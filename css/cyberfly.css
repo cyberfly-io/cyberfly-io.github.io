@@ -92,7 +92,7 @@
     --status-preview-bg: light-dark(rgba(37, 99, 235, 0.1), rgba(96, 165, 250, 0.14));
     --status-preview-fg: light-dark(#1d4ed8, #93c5fd);
     --status-dev-bg: light-dark(rgba(217, 119, 6, 0.12), rgba(251, 191, 36, 0.14));
-    --status-dev-fg: light-dark(#b45309, #fcd34d);
+    --status-dev-fg: light-dark(#974507, #fcd34d);
     --status-planned-bg: light-dark(rgba(100, 116, 139, 0.12), rgba(148, 163, 184, 0.14));
     --status-planned-fg: light-dark(#475569, #cbd5e1);
     --status-err-bg: light-dark(rgba(220, 38, 38, 0.1), rgba(248, 113, 113, 0.16));
