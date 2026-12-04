@@ -182,11 +182,11 @@
           </ul>
         </article>
         <article class="card">
-          <h3>Lightweight Edge Profiles</h3>
-          <p>Planned mobile runtimes target compact quantized packages tuned for phone NPUs/CPUs rather than desktop server checkpoints:</p>
+          <h3>Platform-Matched Profiles</h3>
+          <p>CyberFly Waft automatically selects compact mobile packages on smartphones and full Gemma 4 E4B checkpoints on desktop computers:</p>
           <ul style="color:var(--text-secondary);padding-left:1.15rem">
-            <li><code>gemma-4-e2b-it-litert</code> (Compact instruction chat)</li>
-            <li><code>embeddinggemma-2-text-270m</code> (On-device semantic embeddings)</li>
+            <li><strong>Mobile (Android / iOS):</strong> <code>gemma-4-e2b-it-litert</code> &amp; <code>embeddinggemma-2-text-270m</code> (LiteRT-LM)</li>
+            <li><strong>Desktop (Windows / Linux / macOS):</strong> <code>gemma-4-e4b-it-qat</code> &amp; <code>embeddinggemma-2</code></li>
             <li>Signed device discovery over <code>cyberfly-discovery-v2-postcard</code></li>
           </ul>
         </article>
