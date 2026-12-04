@@ -1,7 +1,7 @@
 {
   "name": "CyberFly — Decentralized Cloud Infrastructure",
   "short_name": "CyberFly",
-  "description": "Intelligence without centralized infrastructure. Distributed AI inference, isolated compute, P2P storage, and edge nodes.",
+  "description": "Run AI, compute, distributed databases and content-addressed storage on independent infrastructure.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

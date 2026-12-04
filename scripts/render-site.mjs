@@ -1,3 +1,4 @@
+import {headerHtml} from "./navigation.mjs";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -48,141 +49,23 @@ ${inlineThemeScript}
   <meta property="og:title" content="${escapeHtml(title)}" />
   <meta property="og:description" content="${escapeHtml(description)}" />
   <meta property="og:url" content="${canonicalUrl}" />
-  <meta property="og:image" content="https://cyberfly.io/assets/images/website.png" />
+  <meta property="og:image" content="https://cyberfly.io/assets/images/cloud-social.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${escapeHtml(title)}" />
   <meta name="twitter:description" content="${escapeHtml(description)}" />
-  <meta name="twitter:image" content="https://cyberfly.io/assets/images/website.png" />
+  <meta name="twitter:image" content="https://cyberfly.io/assets/images/cloud-social.png" />
   <link rel="icon" type="image/png" href="/assets/images/newlogo.png" />
   <link rel="apple-touch-icon" href="/assets/images/icons/cyberfly-logo-updated.png" />
   <link rel="manifest" href="/manifest.json" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" />
-  <link rel="stylesheet" href="/css/cyberfly.css" />
+
+
+  <link rel="stylesheet" href="/css/fonts.css" /><link rel="stylesheet" href="/css/cyberfly.css" /><link rel="stylesheet" href="/css/cloud.css" />
 ${ldBlocks}
 ${extraHead}
 </head>`;
 }
-
-const headerHtml = `  <a class="skip-link" href="#main-content">Skip to main content</a>
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a class="brand-link" href="/">
-        <img src="/assets/images/newlogo.png" alt="CyberFly" width="30" height="30" />
-        <span>CyberFly</span>
-      </a>
-
-      <nav class="nav-primary" aria-label="Primary">
-        <ul class="nav-list">
-          <li>
-            <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="menu-platform" popovertarget="menu-platform">
-              Platform
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="menu-developers" popovertarget="menu-developers">
-              Developers
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="menu-network" popovertarget="menu-network">
-              Network
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </li>
-          <li>
-            <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="menu-ecosystem" popovertarget="menu-ecosystem">
-              Ecosystem
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </button>
-          </li>
-          <li><a class="nav-link" href="/pricing/">Pricing</a></li>
-        </ul>
-      </nav>
-
-      <div class="nav-actions">
-        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Color theme: Dark. Click to cycle theme.">
-          <span class="mono" data-theme-label>Dark</span>
-        </button>
-        <a class="btn btn-primary btn-sm nav-desktop-cta" href="/developers/">Start Building</a>
-        <button type="button" class="nav-mobile-trigger" popovertarget="mobile-nav" aria-label="Open navigation menu">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div id="menu-platform" popover="auto" class="nav-dropdown-panel">
-      <a class="nav-dropdown-item" href="/ai/"><strong>Distributed AI Inference</strong><span>LLMs, embeddings, OCR &amp; TTS via unified APIs</span></a>
-      <a class="nav-dropdown-item" href="/compute/"><strong>Isolated Compute</strong><span>Firecracker MicroVMs with Linux KVM isolation</span></a>
-      <a class="nav-dropdown-item" href="/storage/"><strong>P2P Storage</strong><span>Iroh Blobs, signed CRDT streams &amp; Sled KV</span></a>
-      <a class="nav-dropdown-item" href="/edge/"><strong>Mobile &amp; Edge Compute</strong><span>CyberFly Waft (Android/iOS) &amp; opt-in LiteRT-LM</span></a>
-      <a class="nav-dropdown-item" href="/models/"><strong>Model Catalog</strong><span>Gemma 4, EmbeddingGemma 2, PP-OCRv5/v6 &amp; TTS</span></a>
-    </div>
-
-    <div id="menu-developers" popover="auto" class="nav-dropdown-panel">
-      <a class="nav-dropdown-item" href="/developers/"><strong>Developer Quickstart</strong><span>REST, GraphQL, SSE streaming &amp; SDK examples</span></a>
-      <a class="nav-dropdown-item" href="/playground/"><strong>Interactive Playground</strong><span>Test endpoints live or preview request payloads</span></a>
-      <a class="nav-dropdown-item" href="/nodes/"><strong>Run a Node</strong><span>Deploy storage, AI inference or compute workers</span></a>
-      <a class="nav-dropdown-item" href="/hardware/"><strong>Hardware &amp; IoT Nodes</strong><span>Raspberry Pi, SBC, dedicated server &amp; Docker setups</span></a>
-    </div>
-
-    <div id="menu-network" popover="auto" class="nav-dropdown-panel">
-      <a class="nav-dropdown-item" href="/network/"><strong>Network Explorer</strong><span>Connect a gateway to inspect peers &amp; capacity</span></a>
-      <a class="nav-dropdown-item" href="/status/"><strong>Network Status</strong><span>Runtime verification &amp; component availability</span></a>
-      <a class="nav-dropdown-item" href="/roadmap/"><strong>Roadmap</strong><span>Delivered phases, active validation &amp; next milestones</span></a>
-    </div>
-
-    <div id="menu-ecosystem" popover="auto" class="nav-dropdown-panel">
-      <a class="nav-dropdown-item" href="/ecosystem/"><strong>Ecosystem Overview</strong><span>Open-source repositories, tools &amp; community</span></a>
-      <a class="nav-dropdown-item" href="/token/"><strong>CFLY Tokenomics</strong><span>Kadena free.cyberfly_token (100M fixed supply)</span></a>
-      <a class="nav-dropdown-item" href="/wallet/"><strong>CyberFly Wallet</strong><span>Web wallet access &amp; balance verification</span></a>
-      <a class="nav-dropdown-item" href="/balance.html"><strong>Token Balance Checker</strong><span>Inspect live Kadena CFLY balances &amp; liquidity</span></a>
-      <a class="nav-dropdown-item" href="/iot/"><strong>IoT &amp; Device Messaging</strong><span>Signed real-time telemetry over P2P pubsub</span></a>
-    </div>
-
-    <div id="mobile-nav" popover="auto" class="mobile-drawer" aria-label="Mobile Navigation">
-      <div class="mobile-drawer-group">
-        <div class="mobile-drawer-label">Platform</div>
-        <div class="mobile-drawer-links">
-          <a href="/ai/">Distributed AI Inference</a>
-          <a href="/compute/">Isolated Compute</a>
-          <a href="/storage/">P2P Storage</a>
-          <a href="/edge/">Mobile &amp; Edge Compute</a>
-          <a href="/models/">Model Catalog</a>
-        </div>
-      </div>
-      <div class="mobile-drawer-group">
-        <div class="mobile-drawer-label">Developers</div>
-        <div class="mobile-drawer-links">
-          <a href="/developers/">API Quickstart</a>
-          <a href="/playground/">Playground</a>
-          <a href="/nodes/">Run a Node</a>
-          <a href="/hardware/">Hardware Requirements</a>
-        </div>
-      </div>
-      <div class="mobile-drawer-group">
-        <div class="mobile-drawer-label">Network &amp; Ecosystem</div>
-        <div class="mobile-drawer-links">
-          <a href="/network/">Network Explorer</a>
-          <a href="/status/">Status</a>
-          <a href="/roadmap/">Roadmap</a>
-          <a href="/pricing/">Pricing</a>
-          <a href="/token/">CFLY Tokenomics</a>
-          <a href="/balance.html">Balance Checker</a>
-          <a href="/wallet/">Wallet</a>
-          <a href="/iot/">IoT &amp; Telemetry</a>
-        </div>
-      </div>
-      <div class="mt-2">
-        <a class="btn btn-primary" style="width:100%" href="/developers/">Start Building</a>
-      </div>
-    </div>
-  </header>`;
 
 const footerHtml = `  <footer class="site-footer">
     <div class="container">
@@ -192,7 +75,7 @@ const footerHtml = `  <footer class="site-footer">
             <img src="/assets/images/newlogo.png" alt="CyberFly" width="28" height="28" />
             <span>CyberFly</span>
           </a>
-          <p style="font-size:0.9rem">Open-source decentralized cloud infrastructure for distributed AI inference, isolated compute, P2P storage and edge workloads.</p>
+          <p style="font-size:0.9rem">Open-source decentralized cloud infrastructure for distributed AI inference, isolated compute, distributed databases and content-addressed storage.</p>
           <p class="mono" style="font-size:0.78rem;color:var(--text-muted)">One network. Infinite possibilities.</p>
         </div>
 
@@ -201,7 +84,8 @@ const footerHtml = `  <footer class="site-footer">
           <ul class="footer-links">
             <li><a href="/ai/">AI Inference</a></li>
             <li><a href="/compute/">Isolated Compute</a></li>
-            <li><a href="/storage/">P2P Storage</a></li>
+            <li><a href="/database/">Database</a></li>
+            <li><a href="/storage/">Storage</a></li>
             <li><a href="/edge/">Mobile &amp; Edge</a></li>
             <li><a href="/models/">Model Catalog</a></li>
           </ul>
@@ -237,6 +121,7 @@ const footerHtml = `  <footer class="site-footer">
             <li><a href="/wallet/">Web Wallet</a></li>
             <li><a href="/balance.html">Balance Checker</a></li>
             <li><a href="/iot/">IoT &amp; Devices</a></li>
+            <li><a href="/security/">Security</a></li>
             <li><a href="/privacy_policy.html">Privacy Policy</a></li>
           </ul>
         </div>
@@ -254,7 +139,9 @@ const footerHtml = `  <footer class="site-footer">
     </div>
   </footer>`;
 
+export const routes = [];
 function renderPage({ filePath, title, description, canonicalPath, jsonLd = [], mainHtml, extraScripts = [], extraHead = "" }) {
+  routes.push(canonicalPath);
   const scriptsHtml = [
     `<script src="/js/nav.js" defer></script>`,
     `<script src="/js/tabs.js" defer></script>`,
@@ -265,7 +152,7 @@ function renderPage({ filePath, title, description, canonicalPath, jsonLd = [], 
 <body>
 ${headerHtml}
   <main id="main-content">
-${mainHtml}
+${mainHtml.replace(/<pre\b(?![^>]*\btabindex=)/g, '<pre tabindex="0"')}
   </main>
 ${footerHtml}
   ${scriptsHtml}
