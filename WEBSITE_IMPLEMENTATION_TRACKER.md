@@ -1,14 +1,16 @@
-# Website Implementation Tracker
+# Implementation tracker
 
-| Area | Route / File | Status | Notes |
-|---|---|---|---|
-| Design System | `css/cyberfly.css` | Completed | Dark `#080D17` / `#65E4CB` + accessible Light theme |
-| Nav & Theme JS | `js/nav.js`, `js/tabs.js` | Completed | Popover dropdowns, ResizeObserver, WAI-ARIA tabs |
-| Interactive Modules | `js/topology.js`, `js/playground.js`, `js/network.js` | Completed | Disconnected Preview Mode & explicit unavailable state |
-| Homepage | `index.html` | Completed | 13 structured sections + preserved legacy anchors |
-| Product Pages | `/ai/`, `/compute/`, `/storage/`, `/edge/` | Completed | Matched to verified `cyberfly-rust-node` architecture |
-| Developer & Models | `/models/`, `/developers/`, `/playground/` | Completed | Exact `/v1/*`, `/blobs/*`, `/graphql` contracts |
-| Operations & Network | `/nodes/`, `/network/`, `/status/`, `/hardware/`, `/pricing/` | Completed | Pricing deferred until empirical benchmarks complete |
-| Ecosystem & Preserved | `/ecosystem/`, `/token/`, `/wallet/`, `/iot/`, `/roadmap/`, `balance.html`, `privacy_policy.html` | Completed | Kadena `100,000,000` CFLY tokenomics & wallet preserved |
-| SEO & Manifests | `sitemap.xml`, `robots.txt`, `llms.txt`, `manifest.json`, `browserconfig.xml` | Completed | Audited with `scripts/audit-site.mjs` |
-| Page Generator | `scripts/render-site.mjs`, `scripts/generate-all.mjs` | Completed | Clean reproducible static HTML build |
+| Phase | Work and verification |
+| --- | --- |
+| A · Audit | Baseline 332d3e4 built 18 generated routes, 20 audited HTML pages. Backend HEAD matched remote feature branch 25481e5. |
+| B · Design | Shared palette, local typefaces, logo, accessible menus and motion-aware SVG diagrams. |
+| C · Homepage | Four-product positioning, catalog, gateway examples, operator participation, architecture and ecosystem paths. |
+| D · Products | AI, Compute, Database and Storage have distinct routes, definitions and acceptance boundaries. |
+| E · Developers | Searchable model catalog, seven detail routes, SDK examples, GraphQL and REST reference. |
+| F · Application tools | Gateway-configured playground and console with session-only credentials and explicit unavailable contracts. |
+| G · Operators | Node profiles, host requirements, edge policies, monitoring, and network explorer. |
+| H · Compatibility | Preserved legacy documents, token, wallet and IoT resources. Home fragment mapping documented. |
+| I · Discovery | Static HTML, route-derived sitemap, canonicals, social card, structured data and llms.txt. |
+| J · Verification | See accessibility, SEO and performance reports and retained screenshots. |
+| K · Release | Deployment and rollback procedures in DEPLOYMENT_GUIDE.md. Release review is local. |
+

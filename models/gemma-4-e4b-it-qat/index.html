@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem("color-scheme");
+    if (saved === "dark" || saved === "light" || saved === "dark light") {
+      document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", saved);
+      document.documentElement.style.colorScheme = saved;
+    }
+  } catch {}
+})();
+</script>
+  <title>Gemma 4 E4B IT QAT — CyberFly</title>
+  <meta name="description" content="Instruction-following chat with an optional vision projector." />
+  <meta name="theme-color" content="#080D17" />
+  <link rel="canonical" href="https://cyberfly.io/models/gemma-4-e4b-it-qat/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CyberFly" />
+  <meta property="og:title" content="Gemma 4 E4B IT QAT — CyberFly" />
+  <meta property="og:description" content="Instruction-following chat with an optional vision projector." />
+  <meta property="og:url" content="https://cyberfly.io/models/gemma-4-e4b-it-qat/" />
+  <meta property="og:image" content="https://cyberfly.io/assets/images/cloud-social.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gemma 4 E4B IT QAT — CyberFly" />
+  <meta name="twitter:description" content="Instruction-following chat with an optional vision projector." />
+  <meta name="twitter:image" content="https://cyberfly.io/assets/images/cloud-social.png" />
+  <link rel="icon" type="image/png" href="/assets/images/newlogo.png" />
+  <link rel="apple-touch-icon" href="/assets/images/icons/cyberfly-logo-updated.png" />
+  <link rel="manifest" href="/manifest.json" />
+
+
+  <link rel="stylesheet" href="/css/fonts.css" /><link rel="stylesheet" href="/css/cyberfly.css" /><link rel="stylesheet" href="/css/cloud.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cyberfly.io/"},{"@type":"ListItem","position":2,"name":"Model catalog","item":"https://cyberfly.io/models/"},{"@type":"ListItem","position":3,"name":"Gemma 4 E4B IT QAT","item":"https://cyberfly.io/models/gemma-4-e4b-it-qat/"}]}</script>
+
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header"><div class="container nav-inner"><a class="brand-link" href="/"><img src="/assets/images/newlogo.png" alt="" width="30" height="30"><span>CyberFly</span></a>
+<nav class="nav-primary" aria-label="Primary"><ul class="nav-list"><li><button class="nav-dropdown-trigger" popovertarget="menu-Products" aria-controls="menu-Products" aria-expanded="false">Products <span aria-hidden="true">⌄</span></button></li><li><button class="nav-dropdown-trigger" popovertarget="menu-Developers" aria-controls="menu-Developers" aria-expanded="false">Developers <span aria-hidden="true">⌄</span></button></li><li><button class="nav-dropdown-trigger" popovertarget="menu-Network" aria-controls="menu-Network" aria-expanded="false">Network <span aria-hidden="true">⌄</span></button></li><li><button class="nav-dropdown-trigger" popovertarget="menu-Ecosystem" aria-controls="menu-Ecosystem" aria-expanded="false">Ecosystem <span aria-hidden="true">⌄</span></button></li><li><a class="nav-link" href="/pricing/">Pricing</a></li></ul></nav>
+<div class="nav-actions"><button class="theme-toggle" data-theme-toggle aria-label="Change color theme"><span data-theme-label>Dark</span></button><a class="btn btn-primary btn-sm nav-desktop-cta" href="/developers/">Get Started</a><button class="nav-mobile-trigger" popovertarget="mobile-nav" aria-label="Open navigation menu">Menu</button></div></div>
+<div id="menu-Products" popover="auto" class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/ai/">AI Inference</a><a class="nav-dropdown-item" href="/compute/">Compute</a><a class="nav-dropdown-item" href="/database/">Database</a><a class="nav-dropdown-item" href="/storage/">Storage</a></div><div id="menu-Developers" popover="auto" class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/developers/">Documentation</a><a class="nav-dropdown-item" href="/developers/#api-reference">API Reference</a><a class="nav-dropdown-item" href="/models/">Model Catalog</a><a class="nav-dropdown-item" href="/playground/">Playground</a><a class="nav-dropdown-item" href="/developers/#sdks">SDKs</a><a class="nav-dropdown-item" href="/console/">Console</a><a class="nav-dropdown-item" href="/security/">Security</a><a class="nav-dropdown-item" href="https://github.com/cyberfly-io/cyberfly-rust-node">GitHub</a></div><div id="menu-Network" popover="auto" class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/nodes/">Run a Node</a><a class="nav-dropdown-item" href="/network/">Network Explorer</a><a class="nav-dropdown-item" href="/hardware/">Hardware Requirements</a><a class="nav-dropdown-item" href="/edge/">Edge and Mobile</a><a class="nav-dropdown-item" href="/status/">Network Status</a></div><div id="menu-Ecosystem" popover="auto" class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/ecosystem/">Ecosystem</a><a class="nav-dropdown-item" href="/token/">CFLY Token</a><a class="nav-dropdown-item" href="/wallet/">Wallet</a><a class="nav-dropdown-item" href="/iot/">IoT</a><a class="nav-dropdown-item" href="https://t.me/cyberfly_io">Community</a><a class="nav-dropdown-item" href="/roadmap/">Roadmap</a></div>
+<nav id="mobile-nav" popover="auto" class="mobile-drawer" aria-label="Mobile navigation"><div class="mobile-drawer-group"><div class="mobile-drawer-label">Products</div><div class="mobile-drawer-links"><a class="" href="/ai/">AI Inference</a><a class="" href="/compute/">Compute</a><a class="" href="/database/">Database</a><a class="" href="/storage/">Storage</a></div></div><div class="mobile-drawer-group"><div class="mobile-drawer-label">Developers</div><div class="mobile-drawer-links"><a class="" href="/developers/">Documentation</a><a class="" href="/developers/#api-reference">API Reference</a><a class="" href="/models/">Model Catalog</a><a class="" href="/playground/">Playground</a><a class="" href="/developers/#sdks">SDKs</a><a class="" href="/console/">Console</a><a class="" href="/security/">Security</a><a class="" href="https://github.com/cyberfly-io/cyberfly-rust-node">GitHub</a></div></div><div class="mobile-drawer-group"><div class="mobile-drawer-label">Network</div><div class="mobile-drawer-links"><a class="" href="/nodes/">Run a Node</a><a class="" href="/network/">Network Explorer</a><a class="" href="/hardware/">Hardware Requirements</a><a class="" href="/edge/">Edge and Mobile</a><a class="" href="/status/">Network Status</a></div></div><div class="mobile-drawer-group"><div class="mobile-drawer-label">Ecosystem</div><div class="mobile-drawer-links"><a class="" href="/ecosystem/">Ecosystem</a><a class="" href="/token/">CFLY Token</a><a class="" href="/wallet/">Wallet</a><a class="" href="/iot/">IoT</a><a class="" href="https://t.me/cyberfly_io">Community</a><a class="" href="/roadmap/">Roadmap</a></div></div><a class="" href="/pricing/">Pricing</a><a class="" href="/developers/">Get Started</a></nav></header>
+  <main id="main-content">
+<section class="page-header"><div class="container"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/models/">Models</a></nav><h1>Gemma 4 E4B IT QAT</h1><p class="section-lead">Instruction-following chat with an optional vision projector.</p></div></section><section class="section"><div class="container stack-lg"><div class="table-wrap"><table class="spec-table"><caption>Model profile</caption><tbody><tr><th scope="row">Categories</th><td>Language models / Vision</td></tr><tr><th scope="row">Runtime</th><td>llama.cpp</td></tr><tr><th scope="row">Modalities</th><td>Text and image input, text output</td></tr><tr><th scope="row">Registry language coverage</th><td>Multilingual profile</td></tr><tr><th scope="row">Upstream license</th><td>Apache-2.0. The CyberFly registry labels this family Gemma. Review the license accompanying your selected revision.</td></tr><tr><th scope="row">Weight format</th><td>UD-Q4_K_XL</td></tr><tr><th scope="row">Manifest minimum</th><td>4 cores, 4.22 GB weights plus context and projector memory</td></tr><tr><th scope="row">Availability</th><td>Developer Preview</td></tr></tbody></table></div><div><h2>Execution and acceptance</h2><p>Gateway routing and request handling passed local tests. Linux native workers and execution with live model weights await acceptance. End-to-end benchmarks and language-by-language acceptance results for this profile are unpublished. Hardware figures are manifest estimates.</p><p><a href="https://huggingface.co/unsloth/gemma-4-E4B-it-qat-GGUF">Upstream model and license</a></p></div><div><h2>Developer preview request</h2><p>Run against an authorized gateway with the selected model loaded.</p><pre tabindex="0" class="code-pre"><code>curl --fail-with-body "$CYBERFLY_GATEWAY/v1/chat/completions" -H "Authorization: Bearer $CYBERFLY_API_KEY" -H "Content-Type: application/json" -d '{"model":"gemma-4-e4b-it-qat","messages":[{"role":"user","content":"Explain peer discovery."}],"max_tokens":128}'</code></pre><a href="/developers/">Gateway setup and authentication</a></div></div></section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="stack-sm">
+          <a class="brand-link" href="/">
+            <img src="/assets/images/newlogo.png" alt="" width="28" height="28" />
+            <span>CyberFly</span>
+          </a>
+          <p style="font-size:0.9rem">Open-source decentralized cloud infrastructure for distributed AI inference, isolated compute, distributed databases and content-addressed storage.</p>
+          <p class="mono" style="font-size:0.78rem;color:var(--text-muted)">One network. Infinite possibilities.</p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Platform</div>
+          <ul class="footer-links">
+            <li><a href="/ai/">AI Inference</a></li>
+            <li><a href="/compute/">Isolated Compute</a></li>
+            <li><a href="/database/">Database</a></li>
+            <li><a href="/storage/">Storage</a></li>
+            <li><a href="/edge/">Mobile &amp; Edge</a></li>
+            <li><a href="/models/">Model Catalog</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Developers</div>
+          <ul class="footer-links">
+            <li><a href="/developers/">API Reference</a></li>
+            <li><a href="/playground/">Playground</a></li>
+            <li><a href="/nodes/">Run a Node</a></li>
+            <li><a href="/hardware/">Hardware Setup</a></li>
+            <li><a href="https://docs.cyberfly.io" rel="noopener">Documentation</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Network</div>
+          <ul class="footer-links">
+            <li><a href="/network/">Network Explorer</a></li>
+            <li><a href="/status/">System Status</a></li>
+            <li><a href="/roadmap/">Roadmap</a></li>
+            <li><a href="/pricing/">Pricing</a></li>
+            <li><a href="https://github.com/cyberfly-io/cyberfly-rust-node" rel="noopener">GitHub Repository</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Ecosystem</div>
+          <ul class="footer-links">
+            <li><a href="/ecosystem/">Ecosystem Overview</a></li>
+            <li><a href="/token/">CFLY Tokenomics</a></li>
+            <li><a href="/wallet/">Web Wallet</a></li>
+            <li><a href="/balance.html">Balance Checker</a></li>
+            <li><a href="/iot/">IoT &amp; Devices</a></li>
+            <li><a href="/security/">Security</a></li>
+            <li><a href="/privacy_policy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>CyberFly Open Infrastructure Project</span>
+        <div class="cluster">
+          <a href="https://github.com/cyberfly-io" rel="noopener">GitHub</a>
+          <a href="https://t.me/cyberfly_io" rel="noopener">Telegram</a>
+          <a href="https://x.com/cyberfly_io" rel="noopener">X / Twitter</a>
+          <a href="/llms.txt">llms.txt</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/nav.js" defer></script>
+  <script src="/js/tabs.js" defer></script>
+</body>
+</html>

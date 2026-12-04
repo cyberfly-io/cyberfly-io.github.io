@@ -1,3 +1,6 @@
+import { publicStatus, publicStatusScript } from "./public-status.mjs";
+import { buildModels } from "./model-catalog.mjs";
+import { availability } from "./availability.mjs";
 import { renderPage } from "./render-site.mjs";
 
 function breadcrumbLd(items) {
@@ -14,100 +17,15 @@ function breadcrumbLd(items) {
 }
 
 export function buildDevPages() {
-  // 1. /models/
-  renderPage({
-    filePath: "models/index.html",
-    canonicalPath: "/models/",
-    title: "AI Model Catalog — CyberFly",
-    description:
-      "Verified open-weight AI models supported across CyberFly runtime backends: Gemma 4 E4B IT QAT, EmbeddingGemma 2, PP-OCRv5/v6, Mithi Tiny, Supertonic 3, and LiteRT-LM mobile profiles.",
-    jsonLd: [
-      breadcrumbLd([
-        ["Home", "/"],
-        ["Model Catalog", "/models/"],
-      ]),
-    ],
-    mainHtml: `
-    <section class="page-header">
-      <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Models</span></nav>
-        <h1>Model Catalog</h1>
-        <p class="section-lead" style="max-width:66ch">Pinned open-weight assets across native desktop backends (<code>llama.cpp</code>, NCNN, ONNX Runtime) and opt-in mobile runtimes (<code>LiteRT-LM</code>). Upstream model licenses apply per checkpoint.</p>
-      </div>
-    </section>
+  buildModels();
 
-    <section class="section">
-      <div class="container grid-2">
-        <article class="card">
-          <div class="cluster" style="justify-content:space-between">
-            <code>gemma-4-e4b-it</code>
-            <span class="badge badge-preview">Native Validation</span>
-          </div>
-          <h3>Gemma 4 E4B IT QAT</h3>
-          <p>Multimodal instruction-tuned LLM supporting English, Tamil, and multilingual text alongside vision projector (<code>mtmd</code>) inputs via QAT GGUF quantizations (<code>Q4_K_M</code>, <code>Q8_0</code>).</p>
-          <p class="mono" style="font-size:0.8rem">Upstream: unsloth/gemma-4-E4B-it-qat-GGUF<br />Runtime: llama.cpp + mtmd &middot; Route: /v1/chat/completions &middot; License: Gemma Terms</p>
-        </article>
-
-        <article class="card">
-          <div class="cluster" style="justify-content:space-between">
-            <code>embeddinggemma-2</code>
-            <span class="badge badge-preview">Native Validation</span>
-          </div>
-          <h3>EmbeddingGemma 2</h3>
-          <p>Compact semantic retrieval model with Matryoshka dimension support (<code>768</code>, <code>512</code>, <code>256</code>, <code>128</code>), query/document task prefixes, and multimodal embedding endpoints.</p>
-          <p class="mono" style="font-size:0.8rem">Upstream: unsloth/embeddinggemma-2-GGUF<br />Runtime: llama.cpp + mtmd &middot; Route: /v1/embeddings &middot; License: Gemma Terms</p>
-        </article>
-
-        <article class="card">
-          <div class="cluster" style="justify-content:space-between">
-            <code>pp-ocrv5-6-ncnn</code>
-            <span class="badge badge-preview">Native Validation</span>
-          </div>
-          <h3>PP-OCRv5 &amp; PP-OCRv6 (NCNN)</h3>
-          <p>Document detection, orientation classification, and recognition supporting English, Tamil, Telugu, Hindi, and Arabic across selectable speed/accuracy profiles (<code>v5</code>, <code>v6_tiny</code>, <code>v6_small</code>, <code>v6_medium</code>).</p>
-          <p class="mono" style="font-size:0.8rem">Upstream: qefro/pp-OCRv5-6-ncnn<br />Runtime: NCNN C++ / ncnn.rust &middot; Route: /v1/ocr &middot; License: Apache-2.0</p>
-        </article>
-
-        <article class="card">
-          <div class="cluster" style="justify-content:space-between">
-            <code>mithi-tiny</code>
-            <span class="badge badge-preview">Native Validation</span>
-          </div>
-          <h3>Mithi Tiny (Tamil &amp; English TTS)</h3>
-          <p>Lightweight neural speech synthesis targeting Tamil and Tamil-English code-mixed text with fast CPU synthesis.</p>
-          <p class="mono" style="font-size:0.8rem">Upstream: Oomni/mithi-tiny<br />Runtime: ONNX Runtime &middot; Route: /v1/audio/speech</p>
-        </article>
-
-        <article class="card">
-          <div class="cluster" style="justify-content:space-between">
-            <code>supertonic-3</code>
-            <span class="badge badge-preview">Native Validation</span>
-          </div>
-          <h3>Supertonic 3</h3>
-          <p>Four-stage ONNX flow-matching TTS pipeline (duration predictor, text encoder, vector estimator, vocoder) supporting voices <code>M1</code>–<code>F5</code> and <code>auto</code> language routing.</p>
-          <p class="mono" style="font-size:0.8rem">Upstream: Supertone/supertonic-3<br />Runtime: ONNX Runtime &middot; Route: /v1/audio/speech</p>
-        </article>
-
-        <article class="card">
-          <div class="cluster" style="justify-content:space-between">
-            <code>gemma-4-e2b-it-litert</code>
-            <span class="badge badge-dev">In Development</span>
-          </div>
-          <h3>Mobile Edge Profiles (LiteRT-LM)</h3>
-          <p>Opt-in Android edge execution packages (<code>gemma-4-E2B-it-litert-lm</code> and <code>embeddinggemma-2-text-270m</code>) strictly gated on device health, charging, thermal headroom, and RAM policies.</p>
-          <p class="mono" style="font-size:0.8rem">Runtime: Android LiteRT-LM &middot; License: Gemma Terms</p>
-        </article>
-      </div>
-    </section>`,
-  });
-
-  // 2. /developers/
+  // Developer documentation.
   renderPage({
     filePath: "developers/index.html",
     canonicalPath: "/developers/",
     title: "Developer Documentation & API Quickstart — CyberFly",
     description:
-      "Authenticate tenant keys, call OpenAI-compatible inference routes, provision isolated MicroVMs, and query P2P GraphQL state on CyberFly nodes.",
+      "Authenticate tenant keys, call OpenAI-compatible inference routes, provision isolated MicroVMs, and query distributed GraphQL data on self-hosted CyberFly nodes.",
     jsonLd: [
       breadcrumbLd([
         ["Home", "/"],
@@ -118,18 +36,21 @@ export function buildDevPages() {
     <section class="page-header">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Developers</span></nav>
-        <h1>Build with a unified API.</h1>
-        <p class="section-lead" style="max-width:66ch">CyberFly exposes clean HTTP/JSON, Server-Sent Events (SSE), GraphQL, and WebSocket endpoints on every gateway node.</p>
+        <h1>From idea to infrastructure.</h1>
+        <p class="section-lead" style="max-width:66ch">Start with a gateway you operate or have permission to use. Explore the development-preview REST API alongside the GraphQL database and peer-to-peer blob interfaces.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container stack-lg">
         <div>
-          <h2>Authentication &amp; Request Headers</h2>
-          <p class="mt-1">Protected routes require a tenant-bound credential via <code>Authorization: Bearer &lt;tenant&gt;:&lt;secret&gt;</code> or <code>X-API-Key: &lt;tenant&gt;:&lt;secret&gt;</code>. Supply optional <code>Idempotency-Key</code> or <code>request_id</code> values to prevent duplicate metering across retries.</p>
+          <nav class="cluster" aria-label="Documentation topics"><a href="#getting-started">Getting started</a><a href="#authentication">Authentication</a><a href="#sdks">SDKs and examples</a><a href="#api-reference">API reference</a><a href="#inference">AI inference</a><a href="#embeddings">Embeddings</a><a href="#ocr">OCR</a><a href="#speech">Text to speech</a><a href="/compute/">Compute</a><a href="/database/">Database</a><a href="/storage/">Storage</a><a href="#errors">Errors and rate limits</a><a href="/security/">Security</a><a href="/nodes/">Node operation</a></nav>
+          <h2 id="getting-started">Getting started</h2><p>Obtain a gateway URL and a tenant secret from its operator. Set CYBERFLY_GATEWAY to its HTTPS origin and CYBERFLY_API_KEY to the issued secret in your local environment. Begin with model discovery to see which manifests the gateway has loaded.</p>
+          <h2 id="authentication">Authentication</h2>
+          <p class="mt-1">Send the issued secret as <code>Authorization: Bearer &lt;secret&gt;</code> or <code>X-API-Key: &lt;secret&gt;</code>. The operator binds the secret to a tenant in server configuration. Chat and speech accept <code>X-Request-Id</code> for request identification. Keep credentials on your application server.</p>
         </div>
 
+        <h2 id="sdks">SDKs and HTTP client examples</h2><p>Use these development-preview examples with standard HTTP clients. The JavaScript example runs on your server. Python uses requests and Rust uses reqwest with its JSON feature.</p>
         <div class="code-window" data-tabs>
           <div class="tab-bar">
             <div role="tablist" aria-label="SDK Language Examples">
@@ -141,19 +62,18 @@ export function buildDevPages() {
             <button type="button" class="copy-btn" data-copy-code>Copy</button>
           </div>
           <div role="tabpanel" id="panel-dev-curl" aria-labelledby="tab-dev-curl">
-            <pre class="code-pre"><code>curl -sS https://your-gateway/v1/models \
-  -H "Authorization: Bearer tenant-a:YOUR_API_SECRET"
+            <pre class="code-pre"><code>curl --fail-with-body "$CYBERFLY_GATEWAY/v1/models" -H "Authorization: Bearer $CYBERFLY_API_KEY"
 
-curl -sS -X POST https://your-gateway/v1/chat/completions \
-  -H "Authorization: Bearer tenant-a:YOUR_API_SECRET" \
+curl --fail-with-body -X POST "$CYBERFLY_GATEWAY/v1/chat/completions" \
+  -H "Authorization: Bearer $CYBERFLY_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"model":"gemma-4-e4b-it","messages":[{"role":"user","content":"Hello"}],"max_tokens":128}'</code></pre>
+  -d '{"model":"gemma-4-e4b-it-qat","messages":[{"role":"user","content":"Hello"}],"max_tokens":128}'</code></pre>
           </div>
           <div role="tabpanel" id="panel-dev-py" aria-labelledby="tab-dev-py" hidden="until-found">
             <pre class="code-pre"><code>import os, requests
 
 res = requests.post(
-    "https://your-gateway/v1/embeddings",
+    os.environ["CYBERFLY_GATEWAY"] + "/v1/embeddings",
     headers={"Authorization": f"Bearer {os.environ['CYBERFLY_API_KEY']}"},
     json={
         "model": "embeddinggemma-2",
@@ -163,27 +83,29 @@ res = requests.post(
     },
     timeout=30,
 )
+res.raise_for_status()
 print(res.json())</code></pre>
           </div>
           <div role="tabpanel" id="panel-dev-js" aria-labelledby="tab-dev-js" hidden="until-found">
-            <pre class="code-pre"><code>const response = await fetch("https://your-gateway/v1/chat/completions", {
+            <pre class="code-pre"><code>const response = await fetch(process.env.CYBERFLY_GATEWAY + "/v1/chat/completions", {
   method: "POST",
   headers: {
     "Authorization": \`Bearer \${process.env.CYBERFLY_API_KEY}\`,
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
-    model: "gemma-4-e4b-it",
+    model: "gemma-4-e4b-it-qat",
     messages: [{ role: "user", content: "Summarize P2P blob verification." }],
     max_tokens: 200,
   }),
 });
+if (!response.ok) throw new Error(await response.text());
 const data = await response.json();</code></pre>
           </div>
           <div role="tabpanel" id="panel-dev-rust" aria-labelledby="tab-dev-rust" hidden="until-found">
             <pre class="code-pre"><code>let client = reqwest::Client::new();
 let resp = client
-    .post("https://your-gateway/v1/audio/speech")
+    .post(format!("{}/v1/audio/speech", std::env::var("CYBERFLY_GATEWAY")?))
     .bearer_auth(std::env::var("CYBERFLY_API_KEY")?)
     .json(&amp;serde_json::json!({
         "model": "supertonic-3",
@@ -193,32 +115,35 @@ let resp = client
         "response_format": "wav"
     }))
     .send()
-    .await?;</code></pre>
+    .await?.error_for_status()?;
+let audio = resp.bytes().await?;
+std::fs::write("speech.wav", audio)?;</code></pre>
           </div>
         </div>
 
-        <div class="table-wrap">
+        <h2 id="api-reference">API reference</h2><div class="table-wrap" tabindex="0">
           <table class="spec-table">
             <thead><tr><th>Method &amp; Route</th><th>Subsystem</th><th>Purpose</th></tr></thead>
             <tbody>
               <tr><td><code>GET /health</code>, <code>GET /ready</code></td><td>Node Control</td><td>Liveness and readiness probes</td></tr>
-              <tr><td><code>GET /v1/models</code></td><td>AI Discovery</td><td>List models hosted locally or across connected peers</td></tr>
-              <tr><td><code>POST /v1/chat/completions</code></td><td>LLM / Vision</td><td>Streaming (SSE) or synchronous chat completions</td></tr>
-              <tr><td><code>POST /v1/embeddings</code>, <code>/v1/embeddings/multimodal</code></td><td>Embeddings</td><td>Matryoshka text and multimodal vectors</td></tr>
-              <tr><td><code>POST /v1/ocr</code></td><td>Vision / PDF</td><td>Multilingual document OCR with bounding boxes</td></tr>
-              <tr><td><code>POST /v1/audio/speech</code></td><td>Speech</td><td>WAV / PCM16 / PCM-F32 speech synthesis</td></tr>
+              <tr><td><code>GET /v1/models</code></td><td>AI Discovery</td><td>List the gateway registry and its loaded flags</td></tr>
+              <tr id="inference"><td><code>POST /v1/chat/completions</code></td><td>LLM / Vision</td><td>Pass a messages array and a model ID. Enable SSE with <code>stream: true</code>. <a href="/models/gemma-4-e4b-it-qat/">Chat example</a></td></tr>
+              <tr id="embeddings"><td><code>POST /v1/embeddings</code>, <code>/v1/embeddings/multimodal</code></td><td>Embeddings</td><td>Pass a string or an array of strings and choose 128, 256, 512 or 768 dimensions. <a href="/models/embeddinggemma-2/">Embedding example</a></td></tr>
+              <tr id="ocr"><td><code>POST /v1/ocr</code></td><td>Vision / PDF</td><td>Supply MIME type, base64 file data, language and profile. Read <code>text</code> and <code>lines.lines</code> for geometry. <a href="/models/pp-ocrv5/">OCR example</a></td></tr>
+              <tr id="speech"><td><code>POST /v1/audio/speech</code></td><td>Speech</td><td>Select model, language, voice and response format. Read the binary response as audio. <a href="/models/mithi-tiny/">Mithi Tiny example</a></td></tr>
               <tr><td><code>POST /v1/requests/{id}/cancel</code></td><td>Scheduler</td><td>Propagate cancellation to active worker</td></tr>
               <tr><td><code>GET|POST /v1/compute/instances</code></td><td>Compute</td><td>List or lease Firecracker KVM MicroVMs</td></tr>
               <tr><td><code>POST /blobs/upload</code>, <code>GET /blobs/{hash}</code></td><td>Storage</td><td>Upload/fetch Iroh Blobs by BLAKE3 hash</td></tr>
-              <tr><td><code>POST /graphql</code>, <code>GET /ws</code></td><td>CRDT Storage</td><td>Signed key-value writes, queries, and event filters</td></tr>
+              <tr><td><code>POST /graphql</code>, <code>GET /ws</code></td><td>Distributed database</td><td>Signed key-value writes, queries, and event filters</td></tr>
             </tbody>
           </table>
         </div>
+        <div id="errors"><h2>Errors and rate limits</h2><p>Versioned REST errors carry <code>error.message</code>, <code>error.type</code> and <code>error.code</code>. Correct invalid input on 400, check the credential and tenant on 401, and back off on 429. The operator configures request and token budgets. A loaded model, sufficient memory and an eligible worker are required for execution.</p><p><a href="/models/">Model profiles and per-model examples</a> · <a href="/compute/">Compute leases</a> · <a href="/database/">GraphQL data examples</a> · <a href="/storage/">Blob transfers</a></p></div>
       </div>
     </section>`,
   });
 
-  // 3. /playground/
+  // API playground.
   renderPage({
     filePath: "playground/index.html",
     canonicalPath: "/playground/",
@@ -231,16 +156,19 @@ let resp = client
         ["Playground", "/playground/"],
       ]),
     ],
-    extraScripts: ['<script src="/js/playground.js" defer></script>'],
+    extraScripts: [
+      '<script src="/js/gateway.js" defer></script>',
+      '<script src="/js/playground.js" defer></script>',
+    ],
     mainHtml: `
     <section class="page-header">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Playground</span></nav>
         <div class="cluster">
-          <span id="pg-conn-status" class="badge badge-preview">Preview Mode (Backend Disconnected)</span>
+          <span id="pg-conn-status" class="badge badge-preview">Developer Preview</span>
         </div>
         <h1 class="mt-2">Interactive API Playground</h1>
-        <p id="pg-conn-detail" class="section-lead" style="max-width:68ch">Enter a CyberFly gateway base URL (for example <code>http://127.0.0.1:8080</code>) to execute real API requests. When disconnected, submissions inspect prepared payloads locally without fabricating AI responses.</p>
+        <p role="status" id="pg-conn-detail" class="section-lead" style="max-width:68ch">Enter a CyberFly gateway base URL (for example <code>http://127.0.0.1:31003</code>) to execute real API requests. When disconnected, submissions inspect prepared payloads locally without fabricating AI responses.</p>
       </div>
     </section>
 
@@ -249,11 +177,11 @@ let resp = client
         <div class="card-elevated grid-3">
           <div>
             <label class="field-label" for="pg-endpoint">Gateway Base URL</label>
-            <input class="input" id="pg-endpoint" type="url" placeholder="http://127.0.0.1:8080" />
+            <input class="input" id="pg-endpoint" type="url" placeholder="http://127.0.0.1:31003" />
           </div>
           <div>
             <label class="field-label" for="pg-apikey">Tenant API Key (Optional)</label>
-            <input class="input" id="pg-apikey" type="password" placeholder="tenant-a:secret" autocomplete="off" />
+            <input class="input" id="pg-apikey" type="password" placeholder="Issued secret" autocomplete="off" />
           </div>
           <div style="display:flex;align-items:flex-end">
             <button type="button" id="pg-connect-btn" class="btn btn-primary" style="width:100%">Verify Gateway</button>
@@ -276,23 +204,24 @@ let resp = client
                 <div>
                   <label class="field-label" for="pg-chat-model">Model</label>
                   <select class="select" id="pg-chat-model">
-                    <option value="gemma-4-e4b-it">gemma-4-e4b-it</option>
-                    <option value="gemma-4-e2b-it-litert">gemma-4-e2b-it-litert</option>
+                    <option value="gemma-4-e4b-it-qat">gemma-4-e4b-it-qat</option>
+                    <option value="gemma-4-e2b-it-litert-lm">Gemma 4 E2B · edge profile</option>
                   </select>
                 </div>
                 <div>
                   <label class="field-label" for="pg-chat-max-tokens">Max Tokens (1–8192)</label>
-                  <input class="input" id="pg-chat-max-tokens" type="number" min="1" max="8192" value="256" />
+                  <input class="input" id="pg-chat-max-tokens" required type="number" min="1" max="8192" value="256" />
                 </div>
                 <div>
+                  <label class="field-label" for="pg-chat-temperature">Temperature</label><input class="input" id="pg-chat-temperature" type="number" min="0" max="2" step="0.1" value="0.7" required>
                   <label class="field-label" for="pg-chat-prompt">User Prompt</label>
-                  <textarea class="textarea" id="pg-chat-prompt">Explain how Iroh Blobs verify model weights across CyberFly peers.</textarea>
+                  <textarea required class="textarea" id="pg-chat-prompt">Explain how Iroh Blobs verify model weights across CyberFly peers.</textarea>
                 </div>
-                <button type="submit" class="btn btn-primary">Run Chat Request</button>
+                <button type="submit" class="btn btn-primary">Run Chat Request</button><div class="cluster"><button class="btn btn-secondary" type="button" id="pg-chat-stop" disabled>Stop generation</button><button class="btn btn-secondary" type="button" id="pg-chat-reset">Reset conversation</button></div><details><summary>Conversation history</summary><ol id="pg-chat-history"></ol></details>
               </div>
               <div>
                 <div class="field-label">Response / Prepared Payload</div>
-                <pre id="pg-chat-output" class="code-pre" style="min-height:260px;border-radius:8px;border:1px solid var(--border-subtle)">Submit to inspect the exact payload or execute against your gateway.</pre>
+                <pre aria-label="Chat response" id="pg-chat-output" class="code-pre" style="min-height:260px;border-radius:8px;border:1px solid var(--border-subtle)">Submit to inspect the exact payload or execute against your gateway.</pre>
               </div>
             </form>
           </div>
@@ -319,14 +248,14 @@ let resp = client
                   </div>
                 </div>
                 <div>
-                  <label class="field-label" for="pg-emb-input">Input Text (English, Tamil, or Code-Mixed)</label>
-                  <textarea class="textarea" id="pg-emb-input">Distributed vector retrieval over peer-to-peer nodes</textarea>
+                  <label class="field-label" for="pg-emb-model">Model</label><select class="select" id="pg-emb-model"><option>embeddinggemma-2</option><option>embeddinggemma-2-text-270m-litert-lm</option></select><label class="field-label" for="pg-emb-compare">Comparison text (optional)</label><input class="input" id="pg-emb-compare"><label class="field-label" for="pg-emb-input">Source text</label>
+                  <textarea required class="textarea" id="pg-emb-input">Distributed vector retrieval over peer-to-peer nodes</textarea>
                 </div>
                 <button type="submit" class="btn btn-primary">Generate Embedding</button>
               </div>
               <div>
                 <div class="field-label">Response / Prepared Payload</div>
-                <pre id="pg-emb-output" class="code-pre" style="min-height:260px;border-radius:8px;border:1px solid var(--border-subtle)">Submit to inspect payload or execute POST /v1/embeddings.</pre>
+                <pre role="status" id="pg-emb-output" class="code-pre" style="min-height:260px;border-radius:8px;border:1px solid var(--border-subtle)">Submit to inspect payload or execute POST /v1/embeddings.</pre>
               </div>
             </form>
           </div>
@@ -370,8 +299,8 @@ let resp = client
                 <button type="submit" class="btn btn-primary">Run Document OCR</button>
               </div>
               <div class="stack-md">
-                <canvas id="pg-ocr-canvas" style="border:1px solid var(--border-subtle);border-radius:8px;max-height:220px;background:var(--bg-code)"></canvas>
-                <pre id="pg-ocr-output" class="code-pre" style="min-height:180px;border-radius:8px;border:1px solid var(--border-subtle)">Select an image/PDF and run OCR to render bounding boxes and JSON regions.</pre>
+                <canvas hidden aria-label="Uploaded image with detected text outlines" id="pg-ocr-canvas" style="border:1px solid var(--border-subtle);border-radius:8px;max-width:100%;height:auto;background:var(--bg-code)"></canvas>
+                <pre role="status" id="pg-ocr-output" class="code-pre" style="min-height:180px;border-radius:8px;border:1px solid var(--border-subtle)">Select an image/PDF and run OCR to render bounding boxes and JSON regions.</pre>
               </div>
             </form>
           </div>
@@ -411,13 +340,13 @@ let resp = client
                 </div>
                 <div>
                   <label class="field-label" for="pg-tts-input">Input Text</label>
-                  <textarea class="textarea" id="pg-tts-input">Welcome to CyberFly open decentralized cloud infrastructure.</textarea>
+                  <textarea required class="textarea" id="pg-tts-input">Welcome to CyberFly open decentralized cloud infrastructure.</textarea>
                 </div>
                 <button type="submit" class="btn btn-primary">Synthesize Speech</button>
               </div>
               <div class="stack-md">
                 <div class="field-label">Audio Output &amp; Status</div>
-                <pre id="pg-tts-output" class="code-pre" style="min-height:160px;border-radius:8px;border:1px solid var(--border-subtle)">Submit to inspect payload or stream WAV audio from POST /v1/audio/speech.</pre>
+                <pre role="status" id="pg-tts-output" class="code-pre" style="min-height:160px;border-radius:8px;border:1px solid var(--border-subtle)">Submit to inspect payload or stream WAV audio from POST /v1/audio/speech.</pre>
                 <audio id="pg-tts-audio" controls hidden style="width:100%"></audio>
                 <a id="pg-tts-download" class="btn btn-secondary btn-sm" download="cyberfly-speech.wav" hidden>Download WAV</a>
               </div>
@@ -428,69 +357,7 @@ let resp = client
     </section>`,
   });
 
-  // 4. /nodes/
-  renderPage({
-    filePath: "nodes/index.html",
-    canonicalPath: "/nodes/",
-    title: "Run a CyberFly Node — Operator Guide",
-    description:
-      "Deploy storage-only, LLM/embedding inference, NCNN OCR & ONNX TTS, or Linux KVM Firecracker compute nodes on CyberFly.",
-    jsonLd: [
-      breadcrumbLd([
-        ["Home", "/"],
-        ["Run a Node", "/nodes/"],
-      ]),
-    ],
-    mainHtml: `
-    <section class="page-header">
-      <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Run a Node</span></nav>
-        <h1>Run a CyberFly Node</h1>
-        <p class="section-lead" style="max-width:66ch">Operators choose the exact role their machine supports using modular TOML deployment profiles and build feature flags.</p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container stack-lg">
-        <div class="table-wrap">
-          <table class="spec-table">
-            <thead><tr><th>Role Profile</th><th>Capabilities Enabled</th><th>Typical Hardware</th></tr></thead>
-            <tbody>
-              <tr><td><code>storage-only</code></td><td>Iroh P2P Blobs, CRDT streams, GraphQL/WS</td><td>Raspberry Pi / VPS (2+ GB RAM)</td></tr>
-              <tr><td><code>gateway-scheduler</code></td><td>HTTP <code>/v1/*</code> API, peer scheduling, metering</td><td>Multi-core Linux gateway</td></tr>
-              <tr><td><code>llm-worker</code></td><td>Gemma 4 E4B + EmbeddingGemma 2 (<code>llama.cpp</code>)</td><td>16–64 GB RAM x86_64 server</td></tr>
-              <tr><td><code>ocr-tts-worker</code></td><td>PP-OCRv5/v6 (NCNN) + Mithi Tiny / Supertonic 3</td><td>CPU server (8+ GB RAM)</td></tr>
-              <tr><td><code>firecracker-worker</code></td><td>Linux KVM MicroVMs + Jailer</td><td>Bare-metal Linux w/ <code>/dev/kvm</code></td></tr>
-              <tr><td><code>hybrid-node</code></td><td>Combined gateway + worker roles</td><td>Dedicated multi-purpose host</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="code-window" data-tabs>
-          <div class="tab-bar">
-            <div role="tablist" aria-label="Node Setup Commands">
-              <button role="tab" type="button" id="tab-node-storage" aria-selected="true" aria-controls="panel-node-storage" tabindex="0">Storage Node</button>
-              <button role="tab" type="button" id="tab-node-native" aria-selected="false" aria-controls="panel-node-native" tabindex="-1">Native AI + Compute</button>
-            </div>
-            <button type="button" class="copy-btn" data-copy-code>Copy</button>
-          </div>
-          <div role="tabpanel" id="panel-node-storage" aria-labelledby="tab-node-storage">
-            <pre class="code-pre"><code>git clone https://github.com/cyberfly-io/cyberfly-rust-node.git
-cd cyberfly-rust-node
-cargo build --release
-./target/release/cyberfly-rust-node --role storage</code></pre>
-          </div>
-          <div role="tabpanel" id="panel-node-native" aria-labelledby="tab-node-native" hidden="until-found">
-            <pre class="code-pre"><code># Build native C++ backends (llama.cpp, NCNN, ONNX Runtime, Firecracker)
-./scripts/build-linux-native.sh --release
-./target/release/cyberfly-rust-node --config deploy/profiles/full-ai-worker.toml</code></pre>
-          </div>
-        </div>
-      </div>
-    </section>`,
-  });
-
-  // 5. /network/
+  // Network explorer.
   renderPage({
     filePath: "network/index.html",
     canonicalPath: "/network/",
@@ -503,7 +370,11 @@ cargo build --release
         ["Network Explorer", "/network/"],
       ]),
     ],
-    extraScripts: ['<script src="/js/network.js" defer></script>'],
+    extraScripts: [
+      '<script src="/js/gateway.js" defer></script>',
+      publicStatusScript,
+      '<script src="/js/network.js" defer></script>',
+    ],
     mainHtml: `
     <section class="page-header">
       <div class="container">
@@ -518,37 +389,28 @@ cargo build --release
         <div class="card-elevated grid-sidebar">
           <div>
             <label class="field-label" for="net-endpoint">Gateway Base URL</label>
-            <input class="input" id="net-endpoint" type="url" placeholder="https://your-gateway-or-localhost:8080" />
+            <input class="input" id="net-endpoint" type="url" placeholder="https://your-gateway" /><label class="field-label" for="net-apikey">Gateway secret (if required)</label><input class="input" id="net-apikey" type="password" autocomplete="off">
           </div>
           <div style="display:flex;align-items:flex-end">
             <button type="button" id="net-refresh-btn" class="btn btn-primary" style="width:100%">Query Live Telemetry</button>
           </div>
         </div>
 
-        <div id="net-state-banner" class="callout">Data unavailable — no live CyberFly gateway is connected.</div>
-
-        <div class="grid-4">
-          <div class="card"><span class="field-label">Gateway Health</span><strong id="net-val-health" style="font-size:1.2rem">Data unavailable</strong></div>
-          <div class="card"><span class="field-label">Discovered Peers</span><strong id="net-val-nodes" style="font-size:1.2rem">Data unavailable</strong></div>
-          <div class="card"><span class="field-label">Capacity Slots</span><strong id="net-val-capacity" style="font-size:1.2rem">Data unavailable</strong></div>
-          <div class="card"><span class="field-label">Advertised Models</span><strong id="net-val-models" style="font-size:1.2rem">Data unavailable</strong></div>
-        </div>
-
-        <div class="table-wrap">
-          <table class="spec-table">
-            <thead><tr><th>Peer / Node ID</th><th>Role</th><th>Capabilities</th><th>Status</th><th>Last Seen</th></tr></thead>
-            <tbody id="net-nodes-tbody">
-              <tr><td colspan="5" class="text-secondary">Data unavailable — connect a gateway above to inspect peers.</td></tr>
-            </tbody>
-          </table>
-        </div>
+        ${publicStatus}
+        <div id="net-state-banner" role="status" class="callout">Telemetry unavailable.</div>
+        <p id="net-updated"></p><h2>Gateway readings</h2><p>Hardware and runtime readings describe the connected gateway. Peer advertisements reflect the gateway’s current view of the network.</p>
+        <dl class="grid-3" id="net-metrics"></dl><div><label for="net-ram-meter">Available host memory</label> <meter hidden id="net-ram-meter"></meter> <span id="net-ram-text">Telemetry unavailable.</span></div>
+        <h2>Peer advertisements</h2><label>Filter peers<input class="input" id="net-filter" type="search" placeholder="Node ID, platform or model"></label>
+        <div class="table-wrap" tabindex="0"><table class="spec-table"><thead><tr><th>Node ID</th><th>Platform</th><th>Models</th><th>Free slots</th><th>Advertised at</th></tr></thead><tbody id="net-nodes-tbody"><tr><td colspan="5">Telemetry unavailable.</td></tr></tbody></table></div>
+        <div class="cluster"><button class="btn btn-secondary" id="net-prev" type="button" disabled>Previous</button><span role="status" id="net-page"></span><button class="btn btn-secondary" id="net-next" type="button" disabled>Next</button></div>
       </div>
     </section>`,
   });
 
-  // 6. /status/
+  // Product availability.
   renderPage({
     filePath: "status/index.html",
+    extraScripts: [publicStatusScript],
     canonicalPath: "/status/",
     title: "Platform Component Status — CyberFly",
     description:
@@ -564,23 +426,23 @@ cargo build --release
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Status</span></nav>
         <h1>Platform Component Status</h1>
+        ${publicStatus}
         <p class="section-lead" style="max-width:66ch">Current engineering maturity by subsystem. For live cluster health telemetry, connect a gateway on the <a href="/network/">Network Explorer</a>.</p>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0">
           <table class="spec-table">
             <thead><tr><th>Subsystem</th><th>Scope</th><th>Status</th></tr></thead>
             <tbody>
-              <tr><td>Iroh QUIC + Sled + CRDT Storage</td><td>Blobs, GraphQL, WebSocket streams</td><td><span class="badge badge-available">Available</span></td></tr>
-              <tr><td>HTTP /v1/* Control Plane &amp; Auth</td><td>Tenant scoping, idempotency, rate limits</td><td><span class="badge badge-available">Available</span></td></tr>
-              <tr><td>Native LLM &amp; Embedding Worker</td><td><code>llama.cpp</code> + <code>mtmd</code> (Gemma 4 E4B, EmbeddingGemma 2)</td><td><span class="badge badge-preview">Linux Native Validation</span></td></tr>
-              <tr><td>Native NCNN Document OCR</td><td>PP-OCRv5/v6 + sandboxed PDFs</td><td><span class="badge badge-preview">Linux Native Validation</span></td></tr>
-              <tr><td>Native ONNX Speech Synthesis</td><td>Mithi Tiny + Supertonic 3</td><td><span class="badge badge-preview">Linux Native Validation</span></td></tr>
-              <tr><td>Firecracker MicroVMs</td><td>Linux KVM + Jailer + image SHA-256 catalog</td><td><span class="badge badge-preview">Linux KVM Host Required</span></td></tr>
-              <tr><td>Android Edge LiteRT-LM</td><td>Opt-in policy-gated mobile execution</td><td><span class="badge badge-dev">In Development</span></td></tr>
+              ${Object.entries(availability)
+                .map(
+                  ([name, entry]) =>
+                    `<tr><th scope="row">${name === "ai" ? "AI" : name[0].toUpperCase() + name.slice(1)}</th><td>${entry.detail}</td><td><span class="badge badge-preview">${entry.status}</span></td></tr>`,
+                )
+                .join("")}
             </tbody>
           </table>
         </div>
@@ -588,7 +450,7 @@ cargo build --release
     </section>`,
   });
 
-  // 7. /hardware/
+  // Hardware requirements.
   renderPage({
     filePath: "hardware/index.html",
     canonicalPath: "/hardware/",
@@ -615,54 +477,17 @@ cargo build --release
         <article class="card">
           <h3>Edge &amp; SBC Nodes</h3>
           <p>Raspberry Pi 4/5 or compact ARM/x86 VPS instances running storage-only and signed telemetry messaging.</p>
-          <p class="mono" style="font-size:0.8rem">2+ Cores &middot; 2–4 GB RAM &middot; 32+ GB SSD</p>
+          <p class="mono" style="font-size:0.8rem">Capacity depends on local data and retention.</p>
         </article>
         <article class="card">
           <h3>AI Inference Workers</h3>
-          <p>Linux dedicated servers running quantized GGUF LLMs, dense embeddings, NCNN OCR, and ONNX TTS concurrently.</p>
-          <p class="mono" style="font-size:0.8rem">6+ Cores / 12+ Threads &middot; 32–64 GB RAM &middot; NVMe SSD</p>
+          <p>Linux dedicated servers need memory for model weights, context caches and the host operating system.</p>
+          <p class="mono" style="font-size:0.8rem">See the <a href="/models/">model registry</a> for per-profile memory estimates.</p>
         </article>
         <article class="card">
           <h3>MicroVM Compute Hosts</h3>
-          <p>Bare-metal Linux hosts exposing <code>/dev/kvm</code> with verified Firecracker + Jailer binaries and NVMe RAID storage.</p>
+          <p>Bare-metal Linux hosts exposing <code>/dev/kvm</code> with verified Firecracker + Jailer binaries and space for approved images and workspaces.</p>
           <p class="mono" style="font-size:0.8rem">Hardware Virtualization (AMD-V / VT-x) &middot; /dev/kvm &middot; Unprivileged Jailer</p>
-        </article>
-      </div>
-    </section>`,
-  });
-
-  // 8. /pricing/
-  renderPage({
-    filePath: "pricing/index.html",
-    canonicalPath: "/pricing/",
-    title: "Pricing — CyberFly",
-    description:
-      "CyberFly network pricing model, metering architecture, and upcoming benchmark-calibrated compute and AI inference schedules.",
-    jsonLd: [
-      breadcrumbLd([
-        ["Home", "/"],
-        ["Pricing", "/pricing/"],
-      ]),
-    ],
-    mainHtml: `
-    <section class="page-header">
-      <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Pricing</span></nav>
-        <span class="badge badge-planned">Pending Network Benchmarks</span>
-        <h1 class="mt-2">Transparent, Usage-Signed Pricing</h1>
-        <p class="section-lead" style="max-width:66ch">Pricing will be announced following network benchmarking.</p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container grid-2">
-        <article class="card">
-          <h3>Built-In Cryptographic Metering</h3>
-          <p>Every gateway and worker records deterministic tenant usage counters (tokens, pages, audio seconds, MicroVM lease duration) keyed atomically by <code>(tenant_id, request_id)</code>.</p>
-        </article>
-        <article class="card">
-          <h3>Self-Hosted Open Source</h3>
-          <p>Run private gateways, storage clusters, and local AI workers directly on your own hardware using open-source binaries at zero platform license fee.</p>
         </article>
       </div>
     </section>`,

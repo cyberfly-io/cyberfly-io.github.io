@@ -1,138 +1,203 @@
-/* CyberFly Live Network & Status Explorer
- * Displays "Data unavailable" when no live node API is configured or reachable.
- * Never fabricates telemetry numbers.
- */
 (() => {
-  const root = document.querySelector("[data-network-explorer]");
-  if (!root) return;
-
-  const endpointInput = document.getElementById("net-endpoint");
-  const refreshBtn = document.getElementById("net-refresh-btn");
-  const stateBanner = document.getElementById("net-state-banner");
-
-  const elHealth = document.getElementById("net-val-health");
-  const elNodes = document.getElementById("net-val-nodes");
-  const elCapacity = document.getElementById("net-val-capacity");
-  const elModels = document.getElementById("net-val-models");
-  const tableBody = document.getElementById("net-nodes-tbody");
-
-  function setUnavailable(message) {
-    if (stateBanner) {
-      stateBanner.className = "callout";
-      stateBanner.textContent =
-        message ||
-        "Data unavailable — no live CyberFly gateway is connected. Enter a gateway URL above to inspect real node telemetry.";
+  const get = (id) => document.getElementById("net-" + id);
+  const missing = "Telemetry unavailable.";
+  const gateway = window.CyberFlyGateway;
+  let snapshot = null,
+    peers = null,
+    page = 0,
+    revision = 0;
+  const perPage = 10;
+  const gib = (value) =>
+    Number.isFinite(value) ? (value / 2 ** 30).toFixed(2) + " GiB" : missing;
+  const numeric = (n) => (Number.isFinite(n) ? String(n) : missing);
+  const date = (n) =>
+    Number.isFinite(n) ? new Date(n).toLocaleString() : missing;
+  function table() {
+    const filter = get("filter").value.trim().toLowerCase();
+    const visible = (peers || [])
+      .map((peer) => [
+        peer.node_id,
+        peer.platform,
+        (peer.models || []).map((m) => m.model_id).join(", ") ||
+          "None advertised",
+        Number.isFinite(peer.free_inference_slots)
+          ? peer.free_inference_slots +
+            " inference / " +
+            numeric(peer.free_vm_slots) +
+            " VM"
+          : missing,
+        date(peer.timestamp_ms),
+      ])
+      .filter((row) => row.join(" ").toLowerCase().includes(filter));
+    get("nodes-tbody").replaceChildren();
+    for (const row of visible.slice(page * perPage, (page + 1) * perPage)) {
+      const tr = get("nodes-tbody").insertRow();
+      for (const cell of row) tr.insertCell().textContent = cell ?? missing;
     }
-    if (elHealth) elHealth.textContent = "Data unavailable";
-    if (elNodes) elNodes.textContent = "Data unavailable";
-    if (elCapacity) elCapacity.textContent = "Data unavailable";
-    if (elModels) elModels.textContent = "Data unavailable";
-    if (tableBody) {
-      tableBody.innerHTML =
-        '<tr><td colspan="5" class="text-secondary">Data unavailable — connect a reachable CyberFly node gateway to list discovered peers.</td></tr>';
+    if (!visible.length) {
+      const cell = get("nodes-tbody").insertRow().insertCell();
+      cell.colSpan = 5;
+      cell.textContent =
+        peers === null
+          ? missing
+          : filter
+            ? "No peers match your filter."
+            : "This gateway reported no peer advertisements.";
     }
+    get("prev").disabled = page === 0;
+    get("next").disabled = (page + 1) * perPage >= visible.length;
+    get("page").textContent = visible.length
+      ? "Page " + (page + 1) + " of " + Math.ceil(visible.length / perPage)
+      : "";
   }
-
-  async function fetchJson(url) {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return res.json();
+  function metrics() {
+    const { health, nodes, capacity, models, resilience, requests } =
+      snapshot || {};
+    const hw = capacity?.hardware,
+      adm = capacity?.admission,
+      g = resilience?.data?.getNetworkResilienceSummary;
+    peers = Array.isArray(nodes?.nodes) ? nodes.nodes : null;
+    const rows = [
+      ["Health probe", health === "OK" ? "OK" : missing],
+      ["Advertised peers", numeric(peers?.length)],
+      ["Free inference slots", numeric(adm?.free_inference_slots)],
+      [
+        "Loaded model profiles",
+        Array.isArray(models?.data)
+          ? numeric(models.data.filter((m) => m.loaded === true).length)
+          : missing,
+      ],
+      ["Logical CPU cores", numeric(hw?.cpu?.logical_cores)],
+      ["Free admission memory", gib(adm?.free_ram_bytes)],
+      [
+        "Detected GPUs",
+        Array.isArray(hw?.gpus)
+          ? hw.gpus.map((gpu) => gpu.name).join(", ") || "None reported"
+          : missing,
+      ],
+      ["Free disk", gib(hw?.disk_free_bytes)],
+      ["Tracked VM instances", numeric(capacity?.active_vms)],
+      ["Runtime requests", numeric(requests)],
+      ["Average peer reliability", numeric(g?.reputation?.avgReliability)],
+      ["Open circuit breakers", numeric(g?.circuitBreaker?.open)],
+      [
+        "Uploaded / downloaded",
+        g?.bandwidth
+          ? gib(g.bandwidth.totalUploaded) +
+            " / " +
+            gib(g.bandwidth.totalDownloaded)
+          : missing,
+      ],
+    ];
+    get("metrics").replaceChildren();
+    rows.forEach(([label, value]) => {
+      const article = document.createElement("div"),
+        dt = document.createElement("dt"),
+        dd = document.createElement("dd");
+      article.className = "card";
+      dt.className = "field-label";
+      dt.textContent = label;
+      dd.textContent = value;
+      dd.style.margin = "0";
+      article.append(dt, dd);
+      get("metrics").append(article);
+    });
+    const meter = get("ram-meter");
+    meter.hidden = !(
+      Number.isFinite(hw?.available_ram_bytes) && hw.total_ram_bytes > 0
+    );
+    if (!meter.hidden) {
+      meter.max = hw.total_ram_bytes;
+      meter.value = hw.available_ram_bytes;
+      meter.textContent = gib(hw.available_ram_bytes);
+    }
+    get("ram-text").textContent = meter.hidden
+      ? missing
+      : gib(hw.available_ram_bytes) + " of " + gib(hw.total_ram_bytes);
+    table();
   }
-
+  function clear() {
+    revision++;
+    snapshot = null;
+    page = 0;
+    get("updated").textContent = "";
+    metrics();
+    get("state-banner").textContent = missing;
+    get("refresh-btn").disabled = false;
+  }
   async function refresh() {
-    const base = (endpointInput?.value || "").trim().replace(/\/+$/, "");
-    if (!base) {
-      setUnavailable();
+    clear();
+    const id = revision,
+      key = get("apikey").value.trim();
+    let base;
+    try {
+      base = gateway.base(get("endpoint").value);
+    } catch (err) {
+      get("state-banner").textContent = "Enter a valid gateway. " + err.message;
       return;
     }
-
-    if (stateBanner) {
-      stateBanner.className = "callout";
-      stateBanner.textContent = `Loading telemetry from ${base}...`;
-    }
-    if (elHealth) elHealth.textContent = "Loading...";
-    if (elNodes) elNodes.textContent = "Loading...";
-    if (elCapacity) elCapacity.textContent = "Loading...";
-    if (elModels) elModels.textContent = "Loading...";
-
-    try {
-      const [healthRes, nodesRes, capRes, modelsRes] = await Promise.allSettled([
-        fetchJson(`${base}/health`),
-        fetchJson(`${base}/v1/nodes`),
-        fetchJson(`${base}/v1/capacity`),
-        fetchJson(`${base}/v1/models`),
-      ]);
-
-      if (healthRes.status === "fulfilled") {
-        elHealth.textContent = healthRes.value?.status || "ok";
-      } else {
-        elHealth.textContent = "Unreachable";
-      }
-
-      if (nodesRes.status === "fulfilled") {
-        const nodes = Array.isArray(nodesRes.value)
-          ? nodesRes.value
-          : Array.isArray(nodesRes.value?.nodes)
-            ? nodesRes.value.nodes
-            : [];
-        elNodes.textContent = String(nodes.length);
-        if (tableBody) {
-          if (!nodes.length) {
-            tableBody.innerHTML =
-              '<tr><td colspan="5" class="text-secondary">Connected gateway reported 0 peer descriptors.</td></tr>';
-          } else {
-            tableBody.innerHTML = "";
-            nodes.forEach((n) => {
-              const tr = document.createElement("tr");
-              const cells = [
-                n.node_id || n.peer_id || "unknown",
-                n.role || "node",
-                Array.isArray(n.capabilities) ? n.capabilities.join(", ") : "—",
-                n.status || "reported",
-                n.last_seen || "—",
-              ];
-              cells.forEach((text) => {
-                const td = document.createElement("td");
-                td.textContent = String(text);
-                tr.appendChild(td);
-              });
-              tableBody.appendChild(tr);
-            });
-          }
-        }
-      } else {
-        elNodes.textContent = "Unavailable (auth or route)";
-      }
-
-      if (capRes.status === "fulfilled") {
-        const cap = capRes.value || {};
-        elCapacity.textContent =
-          cap.active_slots !== undefined
-            ? `${cap.active_slots} active / ${cap.max_slots ?? "?"} max`
-            : "Reported";
-      } else {
-        elCapacity.textContent = "Unavailable";
-      }
-
-      if (modelsRes.status === "fulfilled") {
-        const models = modelsRes.value?.data || modelsRes.value?.models || [];
-        elModels.textContent = `${models.length} listed`;
-      } else {
-        elModels.textContent = "Unavailable";
-      }
-
-      if (stateBanner) {
-        stateBanner.className = "callout";
-        stateBanner.textContent = `Fetched live responses from ${base}. Unreachable or auth-gated endpoints remain explicitly marked.`;
-      }
-    } catch (err) {
-      setUnavailable(`Connection error contacting ${base}: ${err.message}`);
-    }
+    get("refresh-btn").disabled = true;
+    get("state-banner").textContent = "Loading gateway telemetry…";
+    const request = (path, options) =>
+      gateway.request(base, key, path, options);
+    const query =
+      "{ getNetworkResilienceSummary { reputation { avgReliability } circuitBreaker { open } bandwidth { totalUploaded totalDownloaded } } }";
+    const results = await Promise.allSettled([
+      request("/health")
+        .then((r) => r.text())
+        .then((s) => s.trim()),
+      ...["/v1/nodes", "/v1/capacity", "/v1/models"].map((path) =>
+        request(path).then((r) => r.json()),
+      ),
+      request("/graphql", {
+        method: "POST",
+        body: JSON.stringify({ query }),
+      }).then((r) => r.json()),
+      request("/metrics")
+        .then((r) => r.text())
+        .then((text) => {
+          const match = text.match(
+            /^cyberfly_runtime_requests_total\s+([\d.eE+-]+)$/m,
+          );
+          return match ? Number(match[1]) : undefined;
+        }),
+    ]);
+    if (id !== revision) return;
+    const [health, nodes, capacity, models, resilience, requests] = results.map(
+      (r) => (r.status === "fulfilled" ? r.value : null),
+    );
+    snapshot = { health, nodes, capacity, models, resilience, requests };
+    metrics();
+    const found =
+      health === "OK" ||
+      peers !== null ||
+      capacity?.admission ||
+      Array.isArray(models?.data) ||
+      resilience?.data?.getNetworkResilienceSummary ||
+      Number.isFinite(requests);
+    get("state-banner").textContent = found
+      ? "Gateway snapshot received. Missing readings are labeled individually."
+      : missing +
+        " Check the gateway URL, credentials and browser access policy.";
+    get("updated").textContent = found
+      ? "Last updated " + new Date().toLocaleString()
+      : "";
+    get("refresh-btn").disabled = false;
   }
-
-  if (refreshBtn) {
-    refreshBtn.addEventListener("click", refresh);
-  }
-
-  setUnavailable();
+  get("refresh-btn").addEventListener("click", refresh);
+  get("endpoint").addEventListener("input", clear);
+  get("apikey").addEventListener("input", clear);
+  get("filter").addEventListener("input", () => {
+    page = 0;
+    table();
+  });
+  get("next").addEventListener("click", () => {
+    page++;
+    table();
+  });
+  get("prev").addEventListener("click", () => {
+    page--;
+    table();
+  });
+  clear();
 })();

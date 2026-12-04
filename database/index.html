@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem("color-scheme");
+    if (saved === "dark" || saved === "light" || saved === "dark light") {
+      document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", saved);
+      document.documentElement.style.colorScheme = saved;
+    }
+  } catch {}
+})();
+</script>
+  <title>CyberFly Database — CyberFly</title>
+  <meta name="description" content="Write signed application records to a Rust node, persist them locally with Sled, and query them through GraphQL." />
+  <meta name="theme-color" content="#080D17" />
+  <link rel="canonical" href="https://cyberfly.io/database/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CyberFly" />
+  <meta property="og:title" content="CyberFly Database — CyberFly" />
+  <meta property="og:description" content="Write signed application records to a Rust node, persist them locally with Sled, and query them through GraphQL." />
+  <meta property="og:url" content="https://cyberfly.io/database/" />
+  <meta property="og:image" content="https://cyberfly.io/assets/images/cloud-social.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CyberFly Database — CyberFly" />
+  <meta name="twitter:description" content="Write signed application records to a Rust node, persist them locally with Sled, and query them through GraphQL." />
+  <meta name="twitter:image" content="https://cyberfly.io/assets/images/cloud-social.png" />
+  <link rel="icon" type="image/png" href="/assets/images/newlogo.png" />
+  <link rel="apple-touch-icon" href="/assets/images/icons/cyberfly-logo-updated.png" />
+  <link rel="manifest" href="/manifest.json" />
+
+
+  <link rel="stylesheet" href="/css/fonts.css" /><link rel="stylesheet" href="/css/cyberfly.css" /><link rel="stylesheet" href="/css/cloud.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cyberfly.io/"},{"@type":"ListItem","position":2,"name":"CyberFly Database","item":"https://cyberfly.io/database/"}]}</script>
+<link rel="stylesheet" href="/css/platform.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header"><div class="container nav-inner"><a class="brand-link" href="/"><img src="/assets/images/newlogo.png" alt="" width="30" height="30"><span>CyberFly</span></a>
+<nav class="nav-primary" aria-label="Primary"><ul class="nav-list"><li><button class="nav-dropdown-trigger" popovertarget="menu-Products" aria-controls="menu-Products" aria-expanded="false">Products <span aria-hidden="true">⌄</span></button></li><li><button class="nav-dropdown-trigger" popovertarget="menu-Developers" aria-controls="menu-Developers" aria-expanded="false">Developers <span aria-hidden="true">⌄</span></button></li><li><button class="nav-dropdown-trigger" popovertarget="menu-Network" aria-controls="menu-Network" aria-expanded="false">Network <span aria-hidden="true">⌄</span></button></li><li><button class="nav-dropdown-trigger" popovertarget="menu-Ecosystem" aria-controls="menu-Ecosystem" aria-expanded="false">Ecosystem <span aria-hidden="true">⌄</span></button></li><li><a class="nav-link" href="/pricing/">Pricing</a></li></ul></nav>
+<div class="nav-actions"><button class="theme-toggle" data-theme-toggle aria-label="Change color theme"><span data-theme-label>Dark</span></button><a class="btn btn-primary btn-sm nav-desktop-cta" href="/developers/">Get Started</a><button class="nav-mobile-trigger" popovertarget="mobile-nav" aria-label="Open navigation menu">Menu</button></div></div>
+<div id="menu-Products" popover="auto" class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/ai/">AI Inference</a><a class="nav-dropdown-item" href="/compute/">Compute</a><a class="nav-dropdown-item" href="/database/">Database</a><a class="nav-dropdown-item" href="/storage/">Storage</a></div><div id="menu-Developers" popover="auto" class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/developers/">Documentation</a><a class="nav-dropdown-item" href="/developers/#api-reference">API Reference</a><a class="nav-dropdown-item" href="/models/">Model Catalog</a><a class="nav-dropdown-item" href="/playground/">Playground</a><a class="nav-dropdown-item" href="/developers/#sdks">SDKs</a><a class="nav-dropdown-item" href="/console/">Console</a><a class="nav-dropdown-item" href="/security/">Security</a><a class="nav-dropdown-item" href="https://github.com/cyberfly-io/cyberfly-rust-node">GitHub</a></div><div id="menu-Network" popover="auto" class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/nodes/">Run a Node</a><a class="nav-dropdown-item" href="/network/">Network Explorer</a><a class="nav-dropdown-item" href="/hardware/">Hardware Requirements</a><a class="nav-dropdown-item" href="/edge/">Edge and Mobile</a><a class="nav-dropdown-item" href="/status/">Network Status</a></div><div id="menu-Ecosystem" popover="auto" class="nav-dropdown-panel"><a class="nav-dropdown-item" href="/ecosystem/">Ecosystem</a><a class="nav-dropdown-item" href="/token/">CFLY Token</a><a class="nav-dropdown-item" href="/wallet/">Wallet</a><a class="nav-dropdown-item" href="/iot/">IoT</a><a class="nav-dropdown-item" href="https://t.me/cyberfly_io">Community</a><a class="nav-dropdown-item" href="/roadmap/">Roadmap</a></div>
+<nav id="mobile-nav" popover="auto" class="mobile-drawer" aria-label="Mobile navigation"><div class="mobile-drawer-group"><div class="mobile-drawer-label">Products</div><div class="mobile-drawer-links"><a class="" href="/ai/">AI Inference</a><a class="" href="/compute/">Compute</a><a class="" href="/database/">Database</a><a class="" href="/storage/">Storage</a></div></div><div class="mobile-drawer-group"><div class="mobile-drawer-label">Developers</div><div class="mobile-drawer-links"><a class="" href="/developers/">Documentation</a><a class="" href="/developers/#api-reference">API Reference</a><a class="" href="/models/">Model Catalog</a><a class="" href="/playground/">Playground</a><a class="" href="/developers/#sdks">SDKs</a><a class="" href="/console/">Console</a><a class="" href="/security/">Security</a><a class="" href="https://github.com/cyberfly-io/cyberfly-rust-node">GitHub</a></div></div><div class="mobile-drawer-group"><div class="mobile-drawer-label">Network</div><div class="mobile-drawer-links"><a class="" href="/nodes/">Run a Node</a><a class="" href="/network/">Network Explorer</a><a class="" href="/hardware/">Hardware Requirements</a><a class="" href="/edge/">Edge and Mobile</a><a class="" href="/status/">Network Status</a></div></div><div class="mobile-drawer-group"><div class="mobile-drawer-label">Ecosystem</div><div class="mobile-drawer-links"><a class="" href="/ecosystem/">Ecosystem</a><a class="" href="/token/">CFLY Token</a><a class="" href="/wallet/">Wallet</a><a class="" href="/iot/">IoT</a><a class="" href="https://t.me/cyberfly_io">Community</a><a class="" href="/roadmap/">Roadmap</a></div></div><a class="" href="/pricing/">Pricing</a><a class="" href="/developers/">Get Started</a></nav></header>
+  <main id="main-content">
+<section class="page-header"><div class="container"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>CyberFly Database</span></nav><div class="product-heading"><div><p class="section-eyebrow">CyberFly Database</p><h1>Application data, distributed by design.</h1><p class="section-lead">Write signed application records to a Rust node, persist them locally with Sled, and query them through GraphQL.</p></div><svg class="product-art" viewBox="0 0 200 118" role="img" aria-label="Stacked database records"><path d="M15 93l82-40 88 42M48 105l83-40M27 79l91 44" stroke="#7cc1ec" opacity=".35" fill="none"/><g transform="translate(74 88)" stroke="#7cc1ec" stroke-width="1.15" stroke-linejoin="round">
+    <path fill="#132d3c" d="M0 0l23 11.04v-8l-23 -11.04z"/>
+    <path fill="#0e2132" d="M23 11.04l23 -11.04v-8l-23 11.04z"/>
+    <path fill="#203a4b" d="M0 -8l23 -11.04 23 11.04 -23 11.04z"/>
+    <path opacity=".6" d="M4 -5l15 7.199999999999999"/></g><g transform="translate(74 76)" stroke="#7cc1ec" stroke-width="1.15" stroke-linejoin="round">
+    <path fill="#132d3c" d="M0 0l23 11.04v-8l-23 -11.04z"/>
+    <path fill="#0e2132" d="M23 11.04l23 -11.04v-8l-23 11.04z"/>
+    <path fill="#203a4b" d="M0 -8l23 -11.04 23 11.04 -23 11.04z"/>
+    <path opacity=".6" d="M4 -5l15 7.199999999999999"/></g><g transform="translate(74 64)" stroke="#7cc1ec" stroke-width="1.15" stroke-linejoin="round">
+    <path fill="#132d3c" d="M0 0l23 11.04v-8l-23 -11.04z"/>
+    <path fill="#0e2132" d="M23 11.04l23 -11.04v-8l-23 11.04z"/>
+    <path fill="#203a4b" d="M0 -8l23 -11.04 23 11.04 -23 11.04z"/>
+    <path opacity=".6" d="M4 -5l15 7.199999999999999"/></g></svg></div><p class="acceptance"><strong>Available</strong> · GraphQL data operations, Sled persistence and peer synchronization are available in the self-hosted node.</p></div></section><section class="section"><div class="container"><h2>From signed write to local read</h2><figure class="db-flow"><div>Application<small>Ed25519 signature</small></div><i aria-hidden="true"></i><div>GraphQL node<small>Verify and persist</small></div><i aria-hidden="true"></i><div>Peer nodes<small>Exchange operations</small></div></figure><p>Strings, hashes, lists and sets cover everyday records. Sorted sets order members by score. JSON documents support nested data, streams hold events, time series store numeric samples, and geospatial keys index named coordinates.</p></div></section><section class="section"><div class="container"><h2>Write a document and publish an event</h2><p>Run this Python example with requests and cryptography 40 or newer. Set GATEWAY to your authorized node and supply a private 32-byte Ed25519 seed through your secret manager. Every write signs the exact UTF-8 database name, key and original value joined by colons.</p><pre tabindex="0" class="code-pre"><code>import os, requests
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+signer = Ed25519PrivateKey.from_private_bytes(bytes.fromhex(os.environ[&quot;SIGNING_SEED_HEX&quot;]))
+public_key = signer.public_key().public_bytes_raw().hex()
+db = &quot;workshop-&quot; + public_key
+endpoint = os.environ[&quot;GATEWAY&quot;].rstrip(&quot;/&quot;) + &quot;/graphql&quot;
+
+def submit(key, value, store_type, **options):
+    message = f&quot;{db}:{key}:{value}&quot;.encode(&quot;utf-8&quot;)
+    data = dict(dbName=db, key=key, value=value, storeType=store_type,
+                publicKey=public_key, signature=signer.sign(message).hex(), **options)
+    response = requests.post(endpoint, timeout=15, json={
+        &quot;query&quot;: &quot;mutation Put($input: SignedData!) { submitData(input: $input) { success message } }&quot;,
+        &quot;variables&quot;: {&quot;input&quot;: data}
+    })
+    response.raise_for_status()
+    body = response.json()
+    if body.get(&quot;errors&quot;) or not body[&quot;data&quot;][&quot;submitData&quot;][&quot;success&quot;]:
+        raise RuntimeError(body)
+    return body[&quot;data&quot;][&quot;submitData&quot;]
+
+submit(&quot;sensors&quot;, '{&quot;devices&quot;:[{&quot;room&quot;:&quot;lab&quot;,&quot;active&quot;:true}]}', &quot;JSON&quot;)
+fields = '[{&quot;key&quot;:&quot;event&quot;,&quot;value&quot;:&quot;sensor-online&quot;}]'
+submit(&quot;events&quot;, fields, &quot;Stream&quot;, streamFields=fields)</code></pre></div></section><section class="section"><div class="container"><h2>Query your data</h2><p>Send these operations to POST /graphql. Bind $db to the namespace used for submission. Time-series bounds are Unix timestamps expressed as strings. Stream bounds use stream entry IDs.</p><details class="platform-detail"><summary>Filter nested JSON</summary><pre tabindex="0" class="code-pre"><code>query Devices($db: String!) {
+  filterJson(dbName: $db, key: &quot;sensors&quot;,
+    jsonPath: &quot;$.devices[?(@.active == true)].room&quot;) { key value }
+}</code></pre></details><details class="platform-detail"><summary>Read a stream range</summary><pre tabindex="0" class="code-pre"><code>query Events($db: String!, $from: String!, $to: String!) {
+  getStream(dbName: $db, key: &quot;events&quot;, start: $from, end: $to, count: 20) {
+    id fields { key value }
+  }
+}</code></pre></details><details class="platform-detail"><summary>Read a time window</summary><pre tabindex="0" class="code-pre"><code>query Metrics($db: String!, $from: String!, $to: String!) {
+  getTimeseries(dbName: $db, key: &quot;temperature&quot;,
+    fromTimestamp: $from, toTimestamp: $to) { timestamp value }
+}</code></pre></details><details class="platform-detail"><summary>Find nearby records</summary><pre tabindex="0" class="code-pre"><code>query Nearby($db: String!) {
+  searchGeoRadius(dbName: $db, key: &quot;stations&quot;, longitude: 77.59,
+    latitude: 12.97, radius: 10, unit: &quot;km&quot;) { member longitude latitude }
+}</code></pre></details></div></section><section class="section"><div class="container"><h2>Verify each returned record</h2><p>getAllJson returns data, publicKey and signature. For a whole-document write, use the returned namespaced key and verify each signature against an independently trusted public key. Consume the verified payload returned by the function. Keep the original signed value bytes because parsing and reserializing JSON can change them. The signed envelope covers the database, key and value. Additional operation fields and server timestamps are outside that envelope.</p><pre tabindex="0" class="code-pre"><code>import json
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+
+def verified_json(db, row, original_value, trusted_key_hex):
+    prefix = db + &quot;:&quot;
+    if (not db.endswith(&quot;-&quot; + trusted_key_hex)
+            or row[&quot;publicKey&quot;] != trusted_key_hex
+            or not row[&quot;key&quot;].startswith(prefix)):
+        raise ValueError(&quot;Unexpected signer or namespace&quot;)
+    key = row[&quot;key&quot;][len(prefix):]
+    public_key = Ed25519PublicKey.from_public_bytes(bytes.fromhex(trusted_key_hex))
+    public_key.verify(bytes.fromhex(row[&quot;signature&quot;]),
+                      f&quot;{db}:{key}:{original_value}&quot;.encode(&quot;utf-8&quot;))
+    return json.loads(original_value)</code></pre></div></section><section class="section"><div class="container"><h2>Synchronization and query boundaries</h2><p>Each node applies accepted writes to local storage. Peer discovery and signed operation exchange let connected nodes catch up. Automerge tracks synchronization state, and an in-memory operation-ID set suppresses repeated application. Reads can differ across peers during disconnection or lag.</p><p>Document handling tracks a supplied <code>_id</code> for deduplication. The storage and filtering modules include reverse stream reads, sorting, pagination and time-series aggregation. The checked-in GraphQL schema exposes bounded stream reads, per-document JSONPath filters and time-range queries. Inspect your node’s <code>/schema.graphql</code> before depending on additional operations.</p><p><a href="https://github.com/cyberfly-io/cyberfly-rust-node/blob/25481e5580795a850a6bdf1066e35443cbcaf438/src/graphql.rs">GraphQL resolvers</a> · <a href="https://github.com/cyberfly-io/cyberfly-rust-node/blob/25481e5580795a850a6bdf1066e35443cbcaf438/src/sync.rs">Synchronization implementation</a></p></div></section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="stack-sm">
+          <a class="brand-link" href="/">
+            <img src="/assets/images/newlogo.png" alt="" width="28" height="28" />
+            <span>CyberFly</span>
+          </a>
+          <p style="font-size:0.9rem">Open-source decentralized cloud infrastructure for distributed AI inference, isolated compute, distributed databases and content-addressed storage.</p>
+          <p class="mono" style="font-size:0.78rem;color:var(--text-muted)">One network. Infinite possibilities.</p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Platform</div>
+          <ul class="footer-links">
+            <li><a href="/ai/">AI Inference</a></li>
+            <li><a href="/compute/">Isolated Compute</a></li>
+            <li><a href="/database/">Database</a></li>
+            <li><a href="/storage/">Storage</a></li>
+            <li><a href="/edge/">Mobile &amp; Edge</a></li>
+            <li><a href="/models/">Model Catalog</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Developers</div>
+          <ul class="footer-links">
+            <li><a href="/developers/">API Reference</a></li>
+            <li><a href="/playground/">Playground</a></li>
+            <li><a href="/nodes/">Run a Node</a></li>
+            <li><a href="/hardware/">Hardware Setup</a></li>
+            <li><a href="https://docs.cyberfly.io" rel="noopener">Documentation</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Network</div>
+          <ul class="footer-links">
+            <li><a href="/network/">Network Explorer</a></li>
+            <li><a href="/status/">System Status</a></li>
+            <li><a href="/roadmap/">Roadmap</a></li>
+            <li><a href="/pricing/">Pricing</a></li>
+            <li><a href="https://github.com/cyberfly-io/cyberfly-rust-node" rel="noopener">GitHub Repository</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Ecosystem</div>
+          <ul class="footer-links">
+            <li><a href="/ecosystem/">Ecosystem Overview</a></li>
+            <li><a href="/token/">CFLY Tokenomics</a></li>
+            <li><a href="/wallet/">Web Wallet</a></li>
+            <li><a href="/balance.html">Balance Checker</a></li>
+            <li><a href="/iot/">IoT &amp; Devices</a></li>
+            <li><a href="/security/">Security</a></li>
+            <li><a href="/privacy_policy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>CyberFly Open Infrastructure Project</span>
+        <div class="cluster">
+          <a href="https://github.com/cyberfly-io" rel="noopener">GitHub</a>
+          <a href="https://t.me/cyberfly_io" rel="noopener">Telegram</a>
+          <a href="https://x.com/cyberfly_io" rel="noopener">X / Twitter</a>
+          <a href="/llms.txt">llms.txt</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/nav.js" defer></script>
+  <script src="/js/tabs.js" defer></script>
+</body>
+</html>

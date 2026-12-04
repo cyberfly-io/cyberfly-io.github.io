@@ -1,5 +1,14 @@
 /* CyberFly Navigation & Theme Controller */
 (() => {
+  if (location.pathname === "/" || location.pathname === "/index.html") {
+    const destinations = {"#token":"/token/", "#tokenomics":"/token/", "#roadmap":"/roadmap/", "#solutions":"/#capabilities"};
+    const forward = () => {
+      const target = destinations[location.hash];
+      if (target) location.replace(target);
+    };
+    forward();
+    window.addEventListener("hashchange", forward);
+  }
   const header = document.querySelector(".site-header");
   const navList = document.querySelector(".nav-list");
   const themeBtn = document.querySelector("[data-theme-toggle]");
@@ -86,31 +95,6 @@
     const panel = targetId ? document.getElementById(targetId) : null;
     if (!panel) return;
 
-    let closeTimer = null;
-
-    const scheduleClose = () => {
-      clearTimeout(closeTimer);
-      closeTimer = setTimeout(() => {
-        if (panel.matches(":popover-open")) {
-          panel.hidePopover();
-        }
-      }, 140);
-    };
-
-    const openPanel = () => {
-      clearTimeout(closeTimer);
-      // Close any other open dropdown popovers
-      document.querySelectorAll(".nav-dropdown-panel").forEach((other) => {
-        if (other !== panel && other.matches(":popover-open")) {
-          other.hidePopover();
-        }
-      });
-      if (!panel.matches(":popover-open")) {
-        panel.showPopover();
-      }
-      positionDropdown(trigger, panel);
-    };
-
     panel.addEventListener("toggle", (event) => {
       const isOpen = event.newState === "open";
       trigger.setAttribute("aria-expanded", String(isOpen));
@@ -119,12 +103,7 @@
       }
     });
 
-    if (window.matchMedia("(hover: hover)").matches) {
-      trigger.addEventListener("pointerenter", openPanel);
-      trigger.addEventListener("pointerleave", scheduleClose);
-      panel.addEventListener("pointerenter", () => clearTimeout(closeTimer));
-      panel.addEventListener("pointerleave", scheduleClose);
-    }
+
   });
 
   // Close mobile drawer when selecting an anchor/route link

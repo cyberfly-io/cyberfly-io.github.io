@@ -82,7 +82,7 @@ export function buildEcoPages() {
 
     <section class="section">
       <div class="container stack-lg">
-        <div class="table-wrap">
+        <div class="table-wrap" tabindex="0">
           <table class="spec-table">
             <thead><tr><th>Allocation</th><th>Share</th><th>Tokens (CFLY)</th><th>Notes</th></tr></thead>
             <tbody>
