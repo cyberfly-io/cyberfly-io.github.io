@@ -9,12 +9,12 @@
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const NODES = [
-    { id: "gw", label: "Gateway / Scheduler", x: 0.5, y: 0.22, kind: "gateway", r: 10 },
-    { id: "llm", label: "LLM Worker (llama.cpp)", x: 0.2, y: 0.52, kind: "compute", r: 9 },
-    { id: "ocr", label: "OCR / TTS (NCNN + ONNX)", x: 0.8, y: 0.52, kind: "compute", r: 9 },
-    { id: "vm", label: "Firecracker MicroVM", x: 0.35, y: 0.78, kind: "vm", r: 8 },
-    { id: "blob", label: "Iroh Blob Storage", x: 0.65, y: 0.78, kind: "storage", r: 8 },
-    { id: "edge", label: "Mobile Edge (Opt-in)", x: 0.5, y: 0.52, kind: "edge", r: 7 },
+    { id: "gw", label: "Gateway / Scheduler", x: 0.5, y: 0.18, kind: "gateway", r: 9 },
+    { id: "llm", label: "LLM (llama.cpp)", x: 0.18, y: 0.45, kind: "compute", r: 8 },
+    { id: "ocr", label: "OCR / TTS", x: 0.82, y: 0.45, kind: "compute", r: 8 },
+    { id: "vm", label: "Firecracker VM", x: 0.31, y: 0.78, kind: "vm", r: 7 },
+    { id: "blob", label: "Iroh Blobs", x: 0.69, y: 0.78, kind: "storage", r: 7 },
+    { id: "edge", label: "Mobile Edge", x: 0.5, y: 0.55, kind: "edge", r: 6 },
   ];
 
   const LINKS = [

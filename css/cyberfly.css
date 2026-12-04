@@ -451,7 +451,7 @@
     flex-shrink: 0;
   }
 
-  .nav-desktop-cta {
+  .site-header:not(.is-wide) .nav-desktop-cta {
     display: none;
   }
 
