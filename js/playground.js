@@ -1,328 +1,173 @@
-/* CyberFly Developer Playground Client
- * Connects only to an explicit user-provided CyberFly gateway URL.
- * Never hardcodes credentials, never fabricates model outputs in disconnected mode.
- */
 (() => {
-  const root = document.querySelector("[data-playground]");
-  if (!root) return;
+  const el = name => document.getElementById("pg-"+name);
+  const value = name => el(name).value.trim();
+  const gateway = window.CyberFlyGateway;
+  let base="", history=[], activeChat=null, revision=0, audioUrl=null;
+  const pending = new Set();
+  const status = (label,detail) => {el("conn-status").textContent=label; el("conn-detail").textContent=detail;};
+  const preview = (route,payload) => "Developer preview · prepared locally\nPOST "+route+"\n\n"+JSON.stringify(payload,null,2);
+  function clearAudio() {
+    if(audioUrl) URL.revokeObjectURL(audioUrl);
+    audioUrl=null;el("tts-audio").pause();el("tts-audio").removeAttribute("src");el("tts-audio").hidden=true;
+    el("tts-download").removeAttribute("href");el("tts-download").hidden=true;
+  }
+  function clearHistory() {
+    if(activeChat) activeChat.controller.abort();
+    history=[];el("chat-history").replaceChildren();el("chat-output").textContent="Conversation cleared.";
+  }
+  function disconnect() {
+    for(const controller of pending) controller.abort();
+    revision++;base="";clearHistory();clearAudio();
+    for(const name of ["emb","tts","ocr"]) el(name+"-output").textContent="Ready to prepare a request.";
+    status("Developer Preview","Connect your own gateway to run requests. Offline submissions display the request payload.");
+  }
+  el("endpoint").addEventListener("input",disconnect);el("apikey").addEventListener("input",disconnect);
+  el("connect-btn").addEventListener("click",async()=>{
+    disconnect();
+    const token=revision;
+    try{
+      const address=gateway.base(value("endpoint"));
+      status("Checking gateway","Reading the model registry…");
+      const res=await gateway.request(address,value("apikey"),"/v1/models");
+      const {data}=await res.json();
+      if(!Array.isArray(data))throw new Error("Invalid model registry response.");
+      if(token!==revision)return;
+      base=address;
+      status("Connected","Verified "+address+" · "+data.length+" registry entries. Model execution depends on worker availability.");
+    } catch(error){if(token===revision)status("Connection failed",error.message+" Requests remain in developer preview.");}
+  });
 
-  const endpointInput = document.getElementById("pg-endpoint");
-  const apiKeyInput = document.getElementById("pg-apikey");
-  const connectBtn = document.getElementById("pg-connect-btn");
-  const connBadge = document.getElementById("pg-conn-status");
-  const connDetail = document.getElementById("pg-conn-detail");
-
-  let activeBaseUrl = "";
-
-  function headers() {
-    const h = { "Content-Type": "application/json" };
-    const key = apiKeyInput?.value?.trim();
-    if (key) {
-      h["Authorization"] = `Bearer ${key}`;
-    }
-    return h;
+  function bind(name,run) {
+    const form=el(name+"-form"), out=el(name+"-output");
+    form.addEventListener("submit",async event=>{
+      event.preventDefault();
+      const button=form.querySelector('[type="submit"]');
+      if(button.disabled)return;
+      const controller=new AbortController();
+      const token=revision; pending.add(controller);button.disabled=true;
+      const signal=AbortSignal.any([controller.signal,AbortSignal.timeout(120000)]);
+      const request=(route,payload,headers)=>gateway.request(base,value("apikey"),route,{method:"POST",body:JSON.stringify(payload),headers,signal});
+      try {await run(out,request,controller,signal);}
+      catch(error){if(token===revision && !controller.signal.aborted)out.textContent="Request failed · "+error.message;}
+      finally{button.disabled=false;pending.delete(controller);}
+    });
   }
 
-  function normalizeBaseUrl(raw) {
-    return (raw || "").trim().replace(/\/+$/, "");
-  }
-
-  function setStatus(kind, label, detail) {
-    if (connBadge) {
-      connBadge.className = `badge ${kind}`;
-      connBadge.textContent = label;
-    }
-    if (connDetail) {
-      connDetail.textContent = detail;
-    }
-  }
-
-  async function probeGateway() {
-    const base = normalizeBaseUrl(endpointInput?.value);
-    if (!base) {
-      activeBaseUrl = "";
-      setStatus("badge-preview", "Preview Mode (Backend Disconnected)", "Enter a CyberFly gateway base URL (for example http://127.0.0.1:8080) to inspect live endpoints.");
-      return;
-    }
-
-    setStatus("badge-dev", "Checking...", `Querying ${base}/health and ${base}/v1/models`);
+  bind("chat",async(out,request,controller,signal)=>{
+    const prompt=value("chat-prompt");if(!prompt)throw new Error("Enter a message.");
+    const message={role:"user",content:prompt};
+    const payload={model:value("chat-model"),messages:[...history,message],max_tokens:Number(value("chat-max-tokens")),temperature:Number(value("chat-temperature")),stream:true};
+    const route="/v1/chat/completions";
+    if(!base){out.textContent=preview(route,payload);return;}
+    const id=crypto.randomUUID();activeChat={id,controller};el("chat-stop").disabled=false;
+    let text="",done=false;
     try {
-      const res = await fetch(`${base}/v1/models`, { headers: headers() });
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status} ${res.statusText}`);
-      }
-      const data = await res.json();
-      activeBaseUrl = base;
-      const count = Array.isArray(data?.data) ? data.data.length : Array.isArray(data?.models) ? data.models.length : 0;
-      setStatus("badge-available", "Connected", `Live gateway verified at ${base} (${count} model entries returned).`);
-    } catch (err) {
-      activeBaseUrl = "";
-      setStatus("badge-error", "Connection Failed", `Could not reach ${base}/v1/models (${err.message}). Requests remain in local Preview Mode.`);
-    }
-  }
-
-  if (connectBtn) {
-    connectBtn.addEventListener("click", probeGateway);
-  }
-
-  // --- Chat ---
-  const chatForm = document.getElementById("pg-chat-form");
-  const chatOut = document.getElementById("pg-chat-output");
-  if (chatForm && chatOut) {
-    chatForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const model = document.getElementById("pg-chat-model")?.value || "gemma-4-e4b-it";
-      const prompt = document.getElementById("pg-chat-prompt")?.value?.trim() || "";
-      const maxTokens = Number(document.getElementById("pg-chat-max-tokens")?.value || 256);
-
-      const payload = {
-        model,
-        messages: [{ role: "user", content: prompt }],
-        max_tokens: maxTokens,
-        stream: false,
-      };
-
-      if (!activeBaseUrl) {
-        chatOut.textContent = [
-          "[Preview Mode — No live backend connected]",
-          "Connect a live CyberFly node gateway above to execute POST /v1/chat/completions.",
-          "",
-          "Prepared request payload:",
-          JSON.stringify(payload, null, 2),
-        ].join("\n");
-        return;
-      }
-
-      chatOut.textContent = "Sending POST /v1/chat/completions...";
-      try {
-        const res = await fetch(`${activeBaseUrl}/v1/chat/completions`, {
-          method: "POST",
-          headers: headers(),
-          body: JSON.stringify(payload),
-        });
-        const text = await res.text();
-        chatOut.textContent = `HTTP ${res.status}\n\n${text}`;
-      } catch (err) {
-        chatOut.textContent = `Request failed: ${err.message}`;
-      }
-    });
-  }
-
-  // --- Embeddings ---
-  const embForm = document.getElementById("pg-emb-form");
-  const embOut = document.getElementById("pg-emb-output");
-  if (embForm && embOut) {
-    embForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const input = document.getElementById("pg-emb-input")?.value?.trim() || "";
-      const dimensions = Number(document.getElementById("pg-emb-dims")?.value || 768);
-      const mode = document.getElementById("pg-emb-mode")?.value || "query";
-
-      const payload = {
-        model: "embeddinggemma-2",
-        input,
-        mode,
-        dimensions,
-      };
-
-      if (!activeBaseUrl) {
-        embOut.textContent = [
-          "[Preview Mode — No live backend connected]",
-          "Connect a live CyberFly node gateway above to execute POST /v1/embeddings.",
-          "",
-          "Prepared request payload:",
-          JSON.stringify(payload, null, 2),
-        ].join("\n");
-        return;
-      }
-
-      embOut.textContent = "Sending POST /v1/embeddings...";
-      try {
-        const res = await fetch(`${activeBaseUrl}/v1/embeddings`, {
-          method: "POST",
-          headers: headers(),
-          body: JSON.stringify(payload),
-        });
-        const text = await res.text();
-        embOut.textContent = `HTTP ${res.status}\n\n${text}`;
-      } catch (err) {
-        embOut.textContent = `Request failed: ${err.message}`;
-      }
-    });
-  }
-
-  // --- OCR ---
-  const ocrForm = document.getElementById("pg-ocr-form");
-  const ocrFile = document.getElementById("pg-ocr-file");
-  const ocrOut = document.getElementById("pg-ocr-output");
-  const ocrCanvas = document.getElementById("pg-ocr-canvas");
-  let ocrBase64 = "";
-  let ocrMime = "image/png";
-  let ocrImageObj = null;
-
-  if (ocrFile) {
-    ocrFile.addEventListener("change", () => {
-      const file = ocrFile.files?.[0];
-      if (!file) return;
-      ocrMime = file.type || "image/png";
-      const reader = new FileReader();
-      reader.onload = () => {
-        const result = String(reader.result || "");
-        const comma = result.indexOf(",");
-        ocrBase64 = comma >= 0 ? result.slice(comma + 1) : result;
-
-        if (file.type.startsWith("image/") && ocrCanvas) {
-          const img = new Image();
-          img.onload = () => {
-            ocrImageObj = img;
-            const ctx = ocrCanvas.getContext("2d");
-            const scale = Math.min(1, 560 / img.width);
-            ocrCanvas.width = Math.round(img.width * scale);
-            ocrCanvas.height = Math.round(img.height * scale);
-            ctx.drawImage(img, 0, 0, ocrCanvas.width, ocrCanvas.height);
-          };
-          img.src = result;
+      out.textContent="Waiting for the worker…";
+      const response=await request(route,payload,{"X-Request-Id":id});
+      if(!response.headers.get("content-type")?.includes("text/event-stream"))throw new Error("Gateway did not return an event stream.");
+      const reader=response.body.pipeThrough(new TextDecoderStream()).getReader();
+      let buffer="";
+      while(!done) {
+        const chunk=await reader.read();if(chunk.done)break;
+        buffer+=chunk.value;
+        let end;
+        while((end=buffer.indexOf("\n"))!==-1) {
+          const line=buffer.slice(0,end).trimEnd();buffer=buffer.slice(end+1);
+          if(!line.startsWith("data:"))continue;
+          const data=line.slice(5).trim();
+          if(data==="[DONE]"){done=true;break;}
+          const event=JSON.parse(data);
+          if(event.error)throw new Error(typeof event.error==="string"?event.error:event.error.message);
+          text+=event.choices?.[0]?.delta?.content || "";
+          if(text)out.textContent=text;
         }
-      };
+      }
+      if(!done)throw new Error("Stream closed before completion.");
+      if(signal.aborted)return;
+      history.push(message,{role:"assistant",content:text});
+      const entry=document.createElement("li");entry.textContent=prompt+" — "+text;el("chat-history").append(entry);
+      el("chat-prompt").value="";
+    } finally {activeChat=null;el("chat-stop").disabled=true;}
+  });
+  el("chat-stop").addEventListener("click",()=>{
+    if(!activeChat)return;
+    const {id,controller}=activeChat;
+    controller.abort();el("chat-output").textContent="Generation stopped.";
+    gateway.request(base,value("apikey"),"/v1/requests/"+encodeURIComponent(id)+"/cancel",{method:"POST"}).catch(()=>{});
+  });
+  el("chat-reset").addEventListener("click",clearHistory);
+  el("chat-model").addEventListener("change",clearHistory);
+
+  bind("emb",async(out,request)=>{
+    const source=value("emb-input"),comparison=value("emb-compare");if(!source)throw new Error("Enter source text.");
+    const payload={model:value("emb-model"),input:comparison?[source,comparison]:source,mode:value("emb-mode"),dimensions:Number(value("emb-dims"))};
+    const route="/v1/embeddings";
+    if(!base){out.textContent=preview(route,payload);return;}
+    out.textContent="Generating vectors…";
+    const data=await(await request(route,payload)).json();
+    let result="";
+    if(comparison){
+      const [a,b]=data.data.map(item=>item.embedding);
+      if(!a?.length || a.length!==b?.length)throw new Error("Gateway returned incompatible vectors.");
+      const dot=(x,y)=>x.reduce((sum,n,i)=>sum+n*y[i],0);
+      const norm=Math.sqrt(dot(a,a)*dot(b,b));result=(norm?"Cosine similarity: "+(dot(a,b)/norm).toFixed(6):"Cosine similarity unavailable for a zero vector.")+"\n\n";
+    }
+    out.textContent=result+JSON.stringify(data,null,2);
+  });
+
+  function readFile(file) {
+    return new Promise((resolve,reject)=>{
+      const reader=new FileReader();
+      reader.onload=()=>resolve(reader.result);
+      reader.onerror=()=>reject(new Error("Unable to read the selected file."));
       reader.readAsDataURL(file);
     });
   }
+  el("ocr-file").addEventListener("change",()=>{el("ocr-canvas").hidden=true;el("ocr-output").textContent="Ready to inspect the selected file.";});
+  bind("ocr",async(out,request,controller,signal)=>{
+    const file=el("ocr-file").files[0];if(!file)throw new Error("Select an image or PDF.");
+    if(file.size>32*1024*1024)throw new Error("Select a file under 32 MiB.");
+    const url=await readFile(file);
+    if(signal.aborted)return;
+    const route="/v1/ocr",payload={model:value("ocr-model"),language:value("ocr-lang"),profile:value("ocr-profile"),mime_type:file.type,data_base64:url.split(",")[1]};
+    if(!base){out.textContent=preview(route,{...payload,data_base64:"<"+file.size+" uploaded bytes>"});return;}
+    out.textContent="Recognizing document…";
+    const data=await(await request(route,payload)).json();
+    if(el("ocr-file").files[0]!==file || signal.aborted)return;
+    out.textContent=(data.text||"No text detected.")+"\n\n"+JSON.stringify(data,null,2);
+    if(!file.type.startsWith("image/"))return;
+    const image=new Image();image.src=url;await image.decode();
+    if(el("ocr-file").files[0]!==file || signal.aborted)return;
+    const canvas=el("ocr-canvas"),ctx=canvas.getContext("2d");
+    const scale=Math.min(1,850/image.width);canvas.width=Math.round(image.width*scale);canvas.height=Math.round(image.height*scale);
+    canvas.hidden=false;ctx.drawImage(image,0,0,canvas.width,canvas.height);ctx.strokeStyle="#00cba5";ctx.lineWidth=2;
+    for(const line of data.lines?.lines || []) {
+      if(line.box_points?.length!==4)continue;
+      ctx.beginPath();line.box_points.forEach(({x,y},i)=>i?ctx.lineTo(x*scale,y*scale):ctx.moveTo(x*scale,y*scale));ctx.closePath();ctx.stroke();
+    }
+  });
 
-  function drawOcrBoxes(boxes) {
-    if (!ocrCanvas || !ocrImageObj || !Array.isArray(boxes)) return;
-    const ctx = ocrCanvas.getContext("2d");
-    const scaleX = ocrCanvas.width / ocrImageObj.width;
-    const scaleY = ocrCanvas.height / ocrImageObj.height;
-    ctx.drawImage(ocrImageObj, 0, 0, ocrCanvas.width, ocrCanvas.height);
-    ctx.strokeStyle = "#65E4CB";
-    ctx.lineWidth = 2;
-    boxes.forEach((b) => {
-      const pts = b?.bbox || b?.box || b?.polygon;
-      if (Array.isArray(pts) && pts.length === 4 && typeof pts[0] === "number") {
-        const [x, y, w, h] = pts;
-        ctx.strokeRect(x * scaleX, y * scaleY, w * scaleX, h * scaleY);
-      }
-    });
+  const voiceProfiles={
+    "mithi-tiny":{voices:["satvik","charvi"],languages:"en hi bn gu kn ml mr or pa ta te"},
+    "supertonic-3":{voices:["M1","M2","M3","M4","M5","F1","F2","F3","F4","F5"],languages:"auto en ko ja ar bg cs da de el es et fi fr hi hr hu id it lt lv nl pl pt ro ru sk sl sv tr uk vi"}
+  };
+  function selectSpeech() {
+    const profile=voiceProfiles[value("tts-model")];
+    el("tts-voice").replaceChildren(...profile.voices.map(v=>new Option(v,v)));
+    el("tts-lang").replaceChildren(...profile.languages.split(" ").map(v=>new Option(v,v)));
+    clearAudio();
   }
-
-  if (ocrForm && ocrOut) {
-    ocrForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const model = document.getElementById("pg-ocr-model")?.value || "pp-ocrv5-6-ncnn";
-      const profile = document.getElementById("pg-ocr-profile")?.value || "v6_small";
-      const language = document.getElementById("pg-ocr-lang")?.value || "ta";
-
-      const payload = {
-        model,
-        profile,
-        language,
-        mime_type: ocrMime,
-        data_base64: ocrBase64 ? `<base64:${ocrBase64.length} chars>` : "<select an image or PDF file>",
-      };
-
-      if (!activeBaseUrl) {
-        ocrOut.textContent = [
-          "[Preview Mode — No live backend connected]",
-          "Connect a live CyberFly node gateway above to execute POST /v1/ocr.",
-          "",
-          "Prepared request payload summary:",
-          JSON.stringify(payload, null, 2),
-        ].join("\n");
-        return;
-      }
-
-      if (!ocrBase64) {
-        ocrOut.textContent = "Please choose an image or PDF file first.";
-        return;
-      }
-
-      ocrOut.textContent = "Sending POST /v1/ocr...";
-      try {
-        const res = await fetch(`${activeBaseUrl}/v1/ocr`, {
-          method: "POST",
-          headers: headers(),
-          body: JSON.stringify({
-            model,
-            profile,
-            language,
-            mime_type: ocrMime,
-            data_base64: ocrBase64,
-          }),
-        });
-        const data = await res.json();
-        ocrOut.textContent = JSON.stringify(data, null, 2);
-        if (Array.isArray(data?.regions)) {
-          drawOcrBoxes(data.regions);
-        }
-      } catch (err) {
-        ocrOut.textContent = `Request failed: ${err.message}`;
-      }
-    });
-  }
-
-  // --- TTS ---
-  const ttsForm = document.getElementById("pg-tts-form");
-  const ttsOut = document.getElementById("pg-tts-output");
-  const ttsAudio = document.getElementById("pg-tts-audio");
-  const ttsDownload = document.getElementById("pg-tts-download");
-  let lastAudioUrl = null;
-
-  if (ttsForm && ttsOut) {
-    ttsForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const model = document.getElementById("pg-tts-model")?.value || "supertonic-3";
-      const input = document.getElementById("pg-tts-input")?.value?.trim() || "";
-      const voice = document.getElementById("pg-tts-voice")?.value || "M1";
-      const language = document.getElementById("pg-tts-lang")?.value || "auto";
-      const speed = Number(document.getElementById("pg-tts-speed")?.value || 1.0);
-
-      const payload = {
-        model,
-        input,
-        voice,
-        language,
-        speed,
-        response_format: "wav",
-      };
-
-      if (!activeBaseUrl) {
-        ttsOut.textContent = [
-          "[Preview Mode — No live backend connected]",
-          "Connect a live CyberFly node gateway above to execute POST /v1/audio/speech.",
-          "",
-          "Prepared request payload:",
-          JSON.stringify(payload, null, 2),
-        ].join("\n");
-        return;
-      }
-
-      ttsOut.textContent = "Sending POST /v1/audio/speech...";
-      try {
-        const res = await fetch(`${activeBaseUrl}/v1/audio/speech`, {
-          method: "POST",
-          headers: headers(),
-          body: JSON.stringify(payload),
-        });
-        if (!res.ok) {
-          const msg = await res.text();
-          ttsOut.textContent = `HTTP ${res.status}\n${msg}`;
-          return;
-        }
-        const blob = await res.blob();
-        if (lastAudioUrl) URL.revokeObjectURL(lastAudioUrl);
-        lastAudioUrl = URL.createObjectURL(blob);
-        if (ttsAudio) {
-          ttsAudio.src = lastAudioUrl;
-          ttsAudio.hidden = false;
-        }
-        if (ttsDownload) {
-          ttsDownload.href = lastAudioUrl;
-          ttsDownload.hidden = false;
-        }
-        ttsOut.textContent = `Received WAV audio (${blob.size} bytes).`;
-      } catch (err) {
-        ttsOut.textContent = `Request failed: ${err.message}`;
-      }
-    });
-  }
+  el("tts-model").addEventListener("change",selectSpeech);selectSpeech();
+  bind("tts",async(out,request)=>{
+    clearAudio();
+    const payload={model:value("tts-model"),input:value("tts-input"),language:value("tts-lang"),voice:value("tts-voice"),speed:Number(value("tts-speed")),response_format:"wav"};
+    if(!payload.input)throw new Error("Enter text to synthesize.");
+    const route="/v1/audio/speech";
+    if(!base){out.textContent=preview(route,payload);return;}
+    out.textContent="Synthesizing audio…";
+    const res=await request(route,payload);
+    if(!/audio\//i.test(res.headers.get("content-type")||""))throw new Error("Expected an audio response.");
+    const blob=await res.blob();audioUrl=URL.createObjectURL(blob);
+    el("tts-audio").src=audioUrl;el("tts-audio").hidden=false;el("tts-download").href=audioUrl;el("tts-download").hidden=false;out.textContent="Received "+blob.size+" bytes of WAV audio.";
+  });
 })();
