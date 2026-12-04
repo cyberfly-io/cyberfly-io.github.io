@@ -21,3 +21,17 @@ The local backend and the remote feature branch both resolved to **25481e5580795
 The console sends requests after an explicit action. Credentials stay in page memory. Requests omit ambient cookies, reject redirects and require HTTPS except on loopback. The frontend includes no account database or proxy.
 
 [Backend revision](https://github.com/cyberfly-io/cyberfly-rust-node/tree/25481e5580795a850a6bdf1066e35443cbcaf438) · [Acceptance report](https://github.com/cyberfly-io/cyberfly-rust-node/blob/25481e5580795a850a6bdf1066e35443cbcaf438/docs/PHASE2_ACCEPTANCE_REPORT.md)
+
+## Website contract verification
+
+The six operations rendered for database examples and console reads validated against the backend SDL using GraphQL.js 16. The Python examples signed JSON and stream submissions with a generated Ed25519 key and verified the returned namespaced record key. Changing a single byte of either signed value failed verification. HTTP transport for this example test used an in-process fixture.
+
+Chromium exercised six console operations against intercepted HTTP fixtures. The checks covered explicit submission, bearer headers, database variables, multipart field naming, blob download, disconnected messaging and clearing credentials after editing the gateway origin. No production tenant or model was contacted.
+
+## Browser cross-origin deployment
+
+In this revision, src/graphql.rs attaches the CORS policy to its GraphQL/blob router. src/main.rs subsequently merges the v1 router, whose middleware sets a body limit. For browser requests to another origin, the gateway reverse proxy must allow the specific website origin and required request headers and methods, including successful OPTIONS preflight on /v1 paths. A same-origin web/gateway deployment also works. Confirm this from the intended website origin using an authorized tenant credential before public release.
+
+## Public node verification
+
+On 4 December 2026, a browser on the local review origin successfully read the public node’s getNetworkResilienceSummary query. The homepage, network explorer and status page expose this credential-free, visitor-triggered reading. The same host returned HTML for GET /v1/models, /v1/nodes and /v1/capacity. Those responses do not verify a deployed preview gateway.

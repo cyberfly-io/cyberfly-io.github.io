@@ -69,6 +69,10 @@
           </div>
         </div>
 
+        <div class="public-status" data-public-status>
+<p>Inspect the public CyberFly node’s local view of peer health and transferred bytes.</p>
+<button class="btn btn-secondary" type="button" data-read-public>Read public telemetry</button>
+<p data-public-result role="status">Telemetry unavailable.</p></div>
         <div id="net-state-banner" role="status" class="callout">Telemetry unavailable.</div>
         <p id="net-updated"></p><h2>Gateway readings</h2><p>Hardware and runtime readings describe the connected gateway. Peer advertisements reflect the gateway’s current view of the network.</p>
         <dl class="grid-3" id="net-metrics"></dl><div><label for="net-ram-meter">Available host memory</label> <meter hidden id="net-ram-meter"></meter> <span id="net-ram-text">Telemetry unavailable.</span></div>
@@ -83,7 +87,7 @@
       <div class="footer-grid">
         <div class="stack-sm">
           <a class="brand-link" href="/">
-            <img src="/assets/images/newlogo.png" alt="CyberFly" width="28" height="28" />
+            <img src="/assets/images/newlogo.png" alt="" width="28" height="28" />
             <span>CyberFly</span>
           </a>
           <p style="font-size:0.9rem">Open-source decentralized cloud infrastructure for distributed AI inference, isolated compute, distributed databases and content-addressed storage.</p>
@@ -152,6 +156,7 @@
   <script src="/js/nav.js" defer></script>
   <script src="/js/tabs.js" defer></script>
   <script src="/js/gateway.js" defer></script>
+  <script src="/js/public-status.js" defer></script>
   <script src="/js/network.js" defer></script>
 </body>
 </html>

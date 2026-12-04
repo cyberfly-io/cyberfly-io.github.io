@@ -1,3 +1,4 @@
+import { publicStatus, publicStatusScript } from "./public-status.mjs";
 import { buildModels } from "./model-catalog.mjs";
 import { availability } from "./availability.mjs";
 import { renderPage } from "./render-site.mjs";
@@ -155,7 +156,10 @@ std::fs::write("speech.wav", audio)?;</code></pre>
         ["Playground", "/playground/"],
       ]),
     ],
-    extraScripts: ['<script src="/js/gateway.js" defer></script>','<script src="/js/playground.js" defer></script>'],
+    extraScripts: [
+      '<script src="/js/gateway.js" defer></script>',
+      '<script src="/js/playground.js" defer></script>',
+    ],
     mainHtml: `
     <section class="page-header">
       <div class="container">
@@ -366,7 +370,11 @@ std::fs::write("speech.wav", audio)?;</code></pre>
         ["Network Explorer", "/network/"],
       ]),
     ],
-    extraScripts: ['<script src="/js/gateway.js" defer></script>','<script src="/js/network.js" defer></script>'],
+    extraScripts: [
+      '<script src="/js/gateway.js" defer></script>',
+      publicStatusScript,
+      '<script src="/js/network.js" defer></script>',
+    ],
     mainHtml: `
     <section class="page-header">
       <div class="container">
@@ -388,6 +396,7 @@ std::fs::write("speech.wav", audio)?;</code></pre>
           </div>
         </div>
 
+        ${publicStatus}
         <div id="net-state-banner" role="status" class="callout">Telemetry unavailable.</div>
         <p id="net-updated"></p><h2>Gateway readings</h2><p>Hardware and runtime readings describe the connected gateway. Peer advertisements reflect the gateway’s current view of the network.</p>
         <dl class="grid-3" id="net-metrics"></dl><div><label for="net-ram-meter">Available host memory</label> <meter hidden id="net-ram-meter"></meter> <span id="net-ram-text">Telemetry unavailable.</span></div>
@@ -401,6 +410,7 @@ std::fs::write("speech.wav", audio)?;</code></pre>
   // Product availability.
   renderPage({
     filePath: "status/index.html",
+    extraScripts: [publicStatusScript],
     canonicalPath: "/status/",
     title: "Platform Component Status — CyberFly",
     description:
@@ -416,6 +426,7 @@ std::fs::write("speech.wav", audio)?;</code></pre>
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Status</span></nav>
         <h1>Platform Component Status</h1>
+        ${publicStatus}
         <p class="section-lead" style="max-width:66ch">Current engineering maturity by subsystem. For live cluster health telemetry, connect a gateway on the <a href="/network/">Network Explorer</a>.</p>
       </div>
     </section>
@@ -426,7 +437,12 @@ std::fs::write("speech.wav", audio)?;</code></pre>
           <table class="spec-table">
             <thead><tr><th>Subsystem</th><th>Scope</th><th>Status</th></tr></thead>
             <tbody>
-              ${Object.entries(availability).map(([name, entry]) => `<tr><th scope="row">${name === "ai" ? "AI" : name[0].toUpperCase()+name.slice(1)}</th><td>${entry.detail}</td><td><span class="badge badge-preview">${entry.status}</span></td></tr>`).join("")}
+              ${Object.entries(availability)
+                .map(
+                  ([name, entry]) =>
+                    `<tr><th scope="row">${name === "ai" ? "AI" : name[0].toUpperCase() + name.slice(1)}</th><td>${entry.detail}</td><td><span class="badge badge-preview">${entry.status}</span></td></tr>`,
+                )
+                .join("")}
             </tbody>
           </table>
         </div>
@@ -476,5 +492,4 @@ std::fs::write("speech.wav", audio)?;</code></pre>
       </div>
     </section>`,
   });
-
 }

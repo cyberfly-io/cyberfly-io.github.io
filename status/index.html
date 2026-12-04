@@ -53,6 +53,10 @@
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Status</span></nav>
         <h1>Platform Component Status</h1>
+        <div class="public-status" data-public-status>
+<p>Inspect the public CyberFly node’s local view of peer health and transferred bytes.</p>
+<button class="btn btn-secondary" type="button" data-read-public>Read public telemetry</button>
+<p data-public-result role="status">Telemetry unavailable.</p></div>
         <p class="section-lead" style="max-width:66ch">Current engineering maturity by subsystem. For live cluster health telemetry, connect a gateway on the <a href="/network/">Network Explorer</a>.</p>
       </div>
     </section>
@@ -75,7 +79,7 @@
       <div class="footer-grid">
         <div class="stack-sm">
           <a class="brand-link" href="/">
-            <img src="/assets/images/newlogo.png" alt="CyberFly" width="28" height="28" />
+            <img src="/assets/images/newlogo.png" alt="" width="28" height="28" />
             <span>CyberFly</span>
           </a>
           <p style="font-size:0.9rem">Open-source decentralized cloud infrastructure for distributed AI inference, isolated compute, distributed databases and content-addressed storage.</p>
@@ -143,5 +147,6 @@
   </footer>
   <script src="/js/nav.js" defer></script>
   <script src="/js/tabs.js" defer></script>
+  <script src="/js/public-status.js" defer></script>
 </body>
 </html>

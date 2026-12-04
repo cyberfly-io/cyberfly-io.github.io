@@ -1,5 +1,6 @@
 import { renderPage, escapeHtml } from "./render-site.mjs";
 import { availability } from "./availability.mjs";
+import { illustration } from "./diagrams.mjs";
 
 const revision = "25481e5580795a850a6bdf1066e35443cbcaf438";
 const source = "https://github.com/cyberfly-io/cyberfly-rust-node/blob/" + revision;
@@ -8,12 +9,19 @@ const section = (title, content) => '<section class="section"><div class="contai
 
 function page(slug, name, headline, description, content, scripts = []) {
   const url = 'https://cyberfly.io/' + slug + '/';
+  let heading = '<h1>' + headline + '</h1><p class="section-lead">' + description + '</p>';
+  if (slug === 'database') {
+    const { status, detail } = availability.database;
+    heading = '<div class="product-heading"><div><p class="section-eyebrow">' + name + '</p>' +
+      heading + '</div>' + illustration(slug) + '</div><p class="acceptance"><strong>' +
+      status + '</strong> · ' + detail + '</p>';
+  }
   renderPage({ filePath: slug + '/index.html', canonicalPath: '/' + slug + '/', title: name + ' — CyberFly', description,
     jsonLd: [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://cyberfly.io/' },
       { '@type': 'ListItem', position: 2, name, item: url }
     ] }], extraScripts: scripts, extraHead: '<link rel="stylesheet" href="/css/platform.css">',
-    mainHtml: '<section class="page-header"><div class="container"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>' + name + '</span></nav><h1>' + headline + '</h1><p class="section-lead">' + description + '</p></div></section>' + content });
+    mainHtml: '<section class="page-header"><div class="container"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>' + name + '</span></nav>' + heading + '</div></section>' + content });
 }
 
 const writeExample = `import os, requests
@@ -66,7 +74,7 @@ function database() {
   ];
   page('database', 'CyberFly Database', 'Application data, distributed by design.',
     'Write signed application records to a Rust node, persist them locally with Sled, and query them through GraphQL.',
-    section('From signed write to local read', '<p>Self-hosted availability · ' + availability.database.status + '</p><figure class="db-flow"><div>Application<small>Ed25519 signature</small></div><i aria-hidden="true"></i><div>GraphQL node<small>Verify and persist</small></div><i aria-hidden="true"></i><div>Peer nodes<small>Exchange operations</small></div></figure><p>Strings, hashes, lists and sets cover everyday records. Sorted sets order members by score. JSON documents support nested data, streams hold events, time series store numeric samples, and geospatial keys index named coordinates.</p>') +
+    section('From signed write to local read', '<figure class="db-flow"><div>Application<small>Ed25519 signature</small></div><i aria-hidden="true"></i><div>GraphQL node<small>Verify and persist</small></div><i aria-hidden="true"></i><div>Peer nodes<small>Exchange operations</small></div></figure><p>Strings, hashes, lists and sets cover everyday records. Sorted sets order members by score. JSON documents support nested data, streams hold events, time series store numeric samples, and geospatial keys index named coordinates.</p>') +
     section('Write a document and publish an event', '<p>Run this Python example with requests and cryptography 40 or newer. Set GATEWAY to your authorized node and supply a private 32-byte Ed25519 seed through your secret manager. Every write signs the exact UTF-8 database name, key and original value joined by colons.</p>' + code(writeExample)) +
     section('Query your data', '<p>Send these operations to POST /graphql. Bind $db to the namespace used for submission. Time-series bounds are Unix timestamps expressed as strings. Stream bounds use stream entry IDs.</p>' + queries.map(([t,q])=>'<details class="platform-detail"><summary>'+t+'</summary>'+code(q)+'</details>').join('')) +
     section('Verify each returned record', '<p>getAllJson returns data, publicKey and signature. For a whole-document write, use the returned namespaced key and verify each signature against an independently trusted public key. Consume the verified payload returned by the function. Keep the original signed value bytes because parsing and reserializing JSON can change them. The signed envelope covers the database, key and value. Additional operation fields and server timestamps are outside that envelope.</p>'+code(verifyExample)) +
@@ -93,7 +101,7 @@ function consolePage(){
     storage:'<p>Download a blob by its content hash, or upload a file to your configured node.</p><label>Blob hash <input id="blob-hash" autocomplete="off"></label> <button data-action="download">Download blob</button><p><label>File to upload <input type="file" id="blob-file"></label> <button data-action="upload">Upload file</button></p><a id="blob-result" hidden download="cyberfly-blob">Save returned blob</a>',
     usage:'<p>Read metering records returned for this tenant.</p><button data-action="usage">Read usage</button>',
     billing:'<p>Billing unavailable. A billing account and invoice API have yet to be published.</p><a href="/pricing/">Pricing categories</a>',
-    settings:'<p>Use HTTPS or a loopback node. Settings last for this page session. A new gateway clears the credential and previous results.</p><label>Gateway origin <input id="console-origin" type="url" placeholder="https://gateway.example" autocomplete="off"></label><label>Tenant API key (optional) <input id="console-key" type="password" autocomplete="off"></label>'
+    settings:'<p>Use HTTPS or a loopback node. For a separate website origin, configure the gateway proxy to allow that origin, the Authorization header and OPTIONS preflight on /v1 routes. Settings last for this page session. A new gateway clears the credential and previous results.</p><label>Gateway origin <input id="console-origin" type="url" placeholder="https://gateway.example" autocomplete="off"></label><label>Tenant API key (optional) <input id="console-key" type="password" autocomplete="off"></label>'
   };
   page('console','Developer Console','Developer console.',
     'Inspect models, compute instances, signed documents, blobs and usage from your own CyberFly gateway.',

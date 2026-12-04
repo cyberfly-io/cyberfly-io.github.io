@@ -24,3 +24,6 @@
 .nav-mobile-trigger{width:auto;padding:0 .7rem}.mobile-drawer{overflow-y:auto;max-height:78dvh}.nav-dropdown-item{font-weight:550}
 @media(max-width:900px){.hero-grid{gap:1.5rem}.product-grid{grid-template-columns:1fr 1fr}.product-tile{border-bottom:1px solid var(--border-subtle)}}
 @media(max-width:650px){.hero-grid{grid-template-columns:1fr}.cloud-hero h1{font-size:clamp(3.7rem,13vw,5rem)}.cloud-hero{padding:3rem 0 2rem}.product-grid,.spec-list>div{grid-template-columns:1fr}.spec-list>div{gap:.4rem}.product-heading{display:block}.product-heading .product-art{margin:1rem 0;max-width:180px}.mesh figcaption{font-size:.75rem}}
+
+.product-tile{text-decoration:none}.product-tile:hover h3,.product-tile:focus-visible h3{text-decoration:underline;text-underline-offset:.16em}
+[hidden]:not([hidden="until-found"]){display:none!important}
