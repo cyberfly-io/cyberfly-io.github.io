@@ -163,7 +163,7 @@ export function buildCorePages() {
               <span class="badge badge-dev">In Development</span>
             </div>
             <h3>Mobile &amp; Edge</h3>
-            <p>Policy-gated Android edge nodes with opt-in LiteRT-LM on-device models, battery and thermal safeguards, and real-time signed IoT device telemetry.</p>
+            <p>Policy-gated CyberFly Waft mobile nodes (Android &amp; iOS) with opt-in LiteRT-LM on-device models, battery and thermal safeguards, and signed IoT device telemetry.</p>
             <div class="card-footer">
               <span class="mono" style="font-size:0.78rem;color:var(--text-muted)">LiteRT-LM + Discovery v2</span>
               <a href="/edge/">Explore &rarr;</a>
@@ -267,7 +267,7 @@ export function buildCorePages() {
                 <td><code>gemma-4-e2b-it-litert</code></td>
                 <td>Opt-in mobile edge chat &amp; mobile embeddings</td>
                 <td><code>LiteRT-LM</code> (Edge profile)</td>
-                <td>Android / Edge</td>
+                <td>CyberFly Waft (Rust Edge)</td>
                 <td><span class="badge badge-dev">In Development</span></td>
               </tr>
             </tbody>
@@ -698,7 +698,7 @@ DELETE /v1/compute/instances/{id}</code></pre>
     canonicalPath: "/edge/",
     title: "Mobile & Edge Compute — CyberFly",
     description:
-      "Policy-governed Android LiteRT-LM workers and real-time IoT device messaging with thermal, battery, RAM, and Wi-Fi safeguards.",
+      "Policy-governed CyberFly Waft mobile workers (Android & iOS) and real-time IoT device messaging with thermal, battery, RAM, and Wi-Fi safeguards.",
     jsonLd: [
       breadcrumbLd([
         ["Home", "/"],
@@ -711,7 +711,7 @@ DELETE /v1/compute/instances/{id}</code></pre>
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span>Mobile &amp; Edge</span></nav>
         <span class="badge badge-dev">In Development</span>
         <h1 class="mt-2">Policy-Governed Mobile &amp; Edge Compute</h1>
-        <p class="section-lead" style="max-width:64ch">Mobile participation in CyberFly is strictly opt-in and guarded by power, thermal, network, and memory constraints before any capability is advertised.</p>
+        <p class="section-lead" style="max-width:64ch">Powered by the pure-Rust CyberFly Waft mobile client (Android &amp; iOS), mobile AI participation is strictly opt-in and guarded by power, thermal, network, and memory constraints before any capability is advertised.</p>
       </div>
     </section>
 
@@ -724,7 +724,7 @@ DELETE /v1/compute/instances/{id}</code></pre>
             <li>Charging-required &amp; minimum battery threshold gates</li>
             <li>Wi-Fi-only asset download enforcement</li>
             <li>CPU/skin thermal throttling &amp; background cancellation</li>
-            <li>Capability suppression if local LiteRT-LM engine health check fails</li>
+            <li><a href="https://github.com/cyberfly-io/cyberfly-waft" rel="noopener">CyberFly Waft Mobile Client</a> — unified Rust P2P &amp; edge runtime</li>
           </ul>
         </article>
         <article class="card">

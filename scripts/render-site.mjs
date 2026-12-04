@@ -120,7 +120,7 @@ const headerHtml = `  <a class="skip-link" href="#main-content">Skip to main con
       <a class="nav-dropdown-item" href="/ai/"><strong>Distributed AI Inference</strong><span>LLMs, embeddings, OCR &amp; TTS via unified APIs</span></a>
       <a class="nav-dropdown-item" href="/compute/"><strong>Isolated Compute</strong><span>Firecracker MicroVMs with Linux KVM isolation</span></a>
       <a class="nav-dropdown-item" href="/storage/"><strong>P2P Storage</strong><span>Iroh Blobs, signed CRDT streams &amp; Sled KV</span></a>
-      <a class="nav-dropdown-item" href="/edge/"><strong>Mobile &amp; Edge Compute</strong><span>Opt-in Android LiteRT-LM &amp; sensor nodes</span></a>
+      <a class="nav-dropdown-item" href="/edge/"><strong>Mobile &amp; Edge Compute</strong><span>CyberFly Waft (Android/iOS) &amp; opt-in LiteRT-LM</span></a>
       <a class="nav-dropdown-item" href="/models/"><strong>Model Catalog</strong><span>Gemma 4, EmbeddingGemma 2, PP-OCRv5/v6 &amp; TTS</span></a>
     </div>
 

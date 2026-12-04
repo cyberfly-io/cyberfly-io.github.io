@@ -8,7 +8,7 @@
 - **Distributed AI Inference (/ai/)**: OpenAI-compatible HTTP + QUIC P2P routing for LLM chat (`gemma-4-e4b-it`), Matryoshka text/multimodal embeddings (`embeddinggemma-2`), multilingual OCR (`pp-ocrv5-6-ncnn`), and speech synthesis (`mithi-tiny`, `supertonic-3`).
 - **Isolated Compute (/compute/)**: Linux KVM Firecracker MicroVMs with Fail-closed Jailer isolation, approved SHA-256 kernel/rootfs catalogs, resource quotas, and P2P leases (`/v1/compute/instances`).
 - **Peer-to-Peer Storage (/storage/)**: Content-addressed Iroh Blobs (`/blobs/upload`, `/blobs/{hash}`), signed Ed25519 CRDT state replication, Sled persistence, `/graphql`, and WebSockets (`/ws`).
-- **Mobile & Edge Compute (/edge/)**: Opt-in Android LiteRT-LM execution (`gemma-4-e2b-it-litert`, `embeddinggemma-2-text-270m`) gated by charging, battery, thermal, RAM, and Wi-Fi policies.
+- **Mobile & Edge Compute (/edge/)**: Opt-in CyberFly Waft mobile client (Android & iOS) LiteRT-LM execution (`gemma-4-e2b-it-litert`, `embeddinggemma-2-text-270m`) gated by charging, battery, thermal, RAM, and Wi-Fi policies.
 
 ## Key API Endpoints
 - `GET /health`, `GET /ready`

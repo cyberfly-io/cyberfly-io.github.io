@@ -94,8 +94,8 @@ export function buildDevPages() {
             <span class="badge badge-dev">In Development</span>
           </div>
           <h3>Mobile Edge Profiles (LiteRT-LM)</h3>
-          <p>Opt-in Android edge execution packages (<code>gemma-4-E2B-it-litert-lm</code> and <code>embeddinggemma-2-text-270m</code>) strictly gated on device health, charging, thermal headroom, and RAM policies.</p>
-          <p class="mono" style="font-size:0.8rem">Runtime: Android LiteRT-LM &middot; License: Gemma Terms</p>
+          <p>Opt-in CyberFly Waft edge execution packages (<code>gemma-4-E2B-it-litert-lm</code> and <code>embeddinggemma-2-text-270m</code>) strictly gated on device health, charging, thermal headroom, and RAM policies.</p>
+          <p class="mono" style="font-size:0.8rem">Runtime: CyberFly Waft + LiteRT-LM &middot; License: Gemma Terms</p>
         </article>
       </div>
     </section>`,
@@ -580,7 +580,7 @@ cargo build --release
               <tr><td>Native NCNN Document OCR</td><td>PP-OCRv5/v6 + sandboxed PDFs</td><td><span class="badge badge-preview">Linux Native Validation</span></td></tr>
               <tr><td>Native ONNX Speech Synthesis</td><td>Mithi Tiny + Supertonic 3</td><td><span class="badge badge-preview">Linux Native Validation</span></td></tr>
               <tr><td>Firecracker MicroVMs</td><td>Linux KVM + Jailer + image SHA-256 catalog</td><td><span class="badge badge-preview">Linux KVM Host Required</span></td></tr>
-              <tr><td>Android Edge LiteRT-LM</td><td>Opt-in policy-gated mobile execution</td><td><span class="badge badge-dev">In Development</span></td></tr>
+              <tr><td>CyberFly Waft Edge (LiteRT-LM)</td><td>Opt-in policy-gated Android &amp; iOS execution</td><td><span class="badge badge-dev">In Development</span></td></tr>
             </tbody>
           </table>
         </div>
