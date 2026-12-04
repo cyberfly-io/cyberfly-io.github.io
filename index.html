@@ -1,2209 +1,667 @@
 <!DOCTYPE html>
-<html lang="en" x-data="{ darkMode: localStorage.getItem('darkMode') !== 'false' }" :class="{ 'dark': darkMode }">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-
-    <!-- Prevent dark-mode flash -->
-    <script>
-        try {
-            const ls = localStorage.getItem('darkMode');
-            const sys = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (ls !== 'false' || (ls === null && sys)) document.documentElement.classList.add('dark');
-        } catch(e) {}
-    </script>
-
-    <!-- Enhanced SEO -->
-    <title>Cyberfly IO — Web3 IoT Platform • IPFS Storage • Crypto Wallet</title>
-    <meta name="description" content="Cyberfly IO: Decentralized Web3 IoT platform with IPFS storage, crypto wallet, device management, and blockchain integration. Build secure IoT dApps with CFLY tokens on Kadena.">
-    <meta name="keywords" content="Web3 IoT, IPFS storage, crypto wallet, blockchain IoT, decentralized devices, CFLY token, Kadena blockchain, IoT platform, device management, Web3 dApps">
-    <meta name="author" content="Cyberfly IO">
-    <meta name="publisher" content="Cyberfly IO">
-    <meta name="language" content="en-US">
-    <meta name="geo.region" content="Global">
-    <meta name="geo.placename" content="Worldwide">
-    <link rel="canonical" href="https://cyberfly.io/">
-    <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
-    <meta name="googlebot" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
-    <meta name="bingbot" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
-    <meta name="theme-color" content="#f3e8ff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
-
-    <!-- Additional SEO Meta Tags -->
-    <meta name="application-name" content="Cyberfly IO">
-    <meta name="apple-mobile-web-app-title" content="Cyberfly IO">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="format-detection" content="telephone=no">
-
-    <!-- Preconnect for Performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preconnect" href="https://unpkg.com" crossorigin>
-
-    <!-- DNS Prefetch -->
-    <link rel="dns-prefetch" href="//t.me">
-    <link rel="dns-prefetch" href="//twitter.com">
-    <link rel="dns-prefetch" href="//github.com">
-    <link rel="dns-prefetch" href="//discord.gg">
-    <link rel="dns-prefetch" href="//cyberfly-io.medium.com">
-
-    <!-- Alternate Languages -->
-    <link rel="alternate" hreflang="en" href="https://cyberfly.io/">
-    <link rel="alternate" hreflang="x-default" href="https://cyberfly.io/">
-
-    <!-- Enhanced Open Graph / Social Media -->
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Cyberfly IO">
-    <meta property="og:url" content="https://cyberfly.io/">
-    <meta property="og:title" content="Cyberfly IO — Web3 IoT Platform • IPFS Storage • Crypto Wallet">
-    <meta property="og:description" content="Decentralized Web3 IoT platform with IPFS storage, crypto wallet, and blockchain integration. Build secure IoT dApps with CFLY tokens on Kadena blockchain.">
-    <meta property="og:image" content="https://cyberfly.io/assets/images/website.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Cyberfly IO - Web3 IoT Platform with IPFS Storage and Crypto Wallet">
-    <meta property="og:locale" content="en_US">
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@cyberfly_io">
-    <meta name="twitter:creator" content="@cyberfly_io">
-    <meta name="twitter:title" content="Cyberfly IO — Web3 IoT Platform • IPFS Storage • Crypto Wallet">
-    <meta name="twitter:description" content="Decentralized Web3 IoT platform with IPFS storage, crypto wallet, and blockchain integration. Build secure IoT dApps with CFLY tokens.">
-    <meta name="twitter:image" content="https://cyberfly.io/assets/images/website.png">
-    <meta name="twitter:image:alt" content="Cyberfly IO - Web3 IoT Platform Dashboard">
-
-    <!-- LinkedIn -->
-    <meta property="linkedin:owner" content="cyberfly-io">
-
-    <!-- Telegram -->
-    <meta property="telegram:channel" content="@cyberflyio">
-
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-
-    <link rel="icon" href="https://cyberfly.io/assets/images/newlogo.png">
-
-    <!-- Enhanced Favicon and Icons -->
-    <link rel="icon" type="image/png" sizes="32x32" href="https://cyberfly.io/assets/images/newlogo.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="https://cyberfly.io/assets/images/newlogo.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="https://cyberfly.io/assets/images/newlogo.png">
-    <link rel="apple-touch-icon" sizes="152x152" href="https://cyberfly.io/assets/images/newlogo.png">
-    <link rel="apple-touch-icon" sizes="144x144" href="https://cyberfly.io/assets/images/newlogo.png">
-    <link rel="apple-touch-icon" sizes="120x120" href="https://cyberfly.io/assets/images/newlogo.png">
-    <link rel="apple-touch-icon" sizes="114x114" href="https://cyberfly.io/assets/images/newlogo.png">
-    <link rel="apple-touch-icon" sizes="76x76" href="https://cyberfly.io/assets/images/newlogo.png">
-    <link rel="apple-touch-icon" sizes="72x72" href="https://cyberfly.io/assets/images/newlogo.png">
-    <link rel="apple-touch-icon" sizes="60x60" href="https://cyberfly.io/assets/images/newlogo.png">
-    <link rel="apple-touch-icon" sizes="57x57" href="https://cyberfly.io/assets/images/newlogo.png">
-    <link rel="shortcut icon" href="https://cyberfly.io/assets/images/newlogo.png">
-    <meta name="msapplication-TileImage" content="https://cyberfly.io/assets/images/newlogo.png">
-    <meta name="msapplication-TileColor" content="#6366f1">
-    <meta name="msapplication-config" content="/browserconfig.xml">
-
-    <!-- Manifest for PWA -->
-    <link rel="manifest" href="/manifest.json">
-    <!-- lightweight IPFS runtime (UI helpers only) -->
-    <script src="https://unpkg.com/ipfs/dist/index.min.js" defer></script>
-
-    <!-- Fonts & Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
-    <!-- Tailwind & Alpine -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-    <style>
-        /* Modern Inter font stack with enhanced readability */
-        html { scroll-behavior: smooth; }
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            text-rendering: optimizeLegibility;
-        }
-
-        /* Enhanced heading styles */
-        h1, h2, h3, h4, h5, h6 {
-            line-height: 1.2;
-            font-weight: 800;
-            letter-spacing: -0.025em;
-        }
-
-        h1 {
-            text-shadow: 0 2px 20px rgba(99, 102, 241, 0.15);
-        }
-
-        h2 {
-            text-shadow: 0 2px 15px rgba(99, 102, 241, 0.12);
-        }
-
-        /* Ultra-sleek scrollbar */
-        ::-webkit-scrollbar {
-            width: 4px;
-            height: 4px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: linear-gradient(135deg, #6366f1, #8b5cf6);
-            border-radius: 2px;
-            transition: all 0.3s ease;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: linear-gradient(135deg, #4f46e5, #7c3aed);
-            box-shadow: 0 0 8px rgba(99, 102, 241, 0.4);
-        }
-
-        /* Enhanced glassmorphism */
-        .glass {
-            backdrop-filter: blur(20px) saturate(180%);
-            background: rgba(255, 255, 255, 0.72);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-        }
-        .dark .glass {
-            background: rgba(15, 23, 42, 0.72);
-            border: 1px solid rgba(148, 163, 184, 0.1);
-        }
-
-        /* Premium gradient backgrounds */
-        .gradient-bg {
-            background: linear-gradient(-45deg,
-                #6366f1 0%, #8b5cf6 25%, #06b6d4 50%, #10b981 75%, #6366f1 100%);
-            background-size: 400% 400%;
-            animation: gradientShift 20s ease infinite;
-        }
-
-        .gradient-text {
-            background: linear-gradient(135deg, #6366f1, #8b5cf6, #06b6d4);
-            background-size: 200% 200%;
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: gradientText 8s ease infinite;
-        }
-
-        @keyframes gradientShift {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
-
-        @keyframes gradientText {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
-
-        /* Sophisticated floating animation */
-        .float {
-            animation: floatElegant 8s ease-in-out infinite;
-        }
-
-        @keyframes floatElegant {
-            0%, 100% {
-                transform: translateY(0px) rotate(0deg);
-            }
-            25% {
-                transform: translateY(-8px) rotate(1deg);
-            }
-            50% {
-                transform: translateY(-16px) rotate(0deg);
-            }
-            75% {
-                transform: translateY(-8px) rotate(-1deg);
-            }
-        }
-
-        /* Premium shadow system */
-        .shadow-premium {
-            box-shadow:
-                0 1px 3px rgba(0, 0, 0, 0.12),
-                0 1px 2px rgba(0, 0, 0, 0.24),
-                0 20px 40px -12px rgba(99, 102, 241, 0.15);
-        }
-        .dark .shadow-premium {
-            box-shadow:
-                0 1px 3px rgba(0, 0, 0, 0.3),
-                0 1px 2px rgba(0, 0, 0, 0.6),
-                0 20px 40px -12px rgba(99, 102, 241, 0.25);
-        }
-
-        .shadow-card {
-            box-shadow:
-                0 4px 6px -1px rgba(0, 0, 0, 0.1),
-                0 2px 4px -1px rgba(0, 0, 0, 0.06),
-                0 0 0 1px rgba(255, 255, 255, 0.05);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .shadow-card:hover {
-            box-shadow:
-                0 12px 24px -4px rgba(99, 102, 241, 0.2),
-                0 8px 16px -4px rgba(139, 92, 246, 0.15),
-                0 0 0 1px rgba(99, 102, 241, 0.1);
-            transform: translateY(-4px) scale(1.02);
-        }
-
-        .dark .shadow-card {
-            box-shadow:
-                0 4px 6px -1px rgba(0, 0, 0, 0.3),
-                0 2px 4px -1px rgba(0, 0, 0, 0.2),
-                0 0 0 1px rgba(255, 255, 255, 0.1);
-        }
-
-        .dark .shadow-card:hover {
-            box-shadow:
-                0 12px 24px -4px rgba(99, 102, 241, 0.3),
-                0 8px 16px -4px rgba(139, 92, 246, 0.25),
-                0 0 0 1px rgba(99, 102, 241, 0.2);
-            transform: translateY(-4px) scale(1.02);
-        }
-
-        /* Smooth scroll */
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* Smooth transitions */
-        * {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        /* Scrollbar styling */
-        ::-webkit-scrollbar {
-            width: 12px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: rgba(241, 245, 249, 0.5);
-        }
-
-        .dark ::-webkit-scrollbar-track {
-            background: rgba(15, 23, 42, 0.5);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: linear-gradient(135deg, #6366f1, #8b5cf6);
-            border-radius: 10px;
-            border: 2px solid transparent;
-            background-clip: padding-box;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: linear-gradient(135deg, #4f46e5, #7c3aed);
-            border-radius: 10px;
-            border: 2px solid transparent;
-            background-clip: padding-box;
-        }
-
-        /* Enhanced button styles */
-        .btn-primary {
-            background: linear-gradient(135deg, #6366f1, #8b5cf6);
-            box-shadow: 0 4px 14px 0 rgba(99, 102, 241, 0.39);
-            transition: all 0.3s ease;
-        }
-        .btn-primary:hover {
-            background: linear-gradient(135deg, #4f46e5, #7c3aed);
-            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
-            transform: translateY(-2px);
-        }
-
-        /* Clean focus states */
-        .focus-ring:focus {
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.5);
-        }
-
-        /* Skip link */
-        .skip-link {
-            position: absolute;
-            left: -9999px;
-            top: auto;
-            width: 1px;
-            height: 1px;
-            overflow: hidden;
-            z-index: 9999;
-        }
-        .skip-link:focus {
-            position: static;
-            width: auto;
-            height: auto;
-            padding: 0.75rem 1.5rem;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 0.75rem;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        /* Advanced animations and micro-interactions */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes slideInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes slideInRight {
-            from {
-                opacity: 0;
-                transform: translateX(50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes scaleIn {
-            from {
-                opacity: 0;
-                transform: scale(0.9);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        /* Stagger animations */
-        .animate-fade-in-up {
-            animation: fadeInUp 0.8s ease-out forwards;
-        }
-
-        .animate-slide-in-left {
-            animation: slideInLeft 1s ease-out forwards;
-        }
-
-        .animate-slide-in-right {
-            animation: slideInRight 1s ease-out forwards;
-        }
-
-        .animate-scale-in {
-            animation: scaleIn 0.6s ease-out forwards;
-        }
-
-        /* Stagger delays */
-        .animate-delay-100 { animation-delay: 0.1s; }
-        .animate-delay-200 { animation-delay: 0.2s; }
-        .animate-delay-300 { animation-delay: 0.3s; }
-        .animate-delay-400 { animation-delay: 0.4s; }
-        .animate-delay-500 { animation-delay: 0.5s; }
-
-        /* Enhanced hover effects */
-        .hover-lift {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .hover-lift:hover {
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-        }
-
-        /* Glass morphism variations with enhanced effects */
-        .glass-card {
-            backdrop-filter: blur(16px) saturate(180%);
-            background: rgba(255, 255, 255, 0.85);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .glass-card::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(99, 102, 241, 0.05) 0%, transparent 70%);
-            opacity: 0;
-            transition: opacity 0.5s ease;
-        }
-
-        .glass-card:hover::before {
-            opacity: 1;
-        }
-
-        .dark .glass-card {
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid rgba(148, 163, 184, 0.1);
-        }
-
-        /* Roadmap mobile adjustments */
-        .roadmap-line {
-            display: none;
-        }
-        .roadmap-bullet {
-            display: none;
-        }
-        .roadmap-item {
-            padding: 1.5rem;
-            border-radius: 1.5rem;
-            background: rgba(255, 255, 255, 0.92);
-            border: 1px solid rgba(226, 232, 240, 0.6);
-            box-shadow: 0 25px 45px -20px rgba(15, 23, 42, 0.35);
-        }
-        .dark .roadmap-item {
-            background: rgba(15, 23, 42, 0.78);
-            border: 1px solid rgba(71, 85, 105, 0.6);
-            box-shadow: 0 25px 45px -20px rgba(15, 23, 42, 0.6);
-        }
-
-        /* Gradient borders */
-        .gradient-border {
-            position: relative;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 2px;
-            border-radius: 16px;
-        }
-        .gradient-border::before {
-            content: '';
-            position: absolute;
-            inset: 2px;
-            background: white;
-            border-radius: inherit;
-        }
-        .dark .gradient-border::before {
-            background: #0f172a;
-        }
-
-        /* Magnetic hover effect */
-        .magnetic {
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-        .magnetic:hover {
-            transform: scale(1.05);
-        }
-
-        /* Text reveal animation */
-        .text-reveal {
-            overflow: hidden;
-        }
-        .text-reveal::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
-            animation: textReveal 2s infinite;
-        }
-
-        @keyframes textReveal {
-            0% { left: -100%; }
-            50% { left: 100%; }
-            100% { left: -100%; }
-        }
-
-        /* Particle effect */
-        .particles {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            overflow: hidden;
-        }
-
-        .particle {
-            position: absolute;
-            width: 4px;
-            height: 4px;
-            background: rgba(99, 102, 241, 0.3);
-            border-radius: 50%;
-            animation: floatParticle 6s infinite linear;
-        }
-
-        @keyframes floatParticle {
-            0% {
-                transform: translateY(100vh) rotate(0deg);
-                opacity: 0;
-            }
-            10% {
-                opacity: 1;
-            }
-            90% {
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(-100vh) rotate(360deg);
-                opacity: 0;
-            }
-        }
-
-        /* Hero section specific enhancements */
-        .hero-section {
-            background: linear-gradient(135deg,
-                #f8fafc 0%,
-                #f1f5f9 25%,
-                #e2e8f0 50%,
-                #f8fafc 75%,
-                #ffffff 100%);
-        }
-        .dark .hero-section {
-            background: linear-gradient(135deg,
-                #0f172a 0%,
-                #1e293b 25%,
-                #334155 50%,
-                #1e293b 75%,
-                #0f172a 100%);
-        }
-
-        /* Enhanced gradient text for hero with shimmer */
-        .hero-gradient-text {
-            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 30%, #06b6d4 60%, #8b5cf6 100%);
-            background-size: 300% 300%;
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: heroGradientShift 8s ease infinite;
-            position: relative;
-            display: inline-block;
-        }
-
-        .hero-gradient-text::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, 
-                transparent, 
-                rgba(255, 255, 255, 0.4), 
-                transparent
-            );
-            animation: shimmer 3s infinite;
-        }
-
-        @keyframes heroGradientShift {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
-
-        @keyframes shimmer {
-            0% { left: -100%; }
-            100% { left: 200%; }
-        }
-
-        /* Floating animation for feature cards */
-        @keyframes float {
-            0%, 100% {
-                transform: translateY(0px);
-            }
-            50% {
-                transform: translateY(-10px);
-            }
-        }
-
-        .float-animation {
-            animation: float 6s ease-in-out infinite;
-        }
-
-        .float-animation:nth-child(2) {
-            animation-delay: 1s;
-        }
-
-        .float-animation:nth-child(3) {
-            animation-delay: 2s;
-        }
-
-        .float-animation:nth-child(4) {
-            animation-delay: 3s;
-        }
-
-        /* Glow effect on hover */
-        .glow-on-hover {
-            position: relative;
-        }
-
-        .glow-on-hover::before {
-            content: '';
-            position: absolute;
-            inset: -2px;
-            border-radius: inherit;
-            background: linear-gradient(135deg, #6366f1, #8b5cf6, #06b6d4);
-            background-size: 400% 400%;
-            opacity: 0;
-            transition: opacity 0.4s ease;
-            z-index: -1;
-            filter: blur(20px);
-            animation: gradientMove 8s ease infinite;
-        }
-
-        .glow-on-hover:hover::before {
-            opacity: 0.7;
-        }
-
-        @keyframes gradientMove {
-            0%, 100% {
-                background-position: 0% 50%;
-            }
-            50% {
-                background-position: 100% 50%;
-            }
-        }
-
-        /* Pulse ring animation */
-        .pulse-ring {
-            position: relative;
-        }
-
-        .pulse-ring::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            border: 2px solid rgba(99, 102, 241, 0.5);
-            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-        }
-
-        @keyframes pulse-ring {
-            0% {
-                transform: scale(1);
-                opacity: 1;
-            }
-            100% {
-                transform: scale(1.5);
-                opacity: 0;
-            }
-        }
-
-        /* Fancy link underline animation */
-        .fancy-link {
-            position: relative;
-            display: inline-block;
-        }
-
-        .fancy-link::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, #6366f1, #8b5cf6);
-            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .fancy-link:hover::after {
-            width: 100%;
-        }
-
-        /* Icon bounce on hover */
-        .icon-bounce:hover {
-            animation: iconBounce 0.6s ease;
-        }
-
-        @keyframes iconBounce {
-            0%, 100% {
-                transform: translateY(0);
-            }
-            25% {
-                transform: translateY(-8px);
-            }
-            50% {
-                transform: translateY(0);
-            }
-            75% {
-                transform: translateY(-4px);
-            }
-        }
-
-        /* Ripple effect for buttons */
-        .ripple {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .ripple::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.5);
-            transform: translate(-50%, -50%);
-            transition: width 0.6s ease, height 0.6s ease;
-        }
-
-        .ripple:active::after {
-            width: 200px;
-            height: 200px;
-        }
-
-        /* Page load fade in */
-        @keyframes pageLoad {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        body {
-            animation: pageLoad 0.6s ease-out;
-        }
-
-        /* Bento box grid hover effect */
-        .bento-item {
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .bento-item:hover {
-            transform: scale(1.05);
-            z-index: 10;
-        }
-
-        /* Gradient border animation */
-        .gradient-border {
-            position: relative;
-            border-radius: 1.5rem;
-            padding: 2px;
-            background: linear-gradient(135deg, #6366f1, #8b5cf6, #06b6d4);
-            background-size: 200% 200%;
-            animation: gradientBorder 3s ease infinite;
-        }
-
-        @keyframes gradientBorder {
-            0%, 100% {
-                background-position: 0% 50%;
-            }
-            50% {
-                background-position: 100% 50%;
-            }
-        }
-
-        .gradient-border-content {
-            background: white;
-            border-radius: calc(1.5rem - 2px);
-            padding: 1.5rem;
-        }
-
-        .dark .gradient-border-content {
-            background: rgb(15, 23, 42);
-        }
-
-        /* Scroll progress indicator */
-        .scroll-progress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 4px;
-            background: linear-gradient(90deg, #6366f1, #8b5cf6, #06b6d4);
-            transform-origin: left;
-            z-index: 9999;
-            transition: transform 0.1s ease-out;
-        }
-
-        /* Parallax effect */
-        .parallax {
-            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        /* Stagger fade in for lists */
-        .stagger-fade > * {
-            opacity: 0;
-            animation: fadeInUp 0.6s ease-out forwards;
-        }
-
-        .stagger-fade > *:nth-child(1) { animation-delay: 0.1s; }
-        .stagger-fade > *:nth-child(2) { animation-delay: 0.2s; }
-        .stagger-fade > *:nth-child(3) { animation-delay: 0.3s; }
-        .stagger-fade > *:nth-child(4) { animation-delay: 0.4s; }
-        .stagger-fade > *:nth-child(5) { animation-delay: 0.5s; }
-        .stagger-fade > *:nth-child(6) { animation-delay: 0.6s; }
-
-        /* Enhanced focus states for accessibility */
-        *:focus {
-            outline: 2px solid #6366f1;
-            outline-offset: 2px;
-        }
-
-        *:focus:not(:focus-visible) {
-            outline: none;
-        }
-
-        *:focus-visible {
-            outline: 2px solid #6366f1;
-            outline-offset: 2px;
-            border-radius: 0.5rem;
-        }
-
-        /* Premium button hover effects with magnetic effect */
-        .hero-btn-primary {
-            background: linear-gradient(135deg, #6366f1, #8b5cf6);
-            box-shadow:
-                0 4px 14px 0 rgba(99, 102, 241, 0.39),
-                0 0 0 1px rgba(255, 255, 255, 0.1);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-btn-primary::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.3);
-            transform: translate(-50%, -50%);
-            transition: width 0.6s ease, height 0.6s ease;
-        }
-
-        .hero-btn-primary:hover::before {
-            width: 300px;
-            height: 300px;
-        }
-
-        .hero-btn-primary:hover {
-            background: linear-gradient(135deg, #4f46e5, #7c3aed);
-            box-shadow:
-                0 8px 25px rgba(99, 102, 241, 0.5),
-                0 0 20px rgba(139, 92, 246, 0.3),
-                0 0 0 1px rgba(255, 255, 255, 0.2);
-            transform: translateY(-3px) scale(1.05);
-        }
-
-        .hero-btn-primary:active {
-            transform: translateY(-1px) scale(1.02);
-            box-shadow:
-                0 4px 15px rgba(99, 102, 241, 0.4),
-                0 0 0 1px rgba(255, 255, 255, 0.1);
-        }
-
-        .hero-btn-primary span {
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Social icon enhancements */
-        .social-icon {
-            backdrop-filter: blur(16px) saturate(180%);
-            background: rgba(255, 255, 255, 0.8);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .dark .social-icon {
-            background: rgba(15, 23, 42, 0.8);
-            border: 1px solid rgba(148, 163, 184, 0.1);
-        }
-        .social-icon:hover {
-            transform: translateY(-2px) scale(1.1);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-        }
-
-        /* Floating orbs animation */
-        .floating-orb {
-            animation: floatingOrb 6s ease-in-out infinite;
-        }
-
-        @keyframes floatingOrb {
-            0%, 100% {
-                transform: translateY(0px) translateX(0px) scale(1);
-                opacity: 0.6;
-            }
-            25% {
-                transform: translateY(-10px) translateX(5px) scale(1.05);
-                opacity: 0.8;
-            }
-            50% {
-                transform: translateY(-20px) translateX(0px) scale(1.1);
-                opacity: 1;
-            }
-            75% {
-                transform: translateY(-10px) translateX(-5px) scale(1.05);
-                opacity: 0.8;
-            }
-        }
-
-        /* Enhanced responsive design */
-        @media (max-width: 1024px) {
-            .hero-section {
-                padding: 6rem 0;
-                min-height: auto;
-            }
-            .hero-title {
-                font-size: 3rem;
-                line-height: 1.1;
-            }
-            .hero-subtitle {
-                font-size: 1.25rem;
-                line-height: 1.6;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .hero-section {
-                padding: 4rem 0;
-            }
-            .hero-title {
-                font-size: 2.5rem;
-            }
-            .hero-subtitle {
-                font-size: 1.125rem;
-            }
-        }
-
-        @media (min-width: 768px) {
-            .roadmap-line {
-                display: block;
-            }
-            .roadmap-bullet {
-                display: flex;
-            }
-            .roadmap-item {
-                padding: 0;
-                border: none;
-                border-radius: 0;
-                background: transparent;
-                box-shadow: none;
-            }
-        }
-    </style>
-
-    <script>
-        // Enhanced Tailwind CSS configuration
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50:  '#f0f4ff',
-                            100: '#e0eaff',
-                            200: '#c7d6fe',
-                            300: '#a5b8fc',
-                            400: '#8b95f8',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                            800: '#3730a3',
-                            900: '#312e81',
-                            950: '#1e1b4b'
-                        },
-                        accent: {
-                            50:  '#ecfeff',
-                            100: '#cffafe',
-                            200: '#a5f3fc',
-                            300: '#67e8f9',
-                            400: '#22d3ee',
-                            500: '#06b6d4',
-                            600: '#0891b2',
-                            700: '#0e7490',
-                            800: '#155e75',
-                            900: '#164e63'
-                        },
-                        darkbg: '#0f172a',
-                        lightbg: '#fefefe',
-                    },
-                    animation: {
-                        'fade-in': 'fadeIn 0.5s ease-in-out',
-                        'slide-up': 'slideUp 0.5s ease-out',
-                        'fade-in-up': 'fadeInUp 0.8s ease-out',
-                        'slide-in-left': 'slideInLeft 1s ease-out',
-                        'slide-in-right': 'slideInRight 1s ease-out',
-                        'scale-in': 'scaleIn 0.6s ease-out',
-                        'gradient-shift': 'gradientShift 20s ease infinite',
-                        'gradient-text': 'gradientText 8s ease infinite',
-                        'float-elegant': 'floatElegant 8s ease-in-out infinite',
-                        'text-reveal': 'textReveal 2s infinite',
-                        'float-particle': 'floatParticle 6s infinite linear',
-                        'loading': 'loading 1.5s infinite'
-                    },
-                    keyframes: {
-                        fadeInUp: {
-                            'from': { opacity: '0', transform: 'translateY(30px)' },
-                            'to': { opacity: '1', transform: 'translateY(0)' }
-                        },
-                        slideInLeft: {
-                            'from': { opacity: '0', transform: 'translateX(-50px)' },
-                            'to': { opacity: '1', transform: 'translateX(0)' }
-                        },
-                        slideInRight: {
-                            'from': { opacity: '0', transform: 'translateX(50px)' },
-                            'to': { opacity: '1', transform: 'translateX(0)' }
-                        },
-                        scaleIn: {
-                            'from': { opacity: '0', transform: 'scale(0.9)' },
-                            'to': { opacity: '1', transform: 'scale(1)' }
-                        },
-                        gradientShift: {
-                            '0%, 100%': { 'background-position': '0% 50%' },
-                            '50%': { 'background-position': '100% 50%' }
-                        },
-                        gradientText: {
-                            '0%, 100%': { 'background-position': '0% 50%' },
-                            '50%': { 'background-position': '100% 50%' }
-                        },
-                        floatElegant: {
-                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
-                            '25%': { transform: 'translateY(-8px) rotate(1deg)' },
-                            '50%': { transform: 'translateY(-16px) rotate(0deg)' },
-                            '75%': { transform: 'translateY(-8px) rotate(-1deg)' }
-                        },
-                        textReveal: {
-                            '0%': { left: '-100%' },
-                            '50%': { left: '100%' },
-                            '100%': { left: '-100%' }
-                        },
-                        floatParticle: {
-                            '0%': { transform: 'translateY(100vh) rotate(0deg)', opacity: '0' },
-                            '10%': { opacity: '1' },
-                            '90%': { opacity: '1' },
-                            '100%': { transform: 'translateY(-100vh) rotate(360deg)', opacity: '0' }
-                        },
-                        loading: {
-                            '0%': { 'background-position': '-200% 0' },
-                            '100%': { 'background-position': '200% 0' }
-                        }
-                    },
-                    boxShadow: {
-                        'premium': '0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24), 0 20px 40px -12px rgba(99, 102, 241, 0.15)',
-                        'card': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(255, 255, 255, 0.05)'
-                    }
-                }
-            }
-        }
-    </script>
-
-    <!-- Enhanced Structured Data / JSON-LD -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Cyberfly IO",
-      "alternateName": "Cyberfly",
-      "url": "https://cyberfly.io/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://cyberfly.io/assets/images/newlogo.png",
-        "width": 512,
-        "height": 512
-      },
-      "description": "Cyberfly IO is a decentralized Web3 IoT platform combining secure device management, IPFS storage, and an integrated crypto wallet for building IoT dApps.",
-      "foundingDate": "2023",
-      "keywords": ["Web3 IoT", "IPFS Storage", "Crypto Wallet", "Blockchain IoT", "CFLY Token", "Kadena", "Decentralized Devices"],
-      "industry": "Blockchain Technology",
-      "numberOfEmployees": "10-50",
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "Global"
-      },
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "contactType": "Customer Service",
-        "email": "support@cyberfly.io",
-        "availableLanguage": "English"
-      },
-      "sameAs": [
-        "https://twitter.com/cyberfly_io",
-        "https://t.me/cyberflyio",
-        "https://github.com/cyberfly-io",
-        "https://discord.gg/768d9Mjxyp",
-        "https://cyberfly-io.medium.com/",
-        "https://docs.cyberfly.io/"
-      ],
-      "offers": {
-        "@type": "Offer",
-        "name": "Web3 IoT Platform",
-        "description": "Decentralized IoT platform with IPFS storage and crypto wallet integration",
-        "category": "Software as a Service"
-      }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+<script>
+(() => {
+  try {
+    const saved = localStorage.getItem("color-scheme");
+    if (saved === "dark" || saved === "light" || saved === "dark light") {
+      document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", saved);
+      document.documentElement.style.colorScheme = saved;
     }
-    </script>
-    
-    <!-- Website Schema -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Cyberfly IO",
-      "url": "https://cyberfly.io/",
-      "description": "Web3 IoT platform with IPFS storage, crypto wallet, and blockchain integration",
-      "inLanguage": "en-US",
-      "copyrightYear": "2024",
-      "copyrightHolder": {
-        "@type": "Organization",
-        "name": "Cyberfly IO"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Cyberfly IO",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://cyberfly.io/assets/images/newlogo.png"
-        }
-      },
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://cyberfly.io/?s={search_term_string}",
-        "query-input": "required name=search_term_string"
-      }
-    }
-    </script>
-    
-    <!-- Software Application Schema -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Cyberfly IoT Platform",
-      "description": "Web3 IoT platform for device management, IPFS storage, and crypto wallet integration",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "Web Browser",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD",
-        "description": "Free tier available"
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.8",
-        "ratingCount": "150",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "creator": {
-        "@type": "Organization",
-        "name": "Cyberfly IO"
-      }
-    }
-    </script>
-</head>
-<body class="bg-lightbg dark:bg-darkbg text-slate-800 dark:text-slate-200 antialiased transition-all duration-300">
-
-    <a href="#home" class="skip-link mx-6 my-2">Skip to content</a>
-
-    <!-- Enhanced Professional Header -->
-    <header x-data="{ mobileMenuOpen: false }" class="fixed top-0 left-0 right-0 z-50 glass shadow-premium">
-        <nav class="container mx-auto px-4 sm:px-6 py-4" aria-label="Primary">
-            <div class="flex justify-between items-center">
-                <a href="#home" class="flex items-center gap-3 group">
-                    <div class="relative">
-                        <img src="https://cyberfly.io/assets/images/newlogo.png" alt="Cyberfly IO logo" class="h-10 transition-all duration-300 group-hover:scale-110 group-hover:rotate-3" loading="eager" decoding="async" fetchpriority="high">
-                        <div class="absolute inset-0 bg-gradient-to-r from-brand-500/20 to-accent-500/20 rounded-full blur-xl group-hover:blur-2xl transition-all duration-300"></div>
-                    </div>
-                    <span class="text-2xl font-bold gradient-text group-hover:scale-105 transition-transform duration-300">Cyberfly IO</span>
-                </a>
-
-                <ul id="primary-navigation" class="hidden lg:flex items-center space-x-1">
-                    <li><a href="#home" class="px-5 py-2.5 rounded-xl font-medium text-slate-700 dark:text-slate-300 hover:bg-gradient-to-r hover:from-brand-50 hover:to-accent-50 dark:hover:from-brand-950/50 dark:hover:to-accent-950/50 hover:text-brand-600 dark:hover:text-brand-400 hover:shadow-card transition-all duration-300 relative group">Home
-                        <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-brand-500 to-accent-500 group-hover:w-full transition-all duration-300"></span></a></li>
-                    <li><a href="#features" class="px-5 py-2.5 rounded-xl font-medium text-slate-700 dark:text-slate-300 hover:bg-gradient-to-r hover:from-brand-50 hover:to-accent-50 dark:hover:from-brand-950/50 dark:hover:to-accent-950/50 hover:text-brand-600 dark:hover:text-brand-400 hover:shadow-card transition-all duration-300 relative group">Features
-                        <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-brand-500 to-accent-500 group-hover:w-full transition-all duration-300"></span></a></li>
-                    <li><a href="#capabilities" class="px-5 py-2.5 rounded-xl font-medium text-slate-700 dark:text-slate-300 hover:bg-gradient-to-r hover:from-brand-50 hover:to-accent-50 dark:hover:from-brand-950/50 dark:hover:to-accent-950/50 hover:text-brand-600 dark:hover:text-brand-400 hover:shadow-card transition-all duration-300 relative group">Solutions
-                        <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-brand-500 to-accent-500 group-hover:w-full transition-all duration-300"></span></a></li>
-                    <li><a href="#token" class="px-5 py-2.5 rounded-xl font-medium text-slate-700 dark:text-slate-300 hover:bg-gradient-to-r hover:from-brand-50 hover:to-accent-50 dark:hover:from-brand-950/50 dark:hover:to-accent-950/50 hover:text-brand-600 dark:hover:text-brand-400 hover:shadow-card transition-all duration-300 relative group">Token
-                        <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-brand-500 to-accent-500 group-hover:w-full transition-all duration-300"></span></a></li>
-                    <li class="lg:hidden">
-                        <a href="https://node.cyberfly.io/files?cid=bagaaiera7ggi35jy6tuckbxctbkjuozkcxd33kvfuoc2jc4hp5sxogyez73a"
-                           class="px-5 py-2.5 rounded-xl font-medium text-slate-700 dark:text-slate-300 hover:bg-gradient-to-r hover:from-brand-50 hover:to-accent-50 dark:hover:from-brand-950/50 dark:hover:to-accent-950/50 hover:text-brand-600 dark:hover:text-brand-400 hover:shadow-card transition-all duration-300 relative group"
-                           target="_blank" rel="noopener noreferrer">Wallet
-                        <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-brand-500 to-accent-500 group-hover:w-full transition-all duration-300"></span></a>
-                    </li>
-                    <li><a href="#roadmap" class="px-5 py-2.5 rounded-xl font-medium text-slate-700 dark:text-slate-300 hover:bg-gradient-to-r hover:from-brand-50 hover:to-accent-50 dark:hover:from-brand-950/50 dark:hover:to-accent-950/50 hover:text-brand-600 dark:hover:text-brand-400 hover:shadow-card transition-all duration-300 relative group">Roadmap
-                        <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-brand-500 to-accent-500 group-hover:w-full transition-all duration-300"></span></a></li>
-                    <li>
-                        <a href="https://docs.cyberfly.io/" target="_blank" rel="noopener noreferrer"
-                           class="px-5 py-2.5 rounded-xl font-medium text-slate-700 dark:text-slate-300 hover:bg-gradient-to-r hover:from-brand-50 hover:to-accent-50 dark:hover:from-brand-950/50 dark:hover:to-accent-950/50 hover:text-brand-600 dark:hover:text-brand-400 hover:shadow-card transition-all duration-300 relative group">Docs
-                        <span class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-brand-500 to-accent-500 group-hover:w-full transition-all duration-300"></span>
-                        <i class="bi bi-box-arrow-up-right ml-2 text-xs opacity-70 group-hover:opacity-100 transition-opacity" aria-hidden="true"></i></a>
-                    </li>
-                </ul>
-
-                <div class="flex items-center gap-4">
-                    <a href="https://node.cyberfly.io/files?cid=bagaaiera7ggi35jy6tuckbxctbkjuozkcxd33kvfuoc2jc4hp5sxogyez73a"
-                       class="hidden lg:inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl font-semibold text-white bg-gradient-to-r from-brand-500 via-brand-600 to-accent-500 shadow-premium hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 focus-ring"
-                       target="_blank" rel="noopener noreferrer">
-                        <i class="bi bi-rocket-takeoff-fill text-sm" aria-hidden="true"></i>
-                        <span>Launch Wallet</span>
-                    </a>
-                    <button aria-label="Toggle dark mode" @click="darkMode = !darkMode; localStorage.setItem('darkMode', darkMode)" class="p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 hover:shadow-card transition-all duration-300 focus-ring group">
-                        <i class="bi bi-sun-fill text-lg text-amber-500 group-hover:scale-110 transition-transform" x-show="!darkMode" aria-hidden="true"></i>
-                        <i class="bi bi-moon-fill text-lg text-slate-400 group-hover:scale-110 transition-transform" x-show="darkMode" aria-hidden="true"></i>
-                    </button>
-
-                    <button
-                        @click="mobileMenuOpen = !mobileMenuOpen"
-                        class="lg:hidden p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 hover:shadow-card transition-all duration-300 focus-ring"
-                        :aria-expanded="mobileMenuOpen.toString()"
-                        aria-controls="mobile-navigation"
-                        aria-label="Toggle navigation">
-                        <i class="bi bi-list text-xl" x-show="!mobileMenuOpen" aria-hidden="true"></i>
-                        <i class="bi bi-x text-xl" x-show="mobileMenuOpen" aria-hidden="true"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Enhanced Mobile Menu -->
-            <div id="mobile-navigation" x-show="mobileMenuOpen" x-transition class="lg:hidden mt-6 p-6 bg-white/95 dark:bg-slate-900/95 rounded-2xl backdrop-blur-xl border border-white/20 dark:border-slate-800/50 shadow-premium">
-                <ul class="flex flex-col space-y-2">
-                    <li><a href="#home" @click="mobileMenuOpen = false" class="block px-4 py-3 rounded-lg font-medium hover:bg-brand-50 dark:hover:bg-brand-950/50 transition-all">Home</a></li>
-                    <li><a href="#features" @click="mobileMenuOpen = false" class="block px-4 py-3 rounded-lg font-medium hover:bg-brand-50 dark:hover:bg-brand-950/50 transition-all">Features</a></li>
-                    <li><a href="#capabilities" @click="mobileMenuOpen = false" class="block px-4 py-3 rounded-lg font-medium hover:bg-brand-50 dark:hover:bg-brand-950/50 transition-all">Solutions</a></li>
-                    <li><a href="#token" @click="mobileMenuOpen = false" class="block px-4 py-3 rounded-lg font-medium hover:bg-brand-50 dark:hover:bg-brand-950/50 transition-all">Token</a></li>
-                    <li>
-                        <a href="https://node.cyberfly.io/files?cid=bagaaiera7ggi35jy6tuckbxctbkjuozkcxd33kvfuoc2jc4hp5sxogyez73a"
-                           @click="mobileMenuOpen = false" class="block px-4 py-3 rounded-lg font-medium hover:bg-brand-50 dark:hover:bg-brand-950/50 transition-all" target="_blank" rel="noopener noreferrer">Wallet</a>
-                    </li>
-                    <li><a href="#roadmap" @click="mobileMenuOpen = false" class="block px-4 py-3 rounded-lg font-medium hover:bg-brand-50 dark:hover:bg-brand-950/50 transition-all">Roadmap</a></li>
-                    <li><a href="https://docs.cyberfly.io/" target="_blank" rel="noopener noreferrer" @click="mobileMenuOpen = false" class="block px-4 py-3 rounded-lg font-medium hover:bg-brand-50 dark:hover:bg-brand-950/50 transition-all">Docs</a></li>
-                </ul>
-            </div>
-        </nav>
-    </header>
-
-    <main id="home" class="pt-20">
-        <!-- HERO SECTION -->
-<section class="hero-section relative overflow-hidden py-12 md:py-16 lg:py-20 min-h-screen flex items-center bg-gradient-to-br from-slate-50 via-white to-slate-100 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
-  <!-- Background Elements -->
-  <div class="absolute inset-0">
-    <div class="absolute top-1/4 left-1/4 w-64 h-64 bg-gradient-to-br from-brand-500/10 to-purple-600/10 rounded-full blur-3xl animate-pulse"></div>
-    <div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-gradient-to-br from-accent-500/10 to-cyan-500/10 rounded-full blur-3xl animate-pulse" style="animation-delay: 2s;"></div>
-    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-72 h-72 sm:w-[400px] sm:h-[400px] max-w-full bg-gradient-to-r from-transparent via-brand-500/3 to-transparent rounded-full blur-3xl animate-spin" style="animation-duration: 25s;"></div>
-  </div>
-
-    <div class="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid lg:grid-cols-2 gap-12 items-center">
-            <!-- Content Column -->
-            <div class="text-center lg:text-left max-w-2xl mx-auto lg:mx-0 space-y-8">
-                <div class="inline-flex items-center gap-2 px-5 py-2 bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl border border-white/20 dark:border-slate-800/60 rounded-full text-brand-700 dark:text-brand-300 font-semibold text-xs tracking-wide uppercase shadow-premium animate-fade-in-up">
-                    <div class="w-2 h-2 rounded-full bg-gradient-to-r from-brand-500 to-accent-500 animate-pulse"></div>
-                    <span>Pilot-ready Web3 IoT platform</span>
-                </div>
-                <div class="space-y-4">
-                    <h1 class="text-3xl md:text-4xl lg:text-5xl font-black leading-tight tracking-tight animate-fade-in-up animate-delay-200">
-                        Build resilient IoT networks with
-                        <span class="hero-gradient-text block mt-2 animate-fade-in-up animate-delay-300">Cyberfly IO</span>
-                    </h1>
-                    <p class="text-lg md:text-xl text-slate-600 dark:text-slate-300 leading-relaxed font-light animate-fade-in-up animate-delay-400">
-                        Provision devices, capture verifiable data on IPFS, and operate crypto-powered experiences on Kadena—all from one secure, developer-first control plane.
-                    </p>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 text-left animate-fade-in-up animate-delay-400">
-                    <div class="flex items-start gap-3 p-4 bg-white/90 dark:bg-slate-900/60 backdrop-blur-xl rounded-2xl border border-white/30 dark:border-slate-800/60 shadow-card">
-                        <div class="w-9 h-9 bg-gradient-to-br from-brand-500 to-brand-600 rounded-xl flex items-center justify-center text-white">
-                            <i class="bi bi-diagram-3" aria-hidden="true"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Unified control</h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Provision, monitor, and update fleets in minutes.</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-3 p-4 bg-white/90 dark:bg-slate-900/60 backdrop-blur-xl rounded-2xl border border-white/30 dark:border-slate-800/60 shadow-card">
-                        <div class="w-9 h-9 bg-gradient-to-br from-accent-500 to-cyan-500 rounded-xl flex items-center justify-center text-white">
-                            <i class="bi bi-cloud-check" aria-hidden="true"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Verifiable storage</h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Immutable IPFS archives with programmable retention.</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-3 p-4 bg-white/90 dark:bg-slate-900/60 backdrop-blur-xl rounded-2xl border border-white/30 dark:border-slate-800/60 shadow-card">
-                        <div class="w-9 h-9 bg-gradient-to-br from-purple-500 to-fuchsia-500 rounded-xl flex items-center justify-center text-white">
-                            <i class="bi bi-cpu" aria-hidden="true"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Programmable automation</h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Trigger AI workflows and cross-chain actions safely.</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-3 p-4 bg-white/90 dark:bg-slate-900/60 backdrop-blur-xl rounded-2xl border border-white/30 dark:border-slate-800/60 shadow-card">
-                        <div class="w-9 h-9 bg-gradient-to-br from-emerald-500 to-green-500 rounded-xl flex items-center justify-center text-white">
-                            <i class="bi bi-shield-lock" aria-hidden="true"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Enterprise-grade security</h3>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Hardware signatures, per-device keys, and audit trails.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="flex flex-col sm:flex-row gap-4 pt-4 justify-center lg:justify-start animate-fade-in-up animate-delay-500">
-                <a href="https://node.cyberfly.io/files?cid=bagaaiera7ggi35jy6tuckbxctbkjuozkcxd33kvfuoc2jc4hp5sxogyez73a"
-                    class="hero-btn-primary group inline-flex items-center justify-center gap-3 px-8 py-4 text-white font-semibold rounded-2xl transform hover:scale-105 transition-all duration-300 focus-ring w-full sm:w-auto"
-                         target="_blank" rel="noopener noreferrer">
-                        <i class="bi bi-rocket-takeoff-fill text-lg group-hover:animate-bounce" aria-hidden="true"></i>
-                        <span class="text-base">Launch Wallet</span>
-                    </a>
-                <a href="https://docs.cyberfly.io/" target="_blank" rel="noopener noreferrer"
-                    class="group inline-flex items-center justify-center gap-3 px-8 py-4 bg-white/90 dark:bg-slate-800/90 backdrop-blur-xl text-slate-900 dark:text-white font-semibold rounded-2xl border-2 border-slate-200/50 dark:border-slate-700/50 hover:border-brand-300 dark:hover:border-brand-600 hover:shadow-premium transition-all duration-300 focus-ring w-full sm:w-auto">
-                        <i class="bi bi-journal-text text-lg group-hover:rotate-12 transition-transform" aria-hidden="true"></i>
-                        <span class="text-base">Read the Docs</span>
-                    </a>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-6 animate-fade-in-up animate-delay-600">
-                                <div class="rounded-2xl p-4 bg-white/80 dark:bg-slate-900/50 border border-white/30 dark:border-slate-800/60 shadow-card text-center sm:text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-premium">
-                        <p class="text-3xl font-bold text-slate-900 dark:text-white">500+</p>
-                        <p class="mt-1 text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">Devices orchestrated</p>
-                    </div>
-                                <div class="rounded-2xl p-4 bg-white/80 dark:bg-slate-900/50 border border-white/30 dark:border-slate-800/60 shadow-card text-center sm:text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-premium">
-                        <p class="text-3xl font-bold text-slate-900 dark:text-white">1.2M</p>
-                        <p class="mt-1 text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">Packets secured daily</p>
-                    </div>
-                                <div class="rounded-2xl p-4 bg-white/80 dark:bg-slate-900/50 border border-white/30 dark:border-slate-800/60 shadow-card text-center sm:text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-premium">
-                        <p class="text-3xl font-bold text-slate-900 dark:text-white">24+</p>
-                        <p class="mt-1 text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">Integrations &amp; SDKs</p>
-                    </div>
-                                <div class="rounded-2xl p-4 bg-white/80 dark:bg-slate-900/50 border border-white/30 dark:border-slate-800/60 shadow-card text-center sm:text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-premium">
-                        <p class="text-3xl font-bold text-slate-900 dark:text-white">6</p>
-                        <p class="mt-1 text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">Continents supported</p>
-                    </div>
-                </div>
-                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-4 text-slate-500 dark:text-slate-400 text-sm animate-fade-in-up animate-delay-700">
-                    <i class="bi bi-hexagon-fill text-brand-500" aria-hidden="true"></i>
-                    <span>Trusted by Kadena ecosystem builders, Helium pioneers, and open-source device teams.</span>
-                </div>
-            </div>
-
-            <!-- Image Column -->
-            <div class="relative animate-slide-in-right animate-delay-400">
-                <div class="relative">
-                    <div class="absolute inset-0 bg-gradient-to-br from-brand-500/10 via-transparent to-accent-500/10 blur-3xl"></div>
-                    <div class="relative z-10 rounded-3xl bg-white/80 dark:bg-slate-900/60 backdrop-blur-2xl border border-white/30 dark:border-slate-800/60 shadow-premium p-6">
-                        <img src="https://cyberfly.io/assets/images/cbg2.svg" alt="Cyberfly platform illustration" class="w-full h-auto drop-shadow-2xl" loading="eager" decoding="async" fetchpriority="high">
-                    </div>
-                    <div class="absolute -top-12 right-4 w-60 bg-white/95 dark:bg-slate-900/90 backdrop-blur-xl border border-white/30 dark:border-slate-800/70 rounded-2xl shadow-xl p-5 animate-float-elegant hidden sm:block">
-                        <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 bg-gradient-to-br from-brand-500 to-brand-600 rounded-xl flex items-center justify-center text-white shadow-lg">
-                                <i class="bi bi-shield-check" aria-hidden="true"></i>
-                            </div>
-                            <div>
-                                <p class="text-xs uppercase tracking-[0.3em] text-slate-400">uptime</p>
-                                <p class="text-xl font-bold text-slate-900 dark:text-white">99.9%</p>
-                            </div>
-                        </div>
-                        <p class="mt-3 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Automated failover across incentivized storage nodes.</p>
-                    </div>
-                    <div class="absolute -bottom-12 left-0 w-64 hidden sm:block">
-                        <div class="bg-gradient-to-r from-brand-500/40 to-accent-500/40 rounded-3xl p-[1px]">
-                            <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-white/20 dark:border-slate-800/70 rounded-3xl p-5 shadow-xl">
-                                <div class="flex items-center justify-between">
-                                    <div>
-                                        <p class="text-sm font-semibold text-slate-900 dark:text-white">Live Telemetry</p>
-                                        <p class="text-xs text-slate-500 dark:text-slate-400">Updated every 2s</p>
-                                    </div>
-                                    <div class="w-10 h-10 bg-gradient-to-br from-accent-500 to-brand-500 rounded-xl flex items-center justify-center text-white shadow-lg">
-                                        <i class="bi bi-graph-up" aria-hidden="true"></i>
-                                    </div>
-                                </div>
-                                <div class="mt-4 space-y-2 text-xs text-slate-600 dark:text-slate-400">
-                                    <div class="flex items-center justify-between">
-                                        <span>Packets today</span>
-                                        <span class="font-semibold text-slate-900 dark:text-white">1.2M</span>
-                                    </div>
-                                    <div class="flex items-center justify-between">
-                                        <span>Nodes online</span>
-                                        <span class="font-semibold text-slate-900 dark:text-white">142</span>
-                                    </div>
-                                    <div class="flex items-center justify-between">
-                                        <span>Avg. latency</span>
-                                        <span class="font-semibold text-slate-900 dark:text-white">42ms</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="absolute -top-6 -left-6 w-24 h-24 bg-gradient-to-br from-accent-500/30 to-purple-500/30 rounded-full blur-2xl animate-pulse"></div>
-                    <div class="absolute -bottom-20 right-6 w-32 h-32 bg-gradient-to-br from-brand-500/20 to-emerald-500/20 rounded-full blur-2xl animate-pulse" style="animation-delay: 1.5s;"></div>
-                </div>
-            </div>
-    </div>
-  </div>
-</section>
-
-        <!-- FEATURES SECTION -->
-<section id="features" class="py-16 md:py-20 bg-gradient-to-br from-slate-50/30 via-white to-slate-100/30 dark:from-slate-900/30 dark:via-slate-800/20 dark:to-slate-900/30 relative overflow-hidden">
-  <div class="absolute inset-0">
-    <div class="absolute top-0 left-1/4 w-64 h-64 bg-gradient-to-br from-brand-500/5 to-purple-500/5 rounded-full blur-3xl"></div>
-    <div class="absolute bottom-0 right-1/4 w-64 h-64 bg-gradient-to-br from-accent-500/5 to-cyan-500/5 rounded-full blur-3xl"></div>
-  </div>
-    <div class="relative z-10 container mx-auto px-4 sm:px-6">
-        <div class="text-center max-w-4xl mx-auto mb-12 space-y-4">
-            <div class="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-brand-50 to-accent-50 dark:from-brand-950/50 dark:to-accent-950/50 border border-brand-200/50 dark:border-brand-800/50 rounded-full text-brand-700 dark:text-brand-300 font-semibold text-xs shadow-card">
-                <i class="bi bi-stars text-base" aria-hidden="true"></i>
-                Platform pillars
-            </div>
-            <h2 class="text-3xl md:text-4xl font-black leading-tight">
-                Everything you need to launch Web3-ready devices
-            </h2>
-            <p class="text-lg md:text-xl text-slate-600 dark:text-slate-300 leading-relaxed font-light max-w-3xl mx-auto">
-                Cyberfly IO unifies wallets, device orchestration, storage, and automation into one cohesive experience so your team can focus on outcomes, not glue code.
-            </p>
-        </div>
-        <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-8">
-            <article class="group relative lg:col-span-2 xl:col-span-2 p-8 lg:p-10 bg-white/90 dark:bg-slate-900/70 backdrop-blur-2xl rounded-3xl border border-white/30 dark:border-slate-800/60 shadow-premium overflow-hidden">
-                <div class="absolute inset-0 bg-gradient-to-br from-brand-500/10 via-transparent to-accent-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                <div class="relative z-10 flex flex-col md:flex-row gap-8 md:gap-12 items-start">
-                    <div class="space-y-5 max-w-xl">
-                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50/70 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 text-xs font-semibold uppercase tracking-wide">
-                            <i class="bi bi-layers text-sm" aria-hidden="true"></i>
-                            Unified stack
-                        </span>
-                        <h3 class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white">All-in-one operations cockpit</h3>
-                        <p class="text-base md:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">Coordinate wallets, devices, and decentralized storage from a single pane of glass with granular controls and real-time observability.</p>
-                        <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
-                            <li class="flex items-start gap-3">
-                                <i class="bi bi-check-circle-fill text-brand-500 mt-0.5" aria-hidden="true"></i>
-                                <span>Role-based workspaces for ops, developers, and auditors.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <i class="bi bi-check-circle-fill text-brand-500 mt-0.5" aria-hidden="true"></i>
-                                <span>Modular APIs with REST, WebSocket, and GraphQL support.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <i class="bi bi-check-circle-fill text-brand-500 mt-0.5" aria-hidden="true"></i>
-                                <span>Built-in compliance toolkit with exportable attestations.</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="flex flex-col gap-5 w-full md:w-auto">
-                        <div class="rounded-2xl border border-white/40 dark:border-slate-800/60 bg-white/80 dark:bg-slate-900/70 backdrop-blur-xl shadow-card px-6 py-5">
-                            <p class="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">Recent activity</p>
-                            <div class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
-                                <div class="flex items-center justify-between">
-                                    <span>Devices onboarded</span>
-                                    <span class="font-semibold text-slate-900 dark:text-white">+42</span>
-                                </div>
-                                <div class="flex items-center justify-between">
-                                    <span>Data pinned</span>
-                                    <span class="font-semibold text-slate-900 dark:text-white">318 GB</span>
-                                </div>
-                                <div class="flex items-center justify-between">
-                                    <span>Automations running</span>
-                                    <span class="font-semibold text-slate-900 dark:text-white">87</span>
-                                </div>
-                            </div>
-                        </div>
-                        <a href="#capabilities" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-brand-500 to-accent-500 text-white font-semibold shadow-premium hover:shadow-xl transition-all duration-300 focus-ring">
-                            Explore architecture
-                            <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-                        </a>
-                    </div>
-                </div>
-            </article>
-            <article class="group relative p-6 bg-white/90 dark:bg-slate-900/60 backdrop-blur-xl rounded-2xl border border-white/30 dark:border-slate-800/60 shadow-card hover:shadow-premium transition-all duration-300 hover:-translate-y-2 xl:col-span-1">
-                <div class="w-12 h-12 bg-gradient-to-br from-brand-500 to-brand-600 rounded-xl flex items-center justify-center text-white shadow-lg mb-5">
-                    <i class="bi bi-wallet2 text-xl" aria-hidden="true"></i>
-                </div>
-                <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-3">Cyberfly Wallet Suite</h3>
-                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Custody-free wallets with web, mobile, and CLI tooling for multi-sign operations and hardware-backed authorizations.</p>
-                <div class="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-brand-600 dark:text-brand-400">
-                    <i class="bi bi-tools" aria-hidden="true"></i>
-                    SDKs &amp; APIs
-                </div>
-            </article>
-            <article class="group relative p-6 bg-white/90 dark:bg-slate-900/60 backdrop-blur-xl rounded-2xl border border-white/30 dark:border-slate-800/60 shadow-card hover:shadow-premium transition-all duration-300 hover:-translate-y-2 xl:col-span-1">
-                <div class="w-12 h-12 bg-gradient-to-br from-accent-500 to-cyan-500 rounded-xl flex items-center justify-center text-white shadow-lg mb-5">
-                    <i class="bi bi-hdd-network text-xl" aria-hidden="true"></i>
-                </div>
-                <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-3">Decentralized Storage Fabric</h3>
-                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">OrbitDB over IPFS, pinned to Kaddex for tamper-proof telemetry and firmware distribution with instant regional recall.</p>
-                <div class="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-accent-600 dark:text-accent-400">
-                    <i class="bi bi-cloud-arrow-down" aria-hidden="true"></i>
-                    IPFS native
-                </div>
-            </article>
-            <article class="group relative p-6 bg-white/90 dark:bg-slate-900/60 backdrop-blur-xl rounded-2xl border border-white/30 dark:border-slate-800/60 shadow-card hover:shadow-premium transition-all duration-300 hover:-translate-y-2 xl:col-span-1">
-                <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-fuchsia-500 rounded-xl flex items-center justify-center text-white shadow-lg mb-5">
-                    <i class="bi bi-lightning-charge-fill text-xl" aria-hidden="true"></i>
-                </div>
-                <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-3">Automation Studio</h3>
-                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">No-code and code-native workflows trigger device, oracle, or payment actions with guardrails and audit logs.</p>
-                <div class="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-purple-500 dark:text-purple-300">
-                    <i class="bi bi-diagram-3" aria-hidden="true"></i>
-                    Flows &amp; rules
-                </div>
-            </article>
-            <article class="group relative p-6 bg-white/90 dark:bg-slate-900/60 backdrop-blur-xl rounded-2xl border border-white/30 dark:border-slate-800/60 shadow-card hover:shadow-premium transition-all duration-300 hover:-translate-y-2 xl:col-span-1">
-                <div class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-green-500 rounded-xl flex items-center justify-center text-white shadow-lg mb-5">
-                    <i class="bi bi-activity text-xl" aria-hidden="true"></i>
-                </div>
-                <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-3">Observability &amp; Alerts</h3>
-                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Streaming analytics, anomaly detection, and integrations with PagerDuty, Slack, and custom webhooks.</p>
-                <div class="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-emerald-500 dark:text-emerald-300">
-                    <i class="bi bi-broadcast" aria-hidden="true"></i>
-                    Always-on
-                </div>
-            </article>
-        </div>
-  </div>
-</section>
-
-        <!-- Enhanced Capabilities Section -->
-        <section id="capabilities" class="py-12 md:py-16">
-            <div class="container mx-auto px-4 sm:px-6">
-                <div class="text-center max-w-4xl mx-auto mb-12 space-y-4">
-                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-brand-50 dark:bg-brand-950/50 border border-brand-200 dark:border-brand-800 rounded-full text-brand-700 dark:text-brand-300 font-medium text-xs">
-                        Platform Capabilities
-                    </div>
-                    <h2 class="text-3xl md:text-4xl font-bold">Composable architecture, end to end</h2>
-                    <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
-                        Orchestrate every layer of your IoT stack—from device onboarding to decentralized data pipelines and automation—with opinionated defaults and developer freedom.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
-                    <article class="group relative p-8 bg-white/90 dark:bg-slate-900/60 backdrop-blur-2xl rounded-3xl border border-white/30 dark:border-slate-800/60 shadow-card hover:shadow-premium transition-all duration-300 hover:-translate-y-1.5">
-                        <div class="flex items-start gap-4">
-                            <div class="w-14 h-14 bg-gradient-to-br from-brand-500 to-brand-600 rounded-2xl flex items-center justify-center text-white shadow-lg">
-                                <i class="bi bi-gear-wide-connected text-2xl" aria-hidden="true"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Device Lifecycle</h3>
-                                <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Provision, monitor, and update hardware securely across the globe.</p>
-                            </div>
-                        </div>
-                        <ul class="mt-6 space-y-3 text-sm text-slate-600 dark:text-slate-300">
-                            <li class="flex items-start gap-3 bg-white/80 dark:bg-slate-900/70 border border-white/30 dark:border-slate-800/60 rounded-2xl p-3">
-                                <i class="bi bi-check-lg text-brand-500 mt-0.5" aria-hidden="true"></i>
-                                <span>Multi-protocol connectivity across MQTT, HTTP, and WebSockets.</span>
-                            </li>
-                            <li class="flex items-start gap-3 bg-white/80 dark:bg-slate-900/70 border border-white/30 dark:border-slate-800/60 rounded-2xl p-3">
-                                <i class="bi bi-check-lg text-brand-500 mt-0.5" aria-hidden="true"></i>
-                                <span>Self-service or UI-driven registration with automated credential issuance.</span>
-                            </li>
-                            <li class="flex items-start gap-3 bg-white/80 dark:bg-slate-900/70 border border-white/30 dark:border-slate-800/60 rounded-2xl p-3">
-                                <i class="bi bi-check-lg text-brand-500 mt-0.5" aria-hidden="true"></i>
-                                <span>OTA firmware orchestration, rollback safeguards, and staged rollouts.</span>
-                            </li>
-                            <li class="flex items-start gap-3 bg-white/80 dark:bg-slate-900/70 border border-white/30 dark:border-slate-800/60 rounded-2xl p-3">
-                                <i class="bi bi-check-lg text-brand-500 mt-0.5" aria-hidden="true"></i>
-                                <span>Captive portal tooling for zero-touch Wi-Fi and network provisioning.</span>
-                            </li>
-                        </ul>
-                        <div class="mt-6 flex flex-wrap gap-2 text-xs font-semibold text-brand-600 dark:text-brand-400">
-                            <span class="px-3 py-1 rounded-full bg-brand-50/80 dark:bg-brand-900/40">Lifecycle</span>
-                            <span class="px-3 py-1 rounded-full bg-brand-50/80 dark:bg-brand-900/40">Fleet ops</span>
-                        </div>
-                    </article>
-
-                    <article class="group relative p-8 bg-white/90 dark:bg-slate-900/60 backdrop-blur-2xl rounded-3xl border border-white/30 dark:border-slate-800/60 shadow-card hover:shadow-premium transition-all duration-300 hover:-translate-y-1.5">
-                        <div class="flex items-start gap-4">
-                            <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center text-white shadow-lg">
-                                <i class="bi bi-database-check text-2xl" aria-hidden="true"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Data Fabric</h3>
-                                <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Stream, persist, and query telemetry with redundancy and verifiability.</p>
-                            </div>
-                        </div>
-                        <ul class="mt-6 space-y-3 text-sm text-slate-600 dark:text-slate-300">
-                            <li class="flex items-start gap-3 bg-white/80 dark:bg-slate-900/70 border border-white/30 dark:border-slate-800/60 rounded-2xl p-3">
-                                <i class="bi bi-check-lg text-purple-500 mt-0.5" aria-hidden="true"></i>
-                                <span>Hybrid persistence with Redis edge cache and OrbitDB/IPFS archival.</span>
-                            </li>
-                            <li class="flex items-start gap-3 bg-white/80 dark:bg-slate-900/70 border border-white/30 dark:border-slate-800/60 rounded-2xl p-3">
-                                <i class="bi bi-check-lg text-purple-500 mt-0.5" aria-hidden="true"></i>
-                                <span>Time-series query APIs with retention policies and data residency controls.</span>
-                            </li>
-                            <li class="flex items-start gap-3 bg-white/80 dark:bg-slate-900/70 border border-white/30 dark:border-slate-800/60 rounded-2xl p-3">
-                                <i class="bi bi-check-lg text-purple-500 mt-0.5" aria-hidden="true"></i>
-                                <span>Real-time anomaly detection with configurable thresholds and ML hooks.</span>
-                            </li>
-                            <li class="flex items-start gap-3 bg-white/80 dark:bg-slate-900/70 border border-white/30 dark:border-slate-800/60 rounded-2xl p-3">
-                                <i class="bi bi-check-lg text-purple-500 mt-0.5" aria-hidden="true"></i>
-                                <span>Edge and cloud execution layers for localized decision making.</span>
-                            </li>
-                        </ul>
-                        <div class="mt-6 flex flex-wrap gap-2 text-xs font-semibold text-purple-500 dark:text-purple-300">
-                            <span class="px-3 py-1 rounded-full bg-purple-100/70 dark:bg-purple-900/30">Data</span>
-                            <span class="px-3 py-1 rounded-full bg-purple-100/70 dark:bg-purple-900/30">Analytics</span>
-                        </div>
-                    </article>
-
-                    <article class="group relative p-8 bg-white/90 dark:bg-slate-900/60 backdrop-blur-2xl rounded-3xl border border-white/30 dark:border-slate-800/60 shadow-card hover:shadow-premium transition-all duration-300 hover:-translate-y-1.5">
-                        <div class="flex items-start gap-4">
-                            <div class="w-14 h-14 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-2xl flex items-center justify-center text-white shadow-lg">
-                                <i class="bi bi-lightning-charge text-2xl" aria-hidden="true"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Automation &amp; Workflows</h3>
-                                <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Blend low-code builders and programmable hooks to react instantly.</p>
-                            </div>
-                        </div>
-                        <ul class="mt-6 space-y-3 text-sm text-slate-600 dark:text-slate-300">
-                            <li class="flex items-start gap-3 bg-white/80 dark:bg-slate-900/70 border border-white/30 dark:border-slate-800/60 rounded-2xl p-3">
-                                <i class="bi bi-check-lg text-emerald-500 mt-0.5" aria-hidden="true"></i>
-                                <span>Drag-and-drop orchestration for device, storage, and payment steps.</span>
-                            </li>
-                            <li class="flex items-start gap-3 bg-white/80 dark:bg-slate-900/70 border border-white/30 dark:border-slate-800/60 rounded-2xl p-3">
-                                <i class="bi bi-check-lg text-emerald-500 mt-0.5" aria-hidden="true"></i>
-                                <span>Event-driven triggers with condition builders and debounce controls.</span>
-                            </li>
-                            <li class="flex items-start gap-3 bg-white/80 dark:bg-slate-900/70 border border-white/30 dark:border-slate-800/60 rounded-2xl p-3">
-                                <i class="bi bi-check-lg text-emerald-500 mt-0.5" aria-hidden="true"></i>
-                                <span>Native webhook integrations plus signing keys for third-party services.</span>
-                            </li>
-                            <li class="flex items-start gap-3 bg-white/80 dark:bg-slate-900/70 border border-white/30 dark:border-slate-800/60 rounded-2xl p-3">
-                                <i class="bi bi-check-lg text-emerald-500 mt-0.5" aria-hidden="true"></i>
-                                <span>AI assistance for predictive maintenance and intelligent routing.</span>
-                            </li>
-                        </ul>
-                        <div class="mt-6 flex flex-wrap gap-2 text-xs font-semibold text-emerald-500 dark:text-emerald-300">
-                            <span class="px-3 py-1 rounded-full bg-emerald-100/70 dark:bg-emerald-900/30">Automation</span>
-                            <span class="px-3 py-1 rounded-full bg-emerald-100/70 dark:bg-emerald-900/30">AI-ready</span>
-                        </div>
-                    </article>
-
-                    <article class="group relative p-8 bg-white/90 dark:bg-slate-900/60 backdrop-blur-2xl rounded-3xl border border-white/30 dark:border-slate-800/60 shadow-card hover:shadow-premium transition-all duration-300 hover:-translate-y-1.5">
-                        <div class="flex items-start gap-4">
-                            <div class="w-14 h-14 bg-gradient-to-br from-red-500 to-red-600 rounded-2xl flex items-center justify-center text-white shadow-lg">
-                                <i class="bi bi-shield-lock text-2xl" aria-hidden="true"></i>
-                            </div>
-                            <div>
-                                <h3 class="text-2xl font-bold text-slate-900 dark:text-white">Security &amp; Developer Tooling</h3>
-                                <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Protect every transaction while empowering builders to ship fast.</p>
-                            </div>
-                        </div>
-                        <ul class="mt-6 space-y-3 text-sm text-slate-600 dark:text-slate-300">
-                            <li class="flex items-start gap-3 bg-white/80 dark:bg-slate-900/70 border border-white/30 dark:border-slate-800/60 rounded-2xl p-3">
-                                <i class="bi bi-check-lg text-red-500 mt-0.5" aria-hidden="true"></i>
-                                <span>Per-device keys, encrypted channels, and attestations for every payload.</span>
-                            </li>
-                            <li class="flex items-start gap-3 bg-white/80 dark:bg-slate-900/70 border border-white/30 dark:border-slate-800/60 rounded-2xl p-3">
-                                <i class="bi bi-check-lg text-red-500 mt-0.5" aria-hidden="true"></i>
-                                <span>Policy engine with audit-ready logs and full SIEM export.</span>
-                            </li>
-                            <li class="flex items-start gap-3 bg-white/80 dark:bg-slate-900/70 border border-white/30 dark:border-slate-800/60 rounded-2xl p-3">
-                                <i class="bi bi-check-lg text-red-500 mt-0.5" aria-hidden="true"></i>
-                                <span>Language SDKs for MicroPython, Arduino, Rust, and TypeScript.</span>
-                            </li>
-                            <li class="flex items-start gap-3 bg-white/80 dark:bg-slate-900/70 border border-white/30 dark:border-slate-800/60 rounded-2xl p-3">
-                                <i class="bi bi-check-lg text-red-500 mt-0.5" aria-hidden="true"></i>
-                                <span>REST, WebSocket, and CLI tooling with signed transactions.</span>
-                            </li>
-                        </ul>
-                        <div class="mt-6 flex flex-wrap gap-2 text-xs font-semibold text-red-500 dark:text-red-300">
-                            <span class="px-3 py-1 rounded-full bg-red-100/70 dark:bg-red-900/30">Security</span>
-                            <span class="px-3 py-1 rounded-full bg-red-100/70 dark:bg-red-900/30">Developer</span>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Enhanced Token Section -->
-        <section id="token" class="py-12 md:py-16 bg-slate-50/50 dark:bg-slate-900/30">
-            <div class="container mx-auto px-4 sm:px-6">
-                <div class="grid lg:grid-cols-2 gap-12 items-center">
-                    <div class="order-2 lg:order-1 space-y-8">
-                        <div class="space-y-4">
-                            <div class="inline-flex items-center gap-2 px-4 py-2 bg-brand-50 dark:bg-brand-950/50 border border-brand-200 dark:border-brand-800 rounded-full text-brand-700 dark:text-brand-300 font-medium text-xs">
-                                Token &amp; Utility
-                            </div>
-                            <h2 class="text-3xl md:text-4xl font-bold leading-tight">
-                                <span class="text-brand-600">CFLY</span> powers the Cyberfly economy
-                            </h2>
-                            <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
-                                Access devices, automate operations, and reward the community with a single token engineered for sustainable growth and aligned incentives.
-                            </p>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                            <div class="rounded-2xl p-4 bg-white/90 dark:bg-slate-900/60 border border-white/30 dark:border-slate-800/60 shadow-card text-center sm:text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-premium">
-                                <p class="text-2xl font-bold text-slate-900 dark:text-white">100M</p>
-                                <p class="mt-1 text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">Total supply (fixed)</p>
-                            </div>
-                            <div class="rounded-2xl p-4 bg-white/90 dark:bg-slate-900/60 border border-white/30 dark:border-slate-800/60 shadow-card text-center sm:text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-premium">
-                                <p class="text-2xl font-bold text-slate-900 dark:text-white">40%</p>
-                                <p class="mt-1 text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">Node incentives</p>
-                            </div>
-                            <div class="rounded-2xl p-4 bg-white/90 dark:bg-slate-900/60 border border-white/30 dark:border-slate-800/60 shadow-card text-center sm:text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-premium">
-                                <p class="text-2xl font-bold text-slate-900 dark:text-white">20%</p>
-                                <p class="mt-1 text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">DEX liquidity</p>
-                            </div>
-                            <div class="rounded-2xl p-4 bg-white/90 dark:bg-slate-900/60 border border-white/30 dark:border-slate-800/60 shadow-card text-center sm:text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-premium">
-                                <p class="text-2xl font-bold text-slate-900 dark:text-white">14%</p>
-                                <p class="mt-1 text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">Team (locked)</p>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <article class="group relative p-5 bg-white/90 dark:bg-slate-900/60 backdrop-blur-xl rounded-2xl border border-white/30 dark:border-slate-800/60 shadow-card">
-                                <div class="flex items-center gap-3 mb-3">
-                                    <div class="w-10 h-10 bg-gradient-to-br from-brand-500 to-brand-600 rounded-xl flex items-center justify-center text-white shadow-lg">
-                                        <i class="bi bi-cpu" aria-hidden="true"></i>
-                                    </div>
-                                    <h4 class="text-lg font-semibold text-slate-900 dark:text-white">Device access credits</h4>
-                                </div>
-                                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Onboard hardware, sign firmware, and maintain secure communication using CFLY-backed credentials and quotas.</p>
-                                <div class="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-brand-600 dark:text-brand-400">
-                                    <i class="bi bi-shield-check" aria-hidden="true"></i>
-                                    Access control
-                                </div>
-                            </article>
-                            <article class="group relative p-5 bg-white/90 dark:bg-slate-900/60 backdrop-blur-xl rounded-2xl border border-white/30 dark:border-slate-800/60 shadow-card">
-                                <div class="flex items-center gap-3 mb-3">
-                                    <div class="w-10 h-10 bg-gradient-to-br from-orange-500 to-red-500 rounded-xl flex items-center justify-center text-white shadow-lg">
-                                        <i class="bi bi-fire" aria-hidden="true"></i>
-                                    </div>
-                                    <h4 class="text-lg font-semibold text-slate-900 dark:text-white">Deflationary flywheel</h4>
-                                </div>
-                                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Protocol fees feed buy-and-burn events while treasury allocations bankroll liquidity and ecosystem grants.</p>
-                                <div class="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-orange-500 dark:text-orange-300">
-                                    <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
-                                    Burn &amp; replenish
-                                </div>
-                            </article>
-                            <article class="group relative p-5 bg-white/90 dark:bg-slate-900/60 backdrop-blur-xl rounded-2xl border border-white/30 dark:border-slate-800/60 shadow-card sm:col-span-2">
-                                <div class="flex items-center gap-3 mb-3">
-                                    <div class="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-500 rounded-xl flex items-center justify-center text-white shadow-lg">
-                                        <i class="bi bi-gift" aria-hidden="true"></i>
-                                    </div>
-                                    <h4 class="text-lg font-semibold text-slate-900 dark:text-white">Onboarding incentives</h4>
-                                </div>
-                                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">First-device waivers, referral rewards, and loyalty multipliers speed adoption for device makers and operators alike.</p>
-                                <div class="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-emerald-500 dark:text-emerald-300">
-                                    <i class="bi bi-people" aria-hidden="true"></i>
-                                    Adoption flywheel
-                                </div>
-                            </article>
-                        </div>
-
-                        <div class="flex flex-wrap gap-3 text-xs font-semibold text-brand-600 dark:text-brand-400">
-                            <span class="px-3 py-1 rounded-full bg-brand-50/80 dark:bg-brand-900/40">Access</span>
-                            <span class="px-3 py-1 rounded-full bg-brand-50/80 dark:bg-brand-900/40">Incentives</span>
-                            <span class="px-3 py-1 rounded-full bg-brand-50/80 dark:bg-brand-900/40">Treasury</span>
-                        </div>
-
-                        <div class="flex flex-col sm:flex-row gap-4 pt-2">
-                            <a href="#tokenomics" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-brand-500 to-accent-500 text-white font-semibold shadow-premium hover:shadow-xl transition-all duration-300 focus-ring w-full sm:w-auto">
-                                View tokenomics
-                                <i class="bi bi-graph-up" aria-hidden="true"></i>
-                            </a>
-                            <a href="https://docs.cyberfly.io/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl border-2 border-slate-200/60 dark:border-slate-700/60 text-slate-900 dark:text-white font-semibold hover:border-brand-300 dark:hover:border-brand-600 hover:shadow-card transition-all duration-300 focus-ring w-full sm:w-auto">
-                                Read token paper
-                                <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
-                            </a>
-                        </div>
-                    </div>
-                    
-                    <div class="order-1 lg:order-2">
-                        <div class="relative">
-                            <div class="absolute inset-0 bg-gradient-to-r from-brand-500/20 to-accent-500/20 rounded-3xl blur-3xl"></div>
-                            <img src="https://cyberfly.io/assets/images/main.svg" alt="CFLY token ecosystem illustration" class="relative w-full h-auto" loading="lazy" decoding="async">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Enhanced Tokenomics Section -->
-        <section id="tokenomics" class="py-12 md:py-16 bg-gradient-to-br from-slate-50/30 via-white to-slate-100/30 dark:from-slate-900/30 dark:via-slate-800/20 dark:to-slate-900/30">
-            <div class="container mx-auto px-4 sm:px-6">
-                <div class="text-center max-w-4xl mx-auto mb-12">
-                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-brand-50 dark:bg-brand-950/50 border border-brand-200 dark:border-brand-800 rounded-full text-brand-700 dark:text-brand-300 font-medium text-xs mb-4">
-                        Token Distribution
-                    </div>
-                    <h2 class="text-3xl md:text-4xl font-bold mb-4">CFLY Tokenomics</h2>
-                    <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
-                        Transparent and sustainable token distribution designed for long-term value creation and community growth.
-                    </p>
-                </div>
-
-                <div class="grid lg:grid-cols-2 gap-12 items-center">
-                    <!-- Pie Chart -->
-                    <div class="order-1 lg:order-1">
-                        <div class="relative">
-                            <div class="absolute inset-0 bg-gradient-to-r from-brand-500/10 to-accent-500/10 rounded-3xl blur-3xl"></div>
-                            <div class="relative bg-white/90 dark:bg-slate-800/90 backdrop-blur-xl rounded-3xl p-4 sm:p-8 shadow-premium border border-slate-200/50 dark:border-slate-700/50 overflow-hidden">
-                                <div class="relative w-full max-w-xs sm:max-w-md mx-auto aspect-square flex items-center justify-center">
-                                    <canvas id="tokenomicsChart" class="max-w-full h-auto"></canvas>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Token Distribution Details -->
-                    <div class="order-2 lg:order-2 space-y-4">
-                        <div class="space-y-4">
-                            <!-- Node Reward -->
-                            <div class="flex items-center justify-between p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-800">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-4 h-4 bg-gradient-to-r from-blue-500 to-blue-600 rounded-full"></div>
-                                    <div>
-                                        <h4 class="font-bold text-slate-900 dark:text-white">Node Reward</h4>
-                                        <p class="text-sm text-slate-600 dark:text-slate-400">40% - Distributed to network participants</p>
-                                    </div>
-                                </div>
-                                <span class="text-lg font-bold text-blue-600">40%</span>
-                            </div>
-
-                            <!-- Liquidity -->
-                            <div class="flex items-center justify-between p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-800">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-4 h-4 bg-gradient-to-r from-green-500 to-green-600 rounded-full"></div>
-                                    <div>
-                                        <h4 class="font-bold text-slate-900 dark:text-white">Liquidity</h4>
-                                        <p class="text-sm text-slate-600 dark:text-slate-400">20% - DEX liquidity provision</p>
-                                    </div>
-                                </div>
-                                <span class="text-lg font-bold text-green-600">20%</span>
-                            </div>
-
-                            <!-- Platform Development -->
-                            <div class="flex items-center justify-between p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-800">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-4 h-4 bg-gradient-to-r from-purple-500 to-purple-600 rounded-full"></div>
-                                    <div>
-                                        <h4 class="font-bold text-slate-900 dark:text-white">Platform Development</h4>
-                                        <p class="text-sm text-slate-600 dark:text-slate-400">10% - Development & reserve fund</p>
-                                    </div>
-                                </div>
-                                <span class="text-lg font-bold text-purple-600">10%</span>
-                            </div>
-
-                            <!-- Initial Burn -->
-                            <div class="flex items-center justify-between p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-800">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-4 h-4 bg-gradient-to-r from-red-500 to-red-600 rounded-full"></div>
-                                    <div>
-                                        <h4 class="font-bold text-slate-900 dark:text-white">Initial Burn</h4>
-                                        <p class="text-sm text-slate-600 dark:text-slate-400">10% - Immediate token burn</p>
-                                    </div>
-                                </div>
-                                <span class="text-lg font-bold text-red-600">10%</span>
-                            </div>
-
-                            <!-- Marketing & Partnership -->
-                            <div class="flex items-center justify-between p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-800">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-4 h-4 bg-gradient-to-r from-orange-500 to-orange-600 rounded-full"></div>
-                                    <div>
-                                        <h4 class="font-bold text-slate-900 dark:text-white">Marketing & Partnership</h4>
-                                        <p class="text-sm text-slate-600 dark:text-slate-400">5% - Growth & partnerships</p>
-                                    </div>
-                                </div>
-                                <span class="text-lg font-bold text-orange-600">5%</span>
-                            </div>
-
-                            <!-- Airdrop -->
-                            <div class="flex items-center justify-between p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-800">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-4 h-4 bg-gradient-to-r from-cyan-500 to-cyan-600 rounded-full"></div>
-                                    <div>
-                                        <h4 class="font-bold text-slate-900 dark:text-white">Airdrop</h4>
-                                        <p class="text-sm text-slate-600 dark:text-slate-400">1% - Community distribution</p>
-                                    </div>
-                                </div>
-                                <span class="text-lg font-bold text-cyan-600">1%</span>
-                            </div>
-
-                            <!-- Team -->
-                            <div class="flex items-center justify-between p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-800">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-4 h-4 bg-gradient-to-r from-indigo-500 to-indigo-600 rounded-full"></div>
-                                    <div>
-                                        <h4 class="font-bold text-slate-900 dark:text-white">Team</h4>
-                                        <p class="text-sm text-slate-600 dark:text-slate-400">14% - Locked until 2026, vested 2 years</p>
-                                    </div>
-                                </div>
-                                <span class="text-lg font-bold text-indigo-600">14%</span>
-                            </div>
-                        </div>
-
-                        <div class="mt-6 p-4 bg-gradient-to-r from-brand-50 to-accent-50 dark:from-brand-950/50 dark:to-accent-950/50 rounded-xl border border-brand-200/50 dark:border-brand-800/50">
-                            <h4 class="font-bold text-slate-900 dark:text-white mb-2">Total Supply</h4>
-                            <p class="text-2xl font-bold text-brand-600 dark:text-brand-400">100,000,000 CFLY</p>
-                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Fixed supply with deflationary mechanisms</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Enhanced Roadmap Section -->
-        <section id="roadmap" class="py-12 md:py-16">
-    <div class="container mx-auto px-4 sm:px-6">
-    <div class="text-center max-w-4xl mx-auto mb-12">
-      <div class="inline-flex items-center gap-2 px-4 py-2 bg-brand-50 dark:bg-brand-950/50 border border-brand-200 dark:border-brand-800 rounded-full text-brand-700 dark:text-brand-300 font-medium text-xs mb-4">
-        Development Roadmap
-      </div>
-      <h2 class="text-3xl md:text-4xl font-bold mb-4">Cyberfly Project Roadmap</h2>
-      <p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
-        Track our progress as we build the future of decentralized IoT, storage, and crypto utility.
-      </p>
-    </div>
-    <div class="relative max-w-4xl mx-auto">
-    <div class="absolute left-8 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-brand-500 via-purple-500 to-emerald-500 roadmap-line"></div>
-      <div class="space-y-8">
-        <!-- 1 -->
-    <div class="relative grid md:grid-cols-2 gap-6 items-center roadmap-item">
-          <div class="md:text-right md:pr-8">
-            <div class="inline-block px-3 py-1 bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300 rounded-full text-xs font-medium mb-3">✓</div>
-            <h3 class="text-xl font-bold mb-2 text-slate-900 dark:text-white">Testnet IoT Platform</h3>
-            <p class="text-slate-600 dark:text-slate-400">Done</p>
-          </div>
-          <div class="hidden md:block"></div>
-                    <div class="absolute left-6 md:left-1/2 -translate-x-1/2 top-6 w-5 h-5 bg-gradient-to-br from-brand-500 to-brand-600 rounded-full shadow-lg border-3 border-white dark:border-slate-900 flex items-center justify-center text-white font-bold text-xs roadmap-bullet">✓</div>
-        </div>
-        <!-- 2 -->
-    <div class="relative grid md:grid-cols-2 gap-8 items-center roadmap-item">
-          <div class="hidden md:block"></div>
-          <div class="md:pl-12">
-            <div class="inline-block px-4 py-2 bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 rounded-full text-sm font-medium mb-4">✓</div>
-            <h3 class="text-2xl font-bold mb-2 text-slate-900 dark:text-white">MicroPython Firmware for ESP32</h3>
-            <p class="text-slate-600 dark:text-slate-400">Done</p>
-          </div>
-                    <div class="absolute left-6 md:left-1/2 -translate-x-1/2 top-8 w-6 h-6 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full shadow-lg border-4 border-white dark:border-slate-900 flex items-center justify-center text-white font-bold roadmap-bullet">✓</div>
-        </div>
-        <!-- 3 -->
-    <div class="relative grid md:grid-cols-2 gap-8 items-center roadmap-item">
-          <div class="md:text-right md:pr-12">
-            <div class="inline-block px-4 py-2 bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 rounded-full text-sm font-medium mb-4">✓</div>
-            <h3 class="text-2xl font-bold mb-2 text-slate-900 dark:text-white">Python Device SDK</h3>
-            <p class="text-slate-600 dark:text-slate-400">Done</p>
-          </div>
-          <div class="hidden md:block"></div>
-                    <div class="absolute left-6 md:left-1/2 -translate-x-1/2 top-8 w-6 h-6 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-full shadow-lg border-4 border-white dark:border-slate-900 flex items-center justify-center text-white font-bold roadmap-bullet">✓</div>
-        </div>
-        <!-- 4 -->
-    <div class="relative grid md:grid-cols-2 gap-8 items-center roadmap-item">
-          <div class="hidden md:block"></div>
-          <div class="md:pl-12">
-            <div class="inline-block px-4 py-2 bg-yellow-100 dark:bg-yellow-900/50 text-yellow-700 dark:text-yellow-300 rounded-full text-sm font-medium mb-4">…</div>
-            <h3 class="text-2xl font-bold mb-2 text-slate-900 dark:text-white">Sensor Library</h3>
-            <p class="text-slate-600 dark:text-slate-400">In Progress</p>
-          </div>
-                    <div class="absolute left-6 md:left-1/2 -translate-x-1/2 top-8 w-6 h-6 bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-full shadow-lg border-4 border-white dark:border-slate-900 flex items-center justify-center text-white font-bold roadmap-bullet">…</div>
-        </div>
-        <!-- 5 -->
-    <div class="relative grid md:grid-cols-2 gap-8 items-center roadmap-item">
-          <div class="md:text-right md:pr-12">
-            <div class="inline-block px-4 py-2 bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300 rounded-full text-sm font-medium mb-4">✓</div>
-            <h3 class="text-2xl font-bold mb-2 text-slate-900 dark:text-white">Storage Node</h3>
-            <p class="text-slate-600 dark:text-slate-400">Done</p>
-          </div>
-          <div class="hidden md:block"></div>
-                    <div class="absolute left-6 md:left-1/2 -translate-x-1/2 top-8 w-6 h-6 bg-gradient-to-br from-brand-500 to-brand-600 rounded-full shadow-lg border-4 border-white dark:border-slate-900 flex items-center justify-center text-white font-bold roadmap-bullet">✓</div>
-        </div>
-        <!-- 6 -->
-    <div class="relative grid md:grid-cols-2 gap-8 items-center roadmap-item">
-          <div class="hidden md:block"></div>
-          <div class="md:pl-12">
-            <div class="inline-block px-4 py-2 bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 rounded-full text-sm font-medium mb-4">✓</div>
-            <h3 class="text-2xl font-bold mb-2 text-slate-900 dark:text-white">Incentivized Node</h3>
-            <p class="text-slate-600 dark:text-slate-400">Done</p>
-          </div>
-                    <div class="absolute left-6 md:left-1/2 -translate-x-1/2 top-8 w-6 h-6 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full shadow-lg border-4 border-white dark:border-slate-900 flex items-center justify-center text-white font-bold roadmap-bullet">✓</div>
-        </div>
-        <!-- 7 -->
-    <div class="relative grid md:grid-cols-2 gap-8 items-center roadmap-item">
-          <div class="md:text-right md:pr-12">
-            <div class="inline-block px-4 py-2 bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 rounded-full text-sm font-medium mb-4">✓</div>
-            <h3 class="text-2xl font-bold mb-2 text-slate-900 dark:text-white">cyberfly.js Node Client</h3>
-            <p class="text-slate-600 dark:text-slate-400">Done</p>
-          </div>
-          <div class="hidden md:block"></div>
-                    <div class="absolute left-6 md:left-1/2 -translate-x-1/2 top-8 w-6 h-6 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-full shadow-lg border-4 border-white dark:border-slate-900 flex items-center justify-center text-white font-bold roadmap-bullet">✓</div>
-        </div>
-        <!-- 8 -->
-    <div class="relative grid md:grid-cols-2 gap-8 items-center roadmap-item">
-          <div class="hidden md:block"></div>
-          <div class="md:pl-12">
-            <div class="inline-block px-4 py-2 bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300 rounded-full text-sm font-medium mb-4">✓</div>
-            <h3 class="text-2xl font-bold mb-2 text-slate-900 dark:text-white">Mobile Crypto Wallet</h3>
-            <p class="text-slate-600 dark:text-slate-400">Done</p>
-          </div>
-                    <div class="absolute left-6 md:left-1/2 -translate-x-1/2 top-8 w-6 h-6 bg-gradient-to-br from-brand-500 to-brand-600 rounded-full shadow-lg border-4 border-white dark:border-slate-900 flex items-center justify-center text-white font-bold roadmap-bullet">✓</div>
-        </div>
-        <!-- 9 -->
-    <div class="relative grid md:grid-cols-2 gap-8 items-center roadmap-item">
-          <div class="md:text-right md:pr-12">
-            <div class="inline-block px-4 py-2 bg-yellow-100 dark:bg-yellow-900/50 text-yellow-700 dark:text-yellow-300 rounded-full text-sm font-medium mb-4">…</div>
-            <h3 class="text-2xl font-bold mb-2 text-slate-900 dark:text-white">Mobile App for IoT Platform</h3>
-            <p class="text-slate-600 dark:text-slate-400">In Progress</p>
-          </div>
-          <div class="hidden md:block"></div>
-                    <div class="absolute left-6 md:left-1/2 -translate-x-1/2 top-8 w-6 h-6 bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-full shadow-lg border-4 border-white dark:border-slate-900 flex items-center justify-center text-white font-bold roadmap-bullet">…</div>
-        </div>
-        <!-- 10 -->
-    <div class="relative grid md:grid-cols-2 gap-8 items-center roadmap-item">
-          <div class="hidden md:block"></div>
-          <div class="md:pl-12">
-            <div class="inline-block px-4 py-2 bg-yellow-100 dark:bg-yellow-900/50 text-yellow-700 dark:text-yellow-300 rounded-full text-sm font-medium mb-4">…</div>
-            <h3 class="text-2xl font-bold mb-2 text-slate-900 dark:text-white">Mainnet IoT Platform</h3>
-            <p class="text-slate-600 dark:text-slate-400">In Progress</p>
-          </div>
-                    <div class="absolute left-6 md:left-1/2 -translate-x-1/2 top-8 w-6 h-6 bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-full shadow-lg border-4 border-white dark:border-slate-900 flex items-center justify-center text-white font-bold roadmap-bullet">…</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-    </main>
-
-    <!-- Enhanced Footer -->
-    <footer class="bg-slate-900 dark:bg-slate-950 text-white">
-    <div class="container mx-auto px-4 sm:px-6 py-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                <div>
-                    <a href="#home" class="flex items-center gap-2 mb-4">
-                        <img src="https://cyberfly.io/assets/images/newlogo.png" alt="Cyberfly IO logo" class="h-8" loading="lazy" decoding="async">
-                        <span class="text-xl font-bold bg-gradient-to-r from-brand-400 to-brand-500 bg-clip-text text-transparent">Cyberfly IO</span>
-                    </a>
-                    <p class="text-slate-400 leading-relaxed mb-4 max-w-lg text-sm">
-                        Building the future of decentralized IoT on the Kadena blockchain. Secure, scalable, and community-driven innovation.
-                    </p>
-                    <div class="flex items-center gap-4 mb-4">
-                        <a href="/privacy_policy.html" class="text-sm text-slate-400 hover:text-brand-400 transition-colors">Privacy Policy</a>
-                    </div>
-                    <p class="text-xs text-slate-500">&copy; 2024 Cyberfly IO. All Rights Reserved.</p>
-                </div>
-
-                <div class="flex justify-center md:justify-end">
-                    <div class="flex space-x-3">
-                        <a aria-label="Telegram" href="https://t.me/cyberflyio" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-slate-800 hover:bg-brand-600 rounded-lg flex items-center justify-center transition-all"><i class="bi bi-telegram text-lg"></i></a>
-                        <a aria-label="Twitter/X" href="https://twitter.com/cyberfly_io" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-slate-800 hover:bg-brand-600 rounded-lg flex items-center justify-center transition-all"><i class="bi bi-twitter-x text-lg"></i></a>
-                        <a aria-label="GitHub" href="https://github.com/cyberfly-io" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-slate-800 hover:bg-brand-600 rounded-lg flex items-center justify-center transition-all"><i class="bi bi-github text-lg"></i></a>
-                        <a aria-label="Discord" href="https://discord.gg/768d9Mjxyp" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-slate-800 hover:bg-brand-600 rounded-lg flex items-center justify-center transition-all"><i class="bi bi-discord text-lg"></i></a>
-                        <a aria-label="Medium" href="https://cyberfly-io.medium.com/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-slate-800 hover:bg-brand-600 rounded-lg flex items-center justify-center transition-all"><i class="bi bi-medium text-lg"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Enhanced Back to Top Button -->
-    <div x-data="{ visible: false }" x-init="window.addEventListener('scroll', () => visible = window.scrollY > 400)" class="fixed bottom-8 right-8 z-50">
-        <a href="#home" x-show="visible" x-transition 
-           class="group inline-flex items-center justify-center w-14 h-14 bg-gradient-to-r from-brand-600 to-brand-700 text-white rounded-2xl shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200">
-            <i class="bi bi-arrow-up text-xl group-hover:-translate-y-0.5 transition-transform" aria-hidden="true"></i>
-            <span class="sr-only">Back to top</span>
-        </a>
-    </div>
-
-    <!-- Tokenomics Pie Chart Script -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const ctx = document.getElementById('tokenomicsChart').getContext('2d');
-            
-            const data = {
-                labels: [
-                    'Node Reward (40%)',
-                    'Liquidity (20%)',
-                    'Platform Development & Reserve (10%)',
-                    'Initial Burn (10%)',
-                    'Team (14%)',
-                    'Marketing & Partnership (5%)',
-                    'Airdrop (1%)'
-                ],
-                datasets: [{
-                    data: [40, 20, 10, 10, 14, 5, 1],
-                    backgroundColor: [
-                        '#6366f1', // Node Reward - Indigo
-                        '#8b5cf6', // Liquidity - Purple
-                        '#06b6d4', // Platform Development - Cyan
-                        '#10b981', // Initial Burn - Emerald
-                        '#f59e0b', // Team - Amber
-                        '#ef4444', // Marketing - Red
-                        '#ec4899'  // Airdrop - Pink
-                    ],
-                    borderColor: [
-                        '#4f46e5',
-                        '#7c3aed',
-                        '#0891b2',
-                        '#059669',
-                        '#d97706',
-                        '#dc2626',
-                        '#db2777'
-                    ],
-                    borderWidth: 2,
-                    hoverBorderWidth: 3,
-                    hoverOffset: 8
-                }]
-            };
-
-            const config = {
-                type: 'doughnut',
-                data: data,
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: {
-                                padding: 20,
-                                usePointStyle: true,
-                                font: {
-                                    size: 12,
-                                    family: 'Inter, sans-serif',
-                                    weight: '500'
-                                },
-                                color: '#64748b'
-                            }
-                        },
-                        tooltip: {
-                            backgroundColor: 'rgba(15, 23, 42, 0.9)',
-                            titleColor: '#f1f5f9',
-                            bodyColor: '#cbd5e1',
-                            borderColor: '#334155',
-                            borderWidth: 1,
-                            cornerRadius: 8,
-                            displayColors: true,
-                            callbacks: {
-                                label: function(context) {
-                                    const label = context.label || '';
-                                    const value = context.parsed || 0;
-                                    return `${label}: ${value}%`;
-                                }
-                            }
-                        }
-                    },
-                    cutout: '60%',
-                    animation: {
-                        animateScale: true,
-                        animateRotate: true,
-                        duration: 2000,
-                        easing: 'easeOutQuart'
-                    }
-                }
-            };
-
-            new Chart(ctx, config);
-        });
-    </script>
-<script 
-  src="https://cdn.qefro.com/widget.js"
-  data-token="wgt_3705c53b-7df9-4fe8-8029-2a3be7148e68"
-  data-endpoint="https://api.qefro.com"
-  data-theme="dark"
-  data-position="bottom-right"
-  data-primary-color="#6366f1"
-  data-welcome-message="Hello! How can I help?"
-  data-workspace-id="e871dc83-edbf-498f-b604-4f106e8b3977">
+  } catch {}
+})();
 </script>
+  <title>CyberFly — Decentralized AI Inference, Compute &amp; Storage</title>
+  <meta name="description" content="Intelligence without centralized infrastructure. Build with distributed AI inference, hardware-isolated compute, peer-to-peer storage, and opt-in edge nodes." />
+  <meta name="theme-color" content="#080D17" />
+  <link rel="canonical" href="https://cyberfly.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CyberFly" />
+  <meta property="og:title" content="CyberFly — Decentralized AI Inference, Compute &amp; Storage" />
+  <meta property="og:description" content="Intelligence without centralized infrastructure. Build with distributed AI inference, hardware-isolated compute, peer-to-peer storage, and opt-in edge nodes." />
+  <meta property="og:url" content="https://cyberfly.io/" />
+  <meta property="og:image" content="https://cyberfly.io/assets/images/website.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CyberFly — Decentralized AI Inference, Compute &amp; Storage" />
+  <meta name="twitter:description" content="Intelligence without centralized infrastructure. Build with distributed AI inference, hardware-isolated compute, peer-to-peer storage, and opt-in edge nodes." />
+  <meta name="twitter:image" content="https://cyberfly.io/assets/images/website.png" />
+  <link rel="icon" type="image/png" href="/assets/images/newlogo.png" />
+  <link rel="apple-touch-icon" href="/assets/images/icons/cyberfly-logo-updated.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="/css/cyberfly.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"CyberFly","url":"https://cyberfly.io/","logo":"https://cyberfly.io/assets/images/icons/cyberfly-logo-updated.png","sameAs":["https://github.com/cyberfly-io","https://t.me/cyberfly_io","https://x.com/cyberfly_io"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"CyberFly","url":"https://cyberfly.io/","description":"Open-source decentralized cloud infrastructure for distributed AI inference, isolated compute, peer-to-peer storage, and edge workloads."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CyberFly Rust Node","applicationCategory":"DeveloperApplication","operatingSystem":"Linux, Android","url":"https://github.com/cyberfly-io/cyberfly-rust-node","description":"Decentralized infrastructure node providing Iroh P2P storage, signed CRDT data streams, local & distributed AI inference, and KVM Firecracker microVM leases."}</script>
+
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/assets/images/newlogo.png" alt="CyberFly" width="30" height="30" />
+        <span>CyberFly</span>
+      </a>
+
+      <nav class="nav-primary" aria-label="Primary">
+        <ul class="nav-list">
+          <li>
+            <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="menu-platform" popovertarget="menu-platform">
+              Platform
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="menu-developers" popovertarget="menu-developers">
+              Developers
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="menu-network" popovertarget="menu-network">
+              Network
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="menu-ecosystem" popovertarget="menu-ecosystem">
+              Ecosystem
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </li>
+          <li><a class="nav-link" href="/pricing/">Pricing</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Color theme: Dark. Click to cycle theme.">
+          <span class="mono" data-theme-label>Dark</span>
+        </button>
+        <a class="btn btn-primary btn-sm nav-desktop-cta" href="/developers/">Start Building</a>
+        <button type="button" class="nav-mobile-trigger" popovertarget="mobile-nav" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="menu-platform" popover="auto" class="nav-dropdown-panel">
+      <a class="nav-dropdown-item" href="/ai/"><strong>Distributed AI Inference</strong><span>LLMs, embeddings, OCR &amp; TTS via unified APIs</span></a>
+      <a class="nav-dropdown-item" href="/compute/"><strong>Isolated Compute</strong><span>Firecracker MicroVMs with Linux KVM isolation</span></a>
+      <a class="nav-dropdown-item" href="/storage/"><strong>P2P Storage</strong><span>Iroh Blobs, signed CRDT streams &amp; Sled KV</span></a>
+      <a class="nav-dropdown-item" href="/edge/"><strong>Mobile &amp; Edge Compute</strong><span>Opt-in Android LiteRT-LM &amp; sensor nodes</span></a>
+      <a class="nav-dropdown-item" href="/models/"><strong>Model Catalog</strong><span>Gemma 4, EmbeddingGemma 2, PP-OCRv5/v6 &amp; TTS</span></a>
+    </div>
+
+    <div id="menu-developers" popover="auto" class="nav-dropdown-panel">
+      <a class="nav-dropdown-item" href="/developers/"><strong>Developer Quickstart</strong><span>REST, GraphQL, SSE streaming &amp; SDK examples</span></a>
+      <a class="nav-dropdown-item" href="/playground/"><strong>Interactive Playground</strong><span>Test endpoints live or preview request payloads</span></a>
+      <a class="nav-dropdown-item" href="/nodes/"><strong>Run a Node</strong><span>Deploy storage, AI inference or compute workers</span></a>
+      <a class="nav-dropdown-item" href="/hardware/"><strong>Hardware &amp; IoT Nodes</strong><span>Raspberry Pi, SBC, dedicated server &amp; Docker setups</span></a>
+    </div>
+
+    <div id="menu-network" popover="auto" class="nav-dropdown-panel">
+      <a class="nav-dropdown-item" href="/network/"><strong>Network Explorer</strong><span>Connect a gateway to inspect peers &amp; capacity</span></a>
+      <a class="nav-dropdown-item" href="/status/"><strong>Network Status</strong><span>Runtime verification &amp; component availability</span></a>
+      <a class="nav-dropdown-item" href="/roadmap/"><strong>Roadmap</strong><span>Delivered phases, active validation &amp; next milestones</span></a>
+    </div>
+
+    <div id="menu-ecosystem" popover="auto" class="nav-dropdown-panel">
+      <a class="nav-dropdown-item" href="/ecosystem/"><strong>Ecosystem Overview</strong><span>Open-source repositories, tools &amp; community</span></a>
+      <a class="nav-dropdown-item" href="/token/"><strong>CFLY Tokenomics</strong><span>Kadena free.cyberfly_token (100M fixed supply)</span></a>
+      <a class="nav-dropdown-item" href="/wallet/"><strong>CyberFly Wallet</strong><span>Web wallet access &amp; balance verification</span></a>
+      <a class="nav-dropdown-item" href="/balance.html"><strong>Token Balance Checker</strong><span>Inspect live Kadena CFLY balances &amp; liquidity</span></a>
+      <a class="nav-dropdown-item" href="/iot/"><strong>IoT &amp; Device Messaging</strong><span>Signed real-time telemetry over P2P pubsub</span></a>
+    </div>
+
+    <div id="mobile-nav" popover="auto" class="mobile-drawer" aria-label="Mobile Navigation">
+      <div class="mobile-drawer-group">
+        <div class="mobile-drawer-label">Platform</div>
+        <div class="mobile-drawer-links">
+          <a href="/ai/">Distributed AI Inference</a>
+          <a href="/compute/">Isolated Compute</a>
+          <a href="/storage/">P2P Storage</a>
+          <a href="/edge/">Mobile &amp; Edge Compute</a>
+          <a href="/models/">Model Catalog</a>
+        </div>
+      </div>
+      <div class="mobile-drawer-group">
+        <div class="mobile-drawer-label">Developers</div>
+        <div class="mobile-drawer-links">
+          <a href="/developers/">API Quickstart</a>
+          <a href="/playground/">Playground</a>
+          <a href="/nodes/">Run a Node</a>
+          <a href="/hardware/">Hardware Requirements</a>
+        </div>
+      </div>
+      <div class="mobile-drawer-group">
+        <div class="mobile-drawer-label">Network &amp; Ecosystem</div>
+        <div class="mobile-drawer-links">
+          <a href="/network/">Network Explorer</a>
+          <a href="/status/">Status</a>
+          <a href="/roadmap/">Roadmap</a>
+          <a href="/pricing/">Pricing</a>
+          <a href="/token/">CFLY Tokenomics</a>
+          <a href="/balance.html">Balance Checker</a>
+          <a href="/wallet/">Wallet</a>
+          <a href="/iot/">IoT &amp; Telemetry</a>
+        </div>
+      </div>
+      <div class="mt-2">
+        <a class="btn btn-primary" style="width:100%" href="/developers/">Start Building</a>
+      </div>
+    </div>
+  </header>
+  <main id="main-content">
+
+    <!-- 1. Hero Section -->
+    <section id="home" class="hero">
+      <div class="container grid-sidebar">
+        <div>
+          <div class="section-eyebrow">
+            <span class="badge badge-available">Open-Source Infrastructure</span>
+            <span>Rust + Iroh QUIC + Firecracker</span>
+          </div>
+          <h1 class="hero-title">Intelligence without centralized infrastructure.</h1>
+          <p class="hero-lead">
+            Build with AI, compute and storage powered by a distributed network of independent devices and servers.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="/developers/">Start Building</a>
+            <a class="btn btn-secondary" href="/nodes/">Run a Node</a>
+            <a class="btn btn-ghost" href="/models/">Explore Models</a>
+          </div>
+          <div class="hero-meta">
+            <span class="hero-meta-item"><strong>HTTP + QUIC</strong> OpenAI-style &amp; P2P RPC</span>
+            <span class="hero-meta-item"><strong>Iroh Blobs</strong> Content-addressed weights</span>
+            <span class="hero-meta-item"><strong>KVM MicroVMs</strong> Tenant-isolated workloads</span>
+          </div>
+        </div>
+
+        <div class="topology-frame">
+          <div class="topology-bar">
+            <span>cyberfly-control-plane // /cyberfly/inference/1</span>
+            <span class="badge badge-preview">Logical Mesh</span>
+          </div>
+          <div class="topology-canvas-wrap">
+            <canvas data-topology-canvas aria-label="Architectural topology schematic connecting gateway scheduler, LLM worker, OCR/TTS worker, Firecracker microVM, Iroh blob storage, and mobile edge"></canvas>
+          </div>
+          <div class="topology-caption">
+            <span>Architectural topology schematic — not live geographic telemetry</span>
+            <a href="/network/">Inspect live nodes &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Capabilities Section -->
+    <section id="features" class="section section-alt">
+      <div id="capabilities" class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Core Capabilities</div>
+          <h2>Four coordinated infrastructure layers on one peer-to-peer fabric.</h2>
+          <p class="section-lead">Deploy an individual role or compose storage, native AI runtimes, and isolated execution on dedicated Linux servers or edge hardware.</p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card">
+            <div class="cluster" style="justify-content:space-between">
+              <div class="card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+              <span class="badge badge-preview">Developer Preview</span>
+            </div>
+            <h3>AI Inference</h3>
+            <p>Distributed chat, embeddings, multilingual OCR, and speech synthesis powered by native <code>llama.cpp</code>, NCNN, and ONNX Runtime backends.</p>
+            <div class="card-footer">
+              <span class="mono" style="font-size:0.78rem;color:var(--text-muted)">/v1/chat, /ocr, /speech</span>
+              <a href="/ai/">Explore &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="cluster" style="justify-content:space-between">
+              <div class="card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m17-6h3m-3 6h3"/></svg>
+              </div>
+              <span class="badge badge-preview">Developer Preview</span>
+            </div>
+            <h3>Isolated Compute</h3>
+            <p>Hardware-virtualized Firecracker MicroVMs over P2P leases with approved SHA-256 kernel and rootfs images, memory/CPU caps, and fail-closed Jailer isolation.</p>
+            <div class="card-footer">
+              <span class="mono" style="font-size:0.78rem;color:var(--text-muted)">/v1/compute/instances</span>
+              <a href="/compute/">Explore &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="cluster" style="justify-content:space-between">
+              <div class="card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 11v8c0 1.66 3.58 3 8 3s8-1.34 8-3v-8"/></svg>
+              </div>
+              <span class="badge badge-available">Available</span>
+            </div>
+            <h3>P2P Storage</h3>
+            <p>Content-addressed Iroh Blobs for verifiable model weights and assets, paired with signed Ed25519 CRDT streams, GraphQL queries, and local Sled persistence.</p>
+            <div class="card-footer">
+              <span class="mono" style="font-size:0.78rem;color:var(--text-muted)">/blobs, /graphql</span>
+              <a href="/storage/">Explore &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="cluster" style="justify-content:space-between">
+              <div class="card-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+              </div>
+              <span class="badge badge-dev">In Development</span>
+            </div>
+            <h3>Mobile &amp; Edge</h3>
+            <p>Policy-gated Android edge nodes with opt-in LiteRT-LM on-device models, battery and thermal safeguards, and real-time signed IoT device telemetry.</p>
+            <div class="card-footer">
+              <span class="mono" style="font-size:0.78rem;color:var(--text-muted)">LiteRT-LM + Discovery v2</span>
+              <a href="/edge/">Explore &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Architecture Pipeline Section -->
+    <section class="section section-grid">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Architecture Pipeline</div>
+          <h2>From REST or GraphQL request to verified node execution.</h2>
+          <p class="section-lead">CyberFly separates developer-facing HTTP interfaces from QUIC peer scheduling, native execution isolation, and cryptographic metering.</p>
+        </div>
+
+        <div class="arch-flow">
+          <div class="arch-layer">
+            <div class="arch-layer-num">01 / APPLICATION APIS</div>
+            <h3>Unified HTTP &amp; Streams</h3>
+            <p style="font-size:0.9rem">OpenAI-compatible JSON + SSE routes under <code>/v1/*</code>, tenant-scoped Bearer keys, idempotent request IDs, and <code>/graphql</code> + WebSocket subscriptions.</p>
+          </div>
+          <div class="arch-layer">
+            <div class="arch-layer-num">02 / CONTROL PLANE</div>
+            <h3>Iroh QUIC Mesh</h3>
+            <p style="font-size:0.9rem">Signed capability advertisements, resource leases, pre-response failover routing, anti-replay sequence counters, and cooperative cancellation.</p>
+          </div>
+          <div class="arch-layer">
+            <div class="arch-layer-num">03 / NATIVE RUNTIMES</div>
+            <h3>Verified Execution</h3>
+            <p style="font-size:0.9rem">Pinned <code>llama.cpp</code> + <code>mtmd</code>, NCNN OCR pipeline, ONNX Runtime TTS, Firecracker KVM MicroVMs, and BLAKE3 Iroh Blobs.</p>
+          </div>
+          <div class="arch-layer">
+            <div class="arch-layer-num">04 / OPERATOR FLEET</div>
+            <h3>Independent Hardware</h3>
+            <p style="font-size:0.9rem">Role-configured Linux servers, ARM single-board computers, and opt-in mobile edge devices returning signed usage receipts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Supported AI Models Section -->
+    <section id="models" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Model Matrix</div>
+          <h2>Curated open-weight models across text, vision, documents, and speech.</h2>
+          <p class="section-lead">Each model is pinned to an upstream repository and served through reproducible quantization profiles.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Model ID</th>
+                <th>Capability</th>
+                <th>Upstream Source</th>
+                <th>Runtime</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>gemma-4-e4b-it</code></td>
+                <td>Instruction chat, reasoning &amp; vision</td>
+                <td><code>unsloth/gemma-4-E4B-it-qat-GGUF</code></td>
+                <td><code>llama.cpp</code> + <code>mtmd</code></td>
+                <td><span class="badge badge-preview">Native Validation</span></td>
+              </tr>
+              <tr>
+                <td><code>embeddinggemma-2</code></td>
+                <td>Dense &amp; Matryoshka retrieval embeddings (128–768d)</td>
+                <td><code>unsloth/embeddinggemma-2-GGUF</code></td>
+                <td><code>llama.cpp</code> + <code>mtmd</code></td>
+                <td><span class="badge badge-preview">Native Validation</span></td>
+              </tr>
+              <tr>
+                <td><code>pp-ocrv5-6-ncnn</code></td>
+                <td>Multilingual OCR (Tamil, Telugu, Hindi, Arabic, English + PDF)</td>
+                <td><code>qefro/pp-OCRv5-6-ncnn</code></td>
+                <td>NCNN C++ / Rust FFI</td>
+                <td><span class="badge badge-preview">Native Validation</span></td>
+              </tr>
+              <tr>
+                <td><code>mithi-tiny</code></td>
+                <td>Tamil + English code-mixed speech synthesis</td>
+                <td><code>Oomni/mithi-tiny</code></td>
+                <td>ONNX Runtime</td>
+                <td><span class="badge badge-preview">Native Validation</span></td>
+              </tr>
+              <tr>
+                <td><code>supertonic-3</code></td>
+                <td>Multilingual fast speech synthesis (<code>M1</code>–<code>F5</code>, auto lang)</td>
+                <td><code>Supertone/supertonic-3</code></td>
+                <td>ONNX Runtime</td>
+                <td><span class="badge badge-preview">Native Validation</span></td>
+              </tr>
+              <tr>
+                <td><code>gemma-4-e2b-it-litert</code></td>
+                <td>Opt-in mobile edge chat &amp; mobile embeddings</td>
+                <td><code>LiteRT-LM</code> (Edge profile)</td>
+                <td>Android / Edge</td>
+                <td><span class="badge badge-dev">In Development</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mt-3 cluster">
+          <a class="btn btn-secondary" href="/models/">View Full Model Catalog</a>
+          <a class="btn btn-ghost" href="/playground/">Open Interactive Playground</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Developer Quickstart Section -->
+    <section id="developers" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Developer Experience</div>
+          <h2>Build with a unified API.</h2>
+          <p class="section-lead">Interact with local gateways or remote peers using familiar HTTP endpoints with tenant-scoped Bearer authentication.</p>
+        </div>
+
+        <div class="code-window" data-tabs>
+          <div class="tab-bar">
+            <div role="tablist" aria-label="API Quickstart Examples">
+              <button role="tab" type="button" id="tab-qs-chat" aria-selected="true" aria-controls="panel-qs-chat" tabindex="0">Chat</button>
+              <button role="tab" type="button" id="tab-qs-emb" aria-selected="false" aria-controls="panel-qs-emb" tabindex="-1">Embeddings</button>
+              <button role="tab" type="button" id="tab-qs-ocr" aria-selected="false" aria-controls="panel-qs-ocr" tabindex="-1">OCR</button>
+              <button role="tab" type="button" id="tab-qs-tts" aria-selected="false" aria-controls="panel-qs-tts" tabindex="-1">TTS</button>
+              <button role="tab" type="button" id="tab-qs-vm" aria-selected="false" aria-controls="panel-qs-vm" tabindex="-1">Compute VM</button>
+              <button role="tab" type="button" id="tab-qs-blob" aria-selected="false" aria-controls="panel-qs-blob" tabindex="-1">Blobs</button>
+            </div>
+            <button type="button" class="copy-btn" data-copy-code>Copy</button>
+          </div>
+
+          <div role="tabpanel" id="panel-qs-chat" aria-labelledby="tab-qs-chat">
+            <pre class="code-pre"><code>curl -X POST https://your-gateway/v1/chat/completions   -H "Authorization: Bearer tenant-a:YOUR_API_SECRET"   -H "Content-Type: application/json"   -d '{
+    "model": "gemma-4-e4b-it",
+    "messages": [{"role": "user", "content": "Explain QUIC peer discovery concisely."}],
+    "max_tokens": 256,
+    "stream": true
+  }'</code></pre>
+          </div>
+          <div role="tabpanel" id="panel-qs-emb" aria-labelledby="tab-qs-emb" hidden="until-found">
+            <pre class="code-pre"><code>curl -X POST https://your-gateway/v1/embeddings   -H "Authorization: Bearer tenant-a:YOUR_API_SECRET"   -H "Content-Type: application/json"   -d '{
+    "model": "embeddinggemma-2",
+    "mode": "document",
+    "dimensions": 512,
+    "input": ["Decentralized inference over Iroh QUIC", "Isolated Firecracker microVMs"]
+  }'</code></pre>
+          </div>
+          <div role="tabpanel" id="panel-qs-ocr" aria-labelledby="tab-qs-ocr" hidden="until-found">
+            <pre class="code-pre"><code>curl -X POST https://your-gateway/v1/ocr   -H "Authorization: Bearer tenant-a:YOUR_API_SECRET"   -H "Content-Type: application/json"   -d '{
+    "model": "pp-ocrv5-6-ncnn",
+    "profile": "v6_small",
+    "language": "ta",
+    "mime_type": "image/png",
+    "data_base64": "&lt;BASE64_IMAGE_OR_PDF&gt;"
+  }'</code></pre>
+          </div>
+          <div role="tabpanel" id="panel-qs-tts" aria-labelledby="tab-qs-tts" hidden="until-found">
+            <pre class="code-pre"><code>curl -X POST https://your-gateway/v1/audio/speech   -H "Authorization: Bearer tenant-a:YOUR_API_SECRET"   -H "Content-Type: application/json"   -d '{
+    "model": "supertonic-3",
+    "voice": "M1",
+    "language": "auto",
+    "response_format": "wav",
+    "input": "Welcome to open distributed infrastructure."
+  }' --output speech.wav</code></pre>
+          </div>
+          <div role="tabpanel" id="panel-qs-vm" aria-labelledby="tab-qs-vm" hidden="until-found">
+            <pre class="code-pre"><code>curl -X POST https://your-gateway/v1/compute/instances   -H "Authorization: Bearer tenant-a:YOUR_API_SECRET"   -H "Content-Type: application/json"   -d '{
+    "vcpu_count": 2,
+    "mem_size_mib": 1024,
+    "disk_quota_mib": 2048,
+    "lease_duration_secs": 900,
+    "kernel_id": "linux-6.1-x86_64",
+    "rootfs_id": "alpine-worker-v1",
+    "allow_outbound_network": false
+  }'</code></pre>
+          </div>
+          <div role="tabpanel" id="panel-qs-blob" aria-labelledby="tab-qs-blob" hidden="until-found">
+            <pre class="code-pre"><code># Upload content-addressed blob and retrieve by BLAKE3 hash
+curl -X POST https://your-gateway/blobs/upload --data-binary @dataset.bin
+curl https://your-gateway/blobs/&lt;BLAKE3_HASH&gt; --output dataset.bin</code></pre>
+          </div>
+        </div>
+
+        <div class="mt-3 cluster">
+          <a class="btn btn-primary" href="/developers/">Read Developer Guide</a>
+          <a class="btn btn-secondary" href="/playground/">Try Interactive Playground</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 & 7. Compute & Storage Deep-Dive Highlights -->
+    <section class="section section-alt">
+      <div class="container grid-2">
+        <article class="card">
+          <div class="section-eyebrow">6 / Hardware Virtualization</div>
+          <h3>Hardware-Isolated MicroVMs without container escape risk.</h3>
+          <p>Compute hosts run approved Firecracker + Jailer workloads on Linux KVM. Operators declare an explicit image catalog hashed by SHA-256 and enforce vCPU, memory, disk quota, lease timeout, and outbound network policies.</p>
+          <ul style="color:var(--text-secondary);padding-left:1.15rem">
+            <li>Fail-closed Jailer enforcement on compute workers</li>
+            <li>Remote provisioning over <code>/cyberfly/compute/1</code> QUIC RPC</li>
+            <li>No raw host filesystem paths accepted from tenant requests</li>
+          </ul>
+          <div class="card-footer">
+            <span class="badge badge-preview">Linux KVM Host Required</span>
+            <a href="/compute/">Compute Architecture &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="section-eyebrow">7 / Verifiable Storage</div>
+          <h3>Content-addressed Iroh Blobs &amp; signed CRDT streams.</h3>
+          <p>Share model checkpoints, datasets, and application artifacts across peers with cryptographic verification. Sled provides fast embedded persistence while signed CRDT streams synchronize lightweight state.</p>
+          <ul style="color:var(--text-secondary);padding-left:1.15rem">
+            <li>Incremental P2P distribution via BLAKE3-verified chunks</li>
+            <li>GraphQL store, StoreMany, Query &amp; WebSocket real-time filters</li>
+            <li>Storage-only node profile with zero AI dependency footprint</li>
+          </ul>
+          <div class="card-footer">
+            <span class="badge badge-available">Production Baseline</span>
+            <a href="/storage/">Storage Layer Details &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8 & 9. Node Operator Overview + Network Transparency -->
+    <section id="nodes" class="section">
+      <div id="network" class="container grid-2">
+        <div class="stack-md">
+          <div class="section-eyebrow">8 / Infrastructure Providers</div>
+          <h2>Operate the role your hardware supports.</h2>
+          <p>Run lightweight storage-only nodes on single-board computers or enable <code>llama.cpp</code>, NCNN, ONNX Runtime, and Firecracker KVM roles on dedicated Linux servers.</p>
+          <div class="cluster">
+            <a class="btn btn-primary" href="/nodes/">Node Operator Guide</a>
+            <a class="btn btn-secondary" href="/hardware/">Hardware Profiles</a>
+          </div>
+        </div>
+
+        <div class="card-elevated stack-md">
+          <div class="section-eyebrow">9 / Network Transparency</div>
+          <h3>Real gateway telemetry — zero synthetic metrics.</h3>
+          <p>CyberFly does not publish fabricated peer counts, artificial TPS claims, or synthetic uptime banners on this website. Inspect health, active slots, and model availability directly from your own gateway or test cluster.</p>
+          <div class="cluster">
+            <a class="btn btn-secondary btn-sm" href="/network/">Open Network Explorer</a>
+            <a class="btn btn-ghost btn-sm" href="/status/">Component Matrix</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 & 11. Roadmap + Preserved Ecosystem & CFLY Token -->
+    <section id="roadmap" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">10 / Delivery Trajectory</div>
+          <h2>Engineering Roadmap</h2>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="badge badge-available">Completed</span>
+            <h3>Control Plane &amp; Hardening</h3>
+            <p>Iroh QUIC mesh, P2P blob distribution, GraphQL &amp; CRDT storage, OpenAI-compatible HTTP routes, SSRF/image-bomb/PDF sandboxing, and idempotent metering.</p>
+          </div>
+          <div class="card">
+            <span class="badge badge-dev">In Progress</span>
+            <h3>Native Linux Acceptance</h3>
+            <p>Native <code>llama.cpp</code>, NCNN OCR, ONNX TTS, KVM Firecracker multi-VM benchmarks on Linux hardware, plus opt-in LiteRT-LM mobile workers.</p>
+          </div>
+          <div class="card">
+            <span class="badge badge-planned">Planned</span>
+            <h3>Public Settlement &amp; Billing</h3>
+            <p>Usage pricing publication after benchmark calibration, automated provider settlement with CFLY token incentives, and expanded region discovery.</p>
+          </div>
+        </div>
+        <div class="mt-3">
+          <a class="btn btn-ghost" href="/roadmap/">View Full Roadmap &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="token" class="section">
+      <div id="tokenomics" class="container grid-sidebar">
+        <div class="stack-md">
+          <div class="section-eyebrow">11 / Network Economy</div>
+          <h2>CFLY Ecosystem &amp; Kadena Integration</h2>
+          <p>While CyberFly prioritizes open infrastructure utility, the existing <code>free.cyberfly_token</code> asset on Kadena <code>mainnet01</code> (100,000,000 fixed supply) underpins node incentives and web wallet tooling.</p>
+          <div class="cluster">
+            <a class="btn btn-secondary" href="/token/">Tokenomics Breakdown</a>
+            <a class="btn btn-ghost" href="/balance.html">Check Balance</a>
+            <a class="btn btn-ghost" href="/wallet/">Web Wallet</a>
+          </div>
+        </div>
+
+        <div class="card-elevated stack-sm">
+          <div class="mono" style="font-size:0.8rem;color:var(--accent)">free.cyberfly_token (Kadena mainnet01)</div>
+          <p style="font-size:0.9rem">Fixed supply: <strong>100,000,000 CFLY</strong> — Node Reward 40% &middot; Liquidity 20% &middot; Team 14% &middot; Platform Dev 10% &middot; Initial Burn 10% &middot; Marketing 5% &middot; Airdrop 1%.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 & 13. Documentation, Community & Final CTA -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header center">
+          <div class="section-eyebrow">One network. Infinite possibilities.</div>
+          <h2>Build on open distributed infrastructure.</h2>
+          <p class="section-lead">Explore the API specification, test workloads in the browser playground, or inspect the Rust node source code on GitHub.</p>
+          <div class="cluster mt-3" style="justify-content:center">
+            <a class="btn btn-primary" href="/developers/">Read API Docs</a>
+            <a class="btn btn-secondary" href="/playground/">Open Playground</a>
+            <a class="btn btn-ghost" href="https://github.com/cyberfly-io/cyberfly-rust-node" rel="noopener">GitHub Source</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="stack-sm">
+          <a class="brand-link" href="/">
+            <img src="/assets/images/newlogo.png" alt="CyberFly" width="28" height="28" />
+            <span>CyberFly</span>
+          </a>
+          <p style="font-size:0.9rem">Open-source decentralized cloud infrastructure for distributed AI inference, isolated compute, P2P storage and edge workloads.</p>
+          <p class="mono" style="font-size:0.78rem;color:var(--text-muted)">One network. Infinite possibilities.</p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Platform</div>
+          <ul class="footer-links">
+            <li><a href="/ai/">AI Inference</a></li>
+            <li><a href="/compute/">Isolated Compute</a></li>
+            <li><a href="/storage/">P2P Storage</a></li>
+            <li><a href="/edge/">Mobile &amp; Edge</a></li>
+            <li><a href="/models/">Model Catalog</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Developers</div>
+          <ul class="footer-links">
+            <li><a href="/developers/">API Reference</a></li>
+            <li><a href="/playground/">Playground</a></li>
+            <li><a href="/nodes/">Run a Node</a></li>
+            <li><a href="/hardware/">Hardware Setup</a></li>
+            <li><a href="https://docs.cyberfly.io" rel="noopener">Documentation</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Network</div>
+          <ul class="footer-links">
+            <li><a href="/network/">Network Explorer</a></li>
+            <li><a href="/status/">System Status</a></li>
+            <li><a href="/roadmap/">Roadmap</a></li>
+            <li><a href="/pricing/">Pricing</a></li>
+            <li><a href="https://github.com/cyberfly-io/cyberfly-rust-node" rel="noopener">GitHub Repository</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Ecosystem</div>
+          <ul class="footer-links">
+            <li><a href="/ecosystem/">Ecosystem Overview</a></li>
+            <li><a href="/token/">CFLY Tokenomics</a></li>
+            <li><a href="/wallet/">Web Wallet</a></li>
+            <li><a href="/balance.html">Balance Checker</a></li>
+            <li><a href="/iot/">IoT &amp; Devices</a></li>
+            <li><a href="/privacy_policy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>CyberFly Open Infrastructure Project</span>
+        <div class="cluster">
+          <a href="https://github.com/cyberfly-io" rel="noopener">GitHub</a>
+          <a href="https://t.me/cyberfly_io" rel="noopener">Telegram</a>
+          <a href="https://x.com/cyberfly_io" rel="noopener">X / Twitter</a>
+          <a href="/llms.txt">llms.txt</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/nav.js" defer></script>
+  <script src="/js/tabs.js" defer></script>
+  <script src="/js/topology.js" defer></script>
+  <script src="https://cdn.qefro.com/widget.js" data-token="wgt_3705c53b-7df9-4fe8-8029-2a3be7148e68" data-workspace="e871dc83-edbf-498f-b604-4f106e8b3977" data-color="#65E4CB" defer></script>
 </body>
 </html>
