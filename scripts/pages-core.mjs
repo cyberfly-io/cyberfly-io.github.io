@@ -4,6 +4,10 @@ import { availability } from "./availability.mjs";
 import { mesh, illustration } from "./diagrams.mjs";
 
 const repo = "https://github.com/cyberfly-io/cyberfly-rust-node";
+const nodeReleases = repo + "/releases";
+const waftRepo = "https://github.com/cyberfly-io/cyberfly-waft";
+const waftReleases = waftRepo + "/releases";
+const dockerHub = "https://hub.docker.com/r/cyberfly/cyberfly_node";
 const docs = repo + "/blob/feat/decentralized-compute-ai-inference/docs/";
 const products = {
   ai: [
@@ -102,7 +106,8 @@ export function buildCorePages() {
       },
     ],
     mainHtml:
-      `<section id="home" class="cloud-hero"><div class="container hero-grid"><div><p class="section-eyebrow">THE DECENTRALIZED CLOUD</p><h1>The cloud<br><em>without</em><br>boundaries.</h1><p class="hero-lead">Run AI, deploy compute, query distributed databases and store data across a peer-to-peer network of independent infrastructure.</p><div class="hero-actions">${button("/developers/", "Start Building", true)}${button("/nodes/", "Run a Node")}</div><div class="hero-links">${link("/developers/", "Explore Documentation")}${link(repo, "View GitHub")}</div></div>${mesh()}</div></section>` +
+      `<section id="home" class="cloud-hero"><div class="container hero-grid"><div><p class="section-eyebrow">THE DECENTRALIZED CLOUD</p><h1>The cloud<br><em>without</em><br>boundaries.</h1><p class="hero-lead">Run AI, deploy compute, query distributed databases and store data across a peer-to-peer network of independent infrastructure.</p><div class="hero-actions">${button("/run-node/", "Run a Node", true)}${button("/developers/", "Start Building")}</div><div class="hero-links">${link("/run-node/#downloads", "Download Binaries")}${link(repo, "View GitHub")}</div></div>${mesh()}</div></section>` +
+      `<div class="stat-strip"><div class="stat-cell"><strong>Iroh QUIC P2P</strong><span>Encrypted peer transport &amp; gossip mesh</span></div><div class="stat-cell"><strong>Rust Native</strong><span>Single binary for server, desktop &amp; edge</span></div><div class="stat-cell"><strong>4 Platforms</strong><span>Linux, macOS, Windows &amp; Android APK</span></div><div class="stat-cell"><strong>100% Open Source</strong><span>Self-host or join the public mesh</span></div></div>` +
       section(
         "Products",
         "Everything you need to build. One distributed network.",
@@ -151,7 +156,7 @@ export function buildCorePages() {
       section(
         "Node participation",
         "Your hardware. Part of the cloud.",
-        `<p>Contribute disk space, serve application data or prepare a Linux host for inference and compute.</p>${button("/nodes/", "Explore node roles")}`,
+        `<p>Contribute disk space, serve application data, join the distributed crawl mesh, or prepare a Linux host for inference and compute.</p><div class="node-cta-strip">${button("/run-node/", "Download &amp; Run a Node", true)}${button("/nodes/", "Explore node roles")}</div>`,
       ) +
       section(
         "Open source",
@@ -175,7 +180,7 @@ export function buildCorePages() {
       section(
         "Get started",
         "Build on open infrastructure.",
-        `<div class="hero-actions">${button("/developers/", "Start Building", true)}${button("/nodes/", "Join the Network")}</div>`,
+        `<div class="hero-actions">${button("/run-node/", "Download &amp; Run a Node", true)}${button("/developers/", "Start Building")}</div>`,
       ),
   });
   page(
@@ -302,12 +307,79 @@ export function buildCorePages() {
 }
 export function buildOperatorPages() {
   page(
+    "run-node",
+    "Run a Node",
+    "Download & run a CyberFly node.",
+    "Join the peer-to-peer network with prebuilt Linux server binaries, Docker images, or the CyberFly Waft desktop and Android apps.",
+    section(
+      "Quick start",
+      "Up and running in three steps.",
+      `<div class="step-list">` +
+        `<div class="step-card"><span class="step-num">01 / DOWNLOAD</span><h3>Grab your platform binary</h3><p>Choose the headless Rust server binary for Linux VPS/bare-metal, or CyberFly Waft for desktop and Android.</p></div>` +
+        `<div class="step-card"><span class="step-num">02 / VERIFY</span><h3>Confirm SHA-256 checksum</h3><p>Every GitHub Release ships with <code>SHA256SUMS.txt</code> so you can verify artifact integrity before running.</p></div>` +
+        `<div class="step-card"><span class="step-num">03 / CONNECT</span><h3>Auto-join the Iroh mesh</h3><p>Start the binary to generate your Ed25519 node identity and join the peer discovery, storage, and crawl gossip topics.</p></div>` +
+      `</div>` +
+      `<div class="node-cta-strip">${button(nodeReleases, "Server Releases (GitHub)", true)}${button(waftReleases, "Desktop &amp; Android Releases")}${button(dockerHub, "Docker Hub")}</div>`,
+      "downloads",
+    ) +
+      section(
+        "Server / Headless Node",
+        "CyberFly Rust Node binaries.",
+        `<p>Built on <code>debian:bookworm</code> for broad Linux GLIBC compatibility with native storage, GraphQL, P2P sync, and the distributed crawl mesh.</p>` +
+        `<div class="download-grid">` +
+          `<div class="download-card"><div class="download-card-head"><h3>Linux x86_64 (amd64)</h3><span class="platform-badge">Server</span></div><p>Prebuilt static-linked native node for Intel/AMD VPS and bare-metal hosts.</p><ul class="download-files"><li>cyberfly-rust-node-linux-amd64</li><li>cyberfly-rust-node-linux-amd64.tar.gz</li><li>SHA256SUMS.txt</li></ul><a class="btn btn-primary btn-sm" href="${nodeReleases}">Download Release</a></div>` +
+          `<div class="download-card"><div class="download-card-head"><h3>Linux ARM64 (aarch64)</h3><span class="platform-badge">ARM</span></div><p>Prebuilt native node for AWS Graviton, Ampere, Raspberry Pi 5, and ARM servers.</p><ul class="download-files"><li>cyberfly-rust-node-linux-arm64</li><li>cyberfly-rust-node-linux-arm64.tar.gz</li><li>SHA256SUMS.txt</li></ul><a class="btn btn-primary btn-sm" href="${nodeReleases}">Download Release</a></div>` +
+        `</div>` +
+        `<pre class="code-pre"><code># 1. Verify downloaded binary checksum
+sha256sum -c SHA256SUMS.txt --ignore-missing
+
+# 2. Extract and run (Linux x86_64 example)
+tar -xzf cyberfly-rust-node-linux-amd64.tar.gz
+chmod +x cyberfly-rust-node-linux-amd64
+./cyberfly-rust-node-linux-amd64</code></pre>` +
+        `<pre class="code-pre"><code># Or run via Docker (multi-arch linux/amd64 + linux/arm64)
+docker run -d --name cyberfly-node --restart unless-stopped \\
+  -p 31000:31000 \\
+  -v cyberfly-data:/data \\
+  cyberfly/cyberfly_node:latest</code></pre>`,
+        "server",
+      ) +
+      section(
+        "Desktop & Mobile App",
+        "CyberFly Waft downloads.",
+        `<p>Lightweight Rust client for laptops, desktops, and Android phones with opt-in resource sharing, local storage, wallet, and zero-regex crawl mesh participation.</p>` +
+        `<div class="download-grid download-grid-4">` +
+          `<div class="download-card"><div class="download-card-head"><h3>Linux</h3><span class="platform-badge">x64</span></div><p>Debian package or portable tarball.</p><ul class="download-files"><li>*.deb</li><li>cyberfly-app-linux-x64.tar.gz</li></ul><a class="btn btn-primary btn-sm" href="${waftReleases}">Download</a></div>` +
+          `<div class="download-card"><div class="download-card-head"><h3>macOS</h3><span class="platform-badge">DMG</span></div><p>Installer disk image and .app zip.</p><ul class="download-files"><li>*.dmg</li><li>cyberfly-app-macos.zip</li></ul><a class="btn btn-primary btn-sm" href="${waftReleases}">Download</a></div>` +
+          `<div class="download-card"><div class="download-card-head"><h3>Windows</h3><span class="platform-badge">x64</span></div><p>MSI, NSIS installer, or portable zip.</p><ul class="download-files"><li>*.msi · *.exe</li><li>cyberfly-app-windows-x64.zip</li></ul><a class="btn btn-primary btn-sm" href="${waftReleases}">Download</a></div>` +
+          `<div class="download-card"><div class="download-card-head"><h3>Android</h3><span class="platform-badge">ARM64</span></div><p>Signed release APK with LiteRT-LM.</p><ul class="download-files"><li>*.apk (arm64-v8a)</li><li>SHA256SUMS.txt</li></ul><a class="btn btn-primary btn-sm" href="${waftReleases}">Download</a></div>` +
+        `</div>` +
+        `<p>Release binaries are published automatically on every <code>v*</code> tag push. <a href="${repo}">cyberfly-rust-node source</a> · <a href="${waftRepo}">cyberfly-waft source</a> · <a href="/nodes/">Node roles &amp; operations</a></p>`,
+        "waft",
+      ) +
+      section(
+        "Build from source",
+        "Compile locally with Cargo.",
+        `<pre class="code-pre"><code>git clone ${repo}.git
+cd cyberfly-rust-node
+cargo build --release --no-default-features
+./target/release/cyberfly-rust-node</code></pre>` +
+        `<p>Check <a href="/hardware/">Hardware Requirements</a> before enabling AI inference or Firecracker KVM microVMs. Always back up your node identity key and data directory before upgrading.</p>`,
+        "source",
+      ),
+  );
+  page(
     "nodes",
     "Node operation",
     "Turn your hardware into cloud infrastructure.",
     "Choose a role that fits your hardware and the acceptance level of its runtime.",
     section(
-      "Roles",
+      "Downloads",
+      "Ready-to-run node binaries.",
+      `<p>Grab prebuilt Linux server binaries, Docker images, or the CyberFly Waft desktop and Android installers from our dedicated download page.</p><div class="node-cta-strip">${button("/run-node/", "Open Run a Node &amp; Downloads", true)}${button(nodeReleases, "Server Releases")}${button(waftReleases, "Waft Releases")}</div>`,
+    ) +
+      section(
+        "Roles",
       "Choose what to contribute.",
       rows([
         [

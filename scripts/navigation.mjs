@@ -16,7 +16,8 @@ const groups = {
     ["GitHub", "https://github.com/cyberfly-io/cyberfly-rust-node"],
   ],
   Network: [
-    ["Run a Node", "/nodes/"],
+    ["Run a Node", "/run-node/"],
+    ["Node Roles & Ops", "/nodes/"],
     ["Network Explorer", "/network/"],
     ["Hardware Requirements", "/hardware/"],
     ["Edge and Mobile", "/edge/"],

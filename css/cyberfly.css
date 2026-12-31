@@ -64,27 +64,27 @@
     color-scheme: dark light;
 
     /* Palette primitives (Dark default + Light counterpart via light-dark) */
-    --bg-main: light-dark(#f8fafc, #080d17);
-    --bg-secondary: light-dark(#ffffff, #111c2c);
-    --bg-elevated: light-dark(#f1f5f9, #152336);
-    --bg-code: light-dark(#0f172a, #050911);
-    --bg-header: light-dark(rgba(248, 250, 252, 0.88), rgba(8, 13, 23, 0.86));
+    --bg-main: light-dark(#f8fafc, #080a0d);
+    --bg-secondary: light-dark(#ffffff, #0e1318);
+    --bg-elevated: light-dark(#eef2f6, #141a21);
+    --bg-code: light-dark(#0c1015, #050709);
+    --bg-header: light-dark(rgba(248, 250, 252, 0.92), rgba(8, 10, 13, 0.92));
 
-    --text-primary: light-dark(#0f172a, #f4f7fa);
-    --text-secondary: light-dark(#475569, #94a3b8);
-    --text-muted: light-dark(#56677e, #7a8da6);
+    --text-primary: light-dark(#0b0e11, #f4f7f9);
+    --text-secondary: light-dark(#42505f, #9ba8b4);
+    --text-muted: light-dark(#526273, #778592);
     --text-code: #e2e8f0;
 
-    /* Brand accents: #65E4CB in dark mode; high-contrast #0D7C6B in light mode */
-    --accent: light-dark(#0d7c6b, #65e4cb);
-    --accent-bright: #65e4cb;
-    --accent-hover: light-dark(#0a6557, #88f0dc);
-    --accent-ink: light-dark(#ffffff, #041418);
-    --accent-tint: light-dark(rgba(13, 124, 107, 0.1), rgba(101, 228, 203, 0.1));
-    --accent-border: light-dark(rgba(13, 124, 107, 0.3), rgba(101, 228, 203, 0.28));
+    /* Brand accents: Electric emerald #25F979 in dark mode; WCAG-safe #0A7D3B in light mode */
+    --accent: light-dark(#0a7d3b, #25f979);
+    --accent-bright: #25f979;
+    --accent-hover: light-dark(#086630, #4df993);
+    --accent-ink: light-dark(#ffffff, #06120a);
+    --accent-tint: light-dark(rgba(10, 125, 59, 0.09), rgba(37, 249, 121, 0.09));
+    --accent-border: light-dark(rgba(10, 125, 59, 0.3), rgba(37, 249, 121, 0.3));
 
-    --border-subtle: light-dark(#cbd5e1, #243244);
-    --border-strong: light-dark(#94a3b8, #33465e);
+    --border-subtle: light-dark(#d4dce4, #1e262f);
+    --border-strong: light-dark(#94a3b8, #2f3b47);
 
     /* Semantic badges */
     --status-ok-bg: light-dark(rgba(13, 148, 136, 0.12), rgba(101, 228, 203, 0.14));
@@ -110,9 +110,9 @@
     /* Scale & Spacing */
     --container-max: 1240px;
     --nav-height: 68px;
-    --radius-sm: 6px;
-    --radius-md: 10px;
-    --radius-lg: 14px;
+    --radius-sm: 2px;
+    --radius-md: 4px;
+    --radius-lg: 4px;
     --radius-full: 9999px;
     --transition-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }

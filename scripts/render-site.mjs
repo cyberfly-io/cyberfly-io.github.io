@@ -42,7 +42,7 @@ function renderHead({ title, description, canonicalPath, jsonLd = [], extraHead 
 ${inlineThemeScript}
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}" />
-  <meta name="theme-color" content="#080D17" />
+  <meta name="theme-color" content="#080A0D" />
   <link rel="canonical" href="${canonicalUrl}" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CyberFly" />
@@ -96,7 +96,8 @@ const footerHtml = `  <footer class="site-footer">
           <ul class="footer-links">
             <li><a href="/developers/">API Reference</a></li>
             <li><a href="/playground/">Playground</a></li>
-            <li><a href="/nodes/">Run a Node</a></li>
+            <li><a href="/run-node/">Run a Node</a></li>
+            <li><a href="/nodes/">Node Roles &amp; Ops</a></li>
             <li><a href="/hardware/">Hardware Setup</a></li>
             <li><a href="https://docs.cyberfly.io" rel="noopener">Documentation</a></li>
           </ul>
